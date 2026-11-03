@@ -2,27 +2,36 @@ import { Metadata } from "next";
 import { ServiceTemplate } from "@/components/service-template";
 
 export const metadata: Metadata = {
-  title: "Digital Experience & Modern UI/UX Product Design",
-  description: "Bespoke digital experience design, user research, interactive prototyping, conversion rate optimization, and cohesive design systems for high-growth tech brands.",
+  title: "Website Development Company & UI/UX Design Agency | Verve Nova",
+  description: "Leading website development company and UI/UX design agency in Noida & Delhi NCR. Custom business website development, full-stack web applications, and conversion-focused UX.",
   keywords: [
+    "Website Development Company",
+    "Web Development Agency",
+    "Custom Website Development Services",
+    "Business Website Development",
+    "Web Development Company in Noida",
+    "Looking for a company to develop my business website",
+    "UI UX Design Agency",
     "Digital Experience Design",
-    "UI UX Design",
-    "Product Design Studio",
     "Design Systems",
-    "User Interface Engineering",
-    "Conversion Optimization",
-    "Verve Nova Technologies"
+    "Conversion Optimization"
   ],
   alternates: {
     canonical: "https://vervenovatech.com/digital-experience",
   },
   openGraph: {
-    title: "Digital Experience & UI/UX Product Design | Verve Nova Technologies",
+    title: "Website Development Company & UI/UX Product Design | Verve Nova",
     description: "Designing modern digital experiences and high-fidelity interfaces that captivate users and drive commercial results.",
     url: "https://vervenovatech.com/digital-experience",
     siteName: "Verve Nova Technologies",
     type: "website",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Digital Experience - Verve Nova Tech" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Website Development Company & UI/UX Design | Verve Nova",
+    description: "Modern websites, web platforms, and UI/UX design in Noida & Delhi NCR.",
+    creator: "@vervenova",
   },
 };
 

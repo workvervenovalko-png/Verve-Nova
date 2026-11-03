@@ -2,27 +2,42 @@ import { Metadata } from "next";
 import { ServiceTemplate } from "@/components/service-template";
 
 export const metadata: Metadata = {
-  title: "Software Engineering & Enterprise Systems Development",
-  description: "Enterprise software engineering, scalable web platforms, distributed systems, and custom applications engineered for high concurrency and performance.",
+  title: "Custom Software Development Company in Noida & Delhi NCR | Verve Nova",
+  description: "Premier custom software development company in Noida & Delhi NCR. We engineer high-performance SaaS platforms, Next.js web applications, MERN stack systems, and scalable cloud microservices.",
   keywords: [
-    "Enterprise Software Engineering",
-    "Custom Software Development",
-    "Full-Stack Web Engineering",
-    "Scalable System Architecture",
-    "Next.js Development",
-    "Node.js Microservices",
-    "Verve Nova Technologies"
+    "Software Development Company",
+    "Best Software Development Company",
+    "Custom Software Development Company",
+    "Software Development Company in Noida",
+    "Software Development Services",
+    "Full Stack Development Company",
+    "React JS Development Company",
+    "Next.js Development Company",
+    "MERN Stack Development Company",
+    "Need a team to build SaaS product",
+    "Custom Software Developers for Hire",
+    "Outsource Software Development",
+    "Software Development Firm",
+    "Professional Software Developers",
+    "Software Development Company for Startups",
+    "Affordable custom software development services"
   ],
   alternates: {
     canonical: "https://vervenovatech.com/software-engineering",
   },
   openGraph: {
-    title: "Software Engineering & Enterprise Systems | Verve Nova Technologies",
-    description: "Architecting high-performance, scalable software systems, web platforms, and custom mobile applications.",
+    title: "Custom Software Development Company in Noida & Delhi NCR | Verve Nova",
+    description: "Architecting high-performance, scalable software systems, web platforms, and custom SaaS applications.",
     url: "https://vervenovatech.com/software-engineering",
     siteName: "Verve Nova Technologies",
     type: "website",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Software Engineering - Verve Nova Tech" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Custom Software Development Company in Noida & Delhi NCR | Verve Nova",
+    description: "Enterprise custom software development, full stack web systems, and SaaS engineering.",
+    creator: "@vervenova",
   },
 };
 

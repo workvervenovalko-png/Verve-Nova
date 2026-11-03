@@ -3,36 +3,40 @@ import { staticBlogs } from '@/lib/blogs-data';
 import { servicesData } from '@/lib/services-data';
 import { industriesData } from '@/lib/industries-data';
 import { internshipRoles } from '@/lib/internship-data';
+import { getPublicBlogs } from '@/app/actions/admin';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// Revalidate sitemap every 1 hour (ISR) so new blog posts & roles reflect automatically
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://vervenovatech.com';
   const now = new Date();
 
-  // 1. Core Pillar & Solution Landing Pages
+  // 1. Core High-Priority Pages
   const coreRoutes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
     { path: '', priority: 1.0, changeFrequency: 'daily' },
     { path: '/services', priority: 0.95, changeFrequency: 'weekly' },
-    { path: '/software-engineering', priority: 0.9, changeFrequency: 'weekly' },
+    { path: '/software-engineering', priority: 0.95, changeFrequency: 'weekly' },
+    { path: '/ai-automation', priority: 0.95, changeFrequency: 'weekly' },
     { path: '/cloud-infrastructure', priority: 0.9, changeFrequency: 'weekly' },
-    { path: '/ai-automation', priority: 0.9, changeFrequency: 'weekly' },
-    { path: '/cybersecurity', priority: 0.9, changeFrequency: 'weekly' },
-    { path: '/enterprise-solutions', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/digital-experience', priority: 0.9, changeFrequency: 'weekly' },
+    { path: '/enterprise-solutions', priority: 0.9, changeFrequency: 'weekly' },
+    { path: '/cybersecurity', priority: 0.9, changeFrequency: 'weekly' },
+    { path: '/pricing', priority: 0.9, changeFrequency: 'weekly' },
+    { path: '/contact', priority: 0.9, changeFrequency: 'monthly' },
     { path: '/projects', priority: 0.85, changeFrequency: 'weekly' },
     { path: '/case-studies', priority: 0.85, changeFrequency: 'weekly' },
-    { path: '/pricing', priority: 0.85, changeFrequency: 'weekly' },
     { path: '/testimonials', priority: 0.85, changeFrequency: 'weekly' },
     { path: '/about', priority: 0.85, changeFrequency: 'monthly' },
-    { path: '/contact', priority: 0.85, changeFrequency: 'monthly' },
+    { path: '/careers', priority: 0.85, changeFrequency: 'weekly' },
+    { path: '/blog', priority: 0.9, changeFrequency: 'daily' },
     { path: '/registry', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/verify', priority: 0.7, changeFrequency: 'monthly' },
-    { path: '/careers', priority: 0.85, changeFrequency: 'weekly' },
     { path: '/careers/apply/campus-ambassador', priority: 0.7, changeFrequency: 'monthly' },
-    { path: '/blog', priority: 0.9, changeFrequency: 'daily' },
+    { path: '/nda', priority: 0.5, changeFrequency: 'monthly' },
     { path: '/privacy', priority: 0.5, changeFrequency: 'monthly' },
     { path: '/terms', priority: 0.5, changeFrequency: 'monthly' },
     { path: '/cookies', priority: 0.5, changeFrequency: 'monthly' },
-    { path: '/nda', priority: 0.5, changeFrequency: 'monthly' },
   ];
 
   const coreEntries: MetadataRoute.Sitemap = coreRoutes.map((route) => ({
@@ -50,7 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  // 3. Dynamic Industry Solutions Pages (6 key verticals)
+  // 3. Dynamic Industry Verticals (6 key verticals)
   const industryEntries: MetadataRoute.Sitemap = Object.keys(industriesData).map((slug) => ({
     url: `${baseUrl}/industries/${slug}`,
     lastModified: now,
@@ -58,7 +62,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  // 4. Proprietary Product Suite Pages
+  // 4. Proprietary SaaS Product Suite Pages
   const productSlugs = ['verve-ledger', 'verve-crm', 'verve-erp'];
   const productEntries: MetadataRoute.Sitemap = productSlugs.map((slug) => ({
     url: `${baseUrl}/products/${slug}`,
@@ -83,8 +87,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  // 6. Technical Engineering Dispatches & Blog Posts
-  const blogEntries: MetadataRoute.Sitemap = staticBlogs.map((blog) => ({
+  // 6. Blog Posts (Live Database Articles + Static Dispatches)
+  let blogs = staticBlogs;
+  try {
+    const blogRes = await getPublicBlogs();
+    if (blogRes?.success && Array.isArray(blogRes.data) && blogRes.data.length > 0) {
+      blogs = blogRes.data;
+    }
+  } catch (e) {
+    // Graceful fallback to staticBlogs if DB is unreachable
+    blogs = staticBlogs;
+  }
+
+  const blogEntries: MetadataRoute.Sitemap = blogs.map((blog: any) => ({
     url: `${baseUrl}/blog/${blog.slug}`,
     lastModified: new Date(blog.updatedAt || blog.createdAt || now),
     changeFrequency: 'weekly',

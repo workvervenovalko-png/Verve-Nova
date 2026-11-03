@@ -5,13 +5,15 @@ import { CareersHero, WhyJoinUs, InternshipProgram, ApplicationProcess } from "@
 import { NoiseTexture } from "@/components/ui/noise-texture";
 
 export const metadata: Metadata = {
-  title: "Careers & Engineering Internships | Verve Nova Technologies",
-  description: "Join Verve Nova Technologies. Explore engineering roles, product design internships, mentor-driven apprenticeships, and PPO pathways in modern software systems.",
+  title: "Careers & Software Engineering Jobs in Noida | Verve Nova",
+  description: "Join premier software development company in Noida. Explore engineering roles, mobile app development jobs, AI research internships, and PPO pathways in modern software systems.",
   keywords: [
-    "Tech Careers",
+    "Software Development Company in Noida Careers",
+    "Tech Careers Noida",
     "Software Engineering Internship",
     "Web Development Internship",
     "UI UX Design Internship",
+    "Professional Software Developers",
     "Verve Nova Careers",
     "Verve Nova Technologies PPO"
   ],
@@ -19,12 +21,18 @@ export const metadata: Metadata = {
     canonical: "https://vervenovatech.com/careers",
   },
   openGraph: {
-    title: "Careers & Engineering Internships | Verve Nova Technologies",
+    title: "Careers & Engineering Internships in Noida | Verve Nova",
     description: "Build cutting-edge enterprise cloud systems, AI tools, and digital platforms. Apply for live internships and roles.",
     url: "https://vervenovatech.com/careers",
     siteName: "Verve Nova Technologies",
     type: "website",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Careers - Verve Nova Tech" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Software Engineering Careers in Noida | Verve Nova",
+    description: "Explore engineering roles and high-impact internships at Verve Nova Technologies.",
+    creator: "@vervenova",
   },
 };
 

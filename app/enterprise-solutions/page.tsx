@@ -2,26 +2,35 @@ import { Metadata } from "next";
 import { ServiceTemplate } from "@/components/service-template";
 
 export const metadata: Metadata = {
-  title: "Enterprise Solutions & Institutional ERP/CRM Systems",
-  description: "Unified enterprise software, ERP platforms, automated departmental workflows, and business intelligence suites engineered for scalable operations.",
+  title: "Enterprise Software Development & ERP/CRM Solutions Company | Verve Nova",
+  description: "Enterprise software development company in Noida & Delhi NCR. Custom ERP systems, enterprise CRM architecture, and end-to-end business automation solutions for scaling operations.",
   keywords: [
-    "Enterprise Solutions",
-    "Institutional ERP",
-    "Enterprise CRM",
-    "Operations Management Software",
+    "Enterprise Software Development",
+    "Custom Software Development Company",
+    "IT Solutions Company",
+    "IT Company in Noida",
+    "ERP Development Company",
+    "CRM Development Company",
     "Business Process Automation",
-    "Verve Nova Technologies"
+    "Outsource Software Development",
+    "Best IT Company for Business Solutions"
   ],
   alternates: {
     canonical: "https://vervenovatech.com/enterprise-solutions",
   },
   openGraph: {
-    title: "Enterprise Solutions & Operations Systems | Verve Nova Technologies",
+    title: "Enterprise Software Development & ERP/CRM Systems | Verve Nova",
     description: "Unified platforms for scalable business operations, departmental sync, and automated enterprise reporting.",
     url: "https://vervenovatech.com/enterprise-solutions",
     siteName: "Verve Nova Technologies",
     type: "website",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Enterprise Solutions - Verve Nova Tech" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Enterprise Software Development Company | Verve Nova",
+    description: "Custom ERP, CRM, and enterprise automation software in Noida & Delhi NCR.",
+    creator: "@vervenova",
   },
 };
 

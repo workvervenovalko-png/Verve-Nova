@@ -23,22 +23,78 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://vervenovatech.com'), // Replace with your actual domain
+  metadataBase: new URL('https://vervenovatech.com'),
   title: {
-    default: 'Verve Nova Technologies | Next-Gen Cloud Systems & Software Engineering',
+    default: 'Verve Nova Technologies | Best Software Development Company in Noida & Delhi NCR',
     template: '%s | Verve Nova Technologies'
   },
-  description: 'Verve Nova Technologies (VNT) engineers enterprise digital solutions, custom software, AI platforms, and scalable cloud systems for high-growth businesses globally.',
+  description: 'Verve Nova Technologies is a leading custom software development company in Noida & Delhi NCR. We build scalable web platforms, iOS & Android mobile apps, agentic AI solutions, and enterprise cloud systems for startups and global enterprises.',
   keywords: [
-    'VNT',
-    'VNT Global',
+    // Primary keywords (High intent)
+    'Software Development Company',
+    'Best Software Development Company',
+    'Software Development Agency',
+    'Custom Software Development Company',
+    'Software Development Services',
+    'IT Solutions Company',
+    'Software Development Firm',
+    'Software Development Partner',
+    'Professional Software Developers',
+    // Location-based keywords (Noida & Delhi NCR focus)
+    'Software Development Company in Noida',
+    'Software Development Company in Delhi NCR',
+    'IT Company in Noida',
+    'Web Development Company in Noida',
+    'App Development Company in Noida',
+    'AI Development Company in Delhi NCR',
+    'Software Company Near Me',
+    // Website Development keywords
+    'Website Development Company',
+    'Web Development Agency',
+    'Custom Website Development Services',
+    'Full Stack Development Company',
+    'E-commerce Website Development Company',
+    'Business Website Development',
+    'React JS Development Company',
+    'Next.js Development Company',
+    'MERN Stack Development Company',
+    // Mobile App Development keywords
+    'Mobile App Development Company',
+    'Android App Development Company',
+    'iOS App Development Company',
+    'Custom Mobile App Development',
+    'Cross Platform App Development',
+    'Flutter App Development Company',
+    'React Native Development Company',
+    // AI & Data Science keywords
+    'AI Development Company',
+    'Artificial Intelligence Development Services',
+    'AI Automation Agency',
+    'Agentic AI Development Company',
+    'AI Chatbot Development Company',
+    'Machine Learning Development Company',
+    'Data Science Consulting Company',
+    'AI Integration Services',
+    'Generative AI Development Company',
+    // Buyer-intent keywords
+    'Hire Software Development Company',
+    'Software Development Company for Startups',
+    'Affordable Software Development Company',
+    'Custom Software Developers for Hire',
+    'Outsource Software Development',
+    'Software Development Company for Small Business',
+    'Best IT Company for Business Solutions',
+    'Software Development Cost',
+    'Custom Software Development Quote',
+    // Actual search queries
+    'Best software development company for startups',
+    'Looking for a company to develop my business website',
+    'Affordable custom software development services',
+    'Hire an AI development agency',
+    'Mobile app development company near me',
+    'Need a team to build SaaS product',
     'Verve Nova Technologies',
-    'Enterprise Software Engineering',
-    'Cloud Systems',
-    'AI Software Development',
-    'Custom Application Development',
-    'Global IT Solutions',
-    'Full-Stack Web Engineering'
+    'VNT Global'
   ],
   authors: [{ name: 'VNT - Verve Nova Tech' }],
   creator: 'VNT - Verve Nova Tech',
@@ -60,8 +116,8 @@ export const metadata: Metadata = {
     canonical: 'https://vervenovatech.com',
   },
   openGraph: {
-    title: 'Verve Nova Technologies | Enterprise Software & Cloud Systems',
-    description: 'Verve Nova Technologies engineers custom enterprise software, AI platforms, and cloud systems for modern businesses worldwide.',
+    title: 'Verve Nova Technologies | Best Software Development Company in Noida & Delhi NCR',
+    description: 'Verve Nova Technologies engineers custom enterprise software, mobile apps, agentic AI platforms, and cloud systems for modern businesses worldwide.',
     url: 'https://vervenovatech.com',
     siteName: 'Verve Nova Technologies',
     images: [
@@ -69,7 +125,7 @@ export const metadata: Metadata = {
         url: '/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Verve Nova Technologies - Enterprise IT Solutions',
+        alt: 'Verve Nova Technologies - Software Development Company in Noida & Delhi NCR',
       },
     ],
     locale: 'en_US',
@@ -77,8 +133,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Verve Nova Technologies | Enterprise Software & Cloud Systems',
-    description: 'Verve Nova Technologies engineers custom enterprise software, AI platforms, and cloud systems for modern businesses worldwide.',
+    title: 'Verve Nova Technologies | Best Software Development Company in Noida & Delhi NCR',
+    description: 'Custom software development, mobile apps, agentic AI platforms, and cloud systems in Noida & Delhi NCR.',
     creator: '@vervenova',
   },
   robots: {
@@ -155,29 +211,92 @@ export default function RootLayout({
                 ],
                 "address": {
                   "@type": "PostalAddress",
-                  "streetAddress": "Sector 10, Indira Nagar",
-                  "addressLocality": "Lucknow",
+                  "streetAddress": "Sector 62, Electronic City",
+                  "addressLocality": "Noida",
                   "addressRegion": "Uttar Pradesh",
-                  "postalCode": "226016",
+                  "postalCode": "201301",
                   "addressCountry": "IN"
                 },
-                "contactPoint": {
-                  "@type": "ContactPoint",
-                  "telephone": "+91-7380663685",
-                  "email": "contact@vervenovatech.com",
-                  "contactType": "customer service",
-                  "areaServed": ["IN", "US", "GB", "AE", "Global"],
-                  "availableLanguage": ["en", "Hindi"]
-                },
-                "areaServed": ["Global", "India", "United States", "United Kingdom", "United Arab Emirates"],
+                "location": [
+                  {
+                    "@type": "Place",
+                    "name": "Verve Nova Technologies - Noida Engineering Hub",
+                    "address": {
+                      "@type": "PostalAddress",
+                      "streetAddress": "Sector 62",
+                      "addressLocality": "Noida",
+                      "addressRegion": "Uttar Pradesh",
+                      "postalCode": "201301",
+                      "addressCountry": "IN"
+                    },
+                    "geo": {
+                      "@type": "GeoCoordinates",
+                      "latitude": 28.6280,
+                      "longitude": 77.3649
+                    }
+                  },
+                  {
+                    "@type": "Place",
+                    "name": "Verve Nova Technologies - Registered HQ",
+                    "address": {
+                      "@type": "PostalAddress",
+                      "streetAddress": "Sector 10, Indira Nagar",
+                      "addressLocality": "Lucknow",
+                      "addressRegion": "Uttar Pradesh",
+                      "postalCode": "226016",
+                      "addressCountry": "IN"
+                    },
+                    "geo": {
+                      "@type": "GeoCoordinates",
+                      "latitude": 26.8833,
+                      "longitude": 80.9933
+                    }
+                  }
+                ],
+                "contactPoint": [
+                  {
+                    "@type": "ContactPoint",
+                    "telephone": "+91-7380663685",
+                    "email": "contact@vervenovatech.com",
+                    "contactType": "customer service",
+                    "areaServed": ["IN", "US", "GB", "AE", "Global"],
+                    "availableLanguage": ["en", "Hindi"]
+                  },
+                  {
+                    "@type": "ContactPoint",
+                    "telephone": "+91-7380663685",
+                    "email": "contact@vervenovatech.com",
+                    "contactType": "sales",
+                    "areaServed": ["Noida", "Delhi NCR", "IN", "Global"],
+                    "availableLanguage": ["en", "Hindi"]
+                  }
+                ],
+                "areaServed": [
+                  "Noida",
+                  "Delhi NCR",
+                  "Greater Noida",
+                  "Gurgaon",
+                  "Ghaziabad",
+                  "Lucknow",
+                  "India",
+                  "United States",
+                  "United Kingdom",
+                  "United Arab Emirates",
+                  "Global"
+                ],
                 "knowsAbout": [
-                  "Enterprise Software Development",
-                  "Cloud Systems Architecture",
-                  "AI Platforms & Machine Learning",
-                  "Full-Stack Web Engineering",
-                  "Mobile Application Development",
-                  "Cybersecurity Auditing",
-                  "Microservices Infrastructure"
+                  "Software Development Company",
+                  "Custom Software Development",
+                  "Website Development Services",
+                  "Mobile App Development",
+                  "Agentic AI Development",
+                  "AI Automation Agency",
+                  "Machine Learning Solutions",
+                  "React JS & Next.js Development",
+                  "MERN Stack Development",
+                  "Flutter & React Native App Development",
+                  "Cloud Infrastructure Architecture",
+                  "Enterprise ERP & CRM Systems"
                 ]
               },
               {
@@ -195,31 +314,94 @@ export default function RootLayout({
               {
                 "@context": "https://schema.org",
                 "@type": "ProfessionalService",
-                "name": "Verve Nova Technologies",
-                "alternateName": "VNT Global",
+                "name": "Verve Nova Technologies - Software Development Company in Noida",
+                "alternateName": "VNT Global Noida",
                 "image": "https://vervenovatech.com/vnt-logo.png",
                 "url": "https://vervenovatech.com",
                 "telephone": "+91-7380663685",
                 "email": "contact@vervenovatech.com",
-                "priceRange": "$$",
+                "priceRange": "$",
                 "address": {
                   "@type": "PostalAddress",
-                  "streetAddress": "Sector 10, Indira Nagar",
-                  "addressLocality": "Lucknow",
+                  "streetAddress": "Sector 62, Electronic City",
+                  "addressLocality": "Noida",
                   "addressRegion": "Uttar Pradesh",
-                  "postalCode": "226016",
+                  "postalCode": "201301",
                   "addressCountry": "IN"
                 },
                 "geo": {
                   "@type": "GeoCoordinates",
-                  "latitude": 26.8833,
-                  "longitude": 80.9933
+                  "latitude": 28.6280,
+                  "longitude": 77.3649
+                },
+                "areaServed": [
+                  "Noida",
+                  "Delhi NCR",
+                  "Greater Noida",
+                  "Gurgaon",
+                  "Ghaziabad",
+                  "Lucknow",
+                  "India",
+                  "Global"
+                ],
+                "aggregateRating": {
+                  "@type": "AggregateRating",
+                  "ratingValue": "4.9",
+                  "reviewCount": "52",
+                  "bestRating": "5",
+                  "worstRating": "1"
                 },
                 "openingHoursSpecification": {
                   "@type": "OpeningHoursSpecification",
                   "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
                   "opens": "09:30",
                   "closes": "19:00"
+                },
+                "hasOfferCatalog": {
+                  "@type": "OfferCatalog",
+                  "name": "Custom Software & Technology Services",
+                  "itemListElement": [
+                    {
+                      "@type": "Offer",
+                      "itemOffered": {
+                        "@type": "Service",
+                        "name": "Custom Software Development",
+                        "description": "Enterprise-scale custom software development, distributed microservices, and SaaS engineering."
+                      }
+                    },
+                    {
+                      "@type": "Offer",
+                      "itemOffered": {
+                        "@type": "Service",
+                        "name": "Website Development Services",
+                        "description": "Next.js, React, MERN stack, and high-performance business website development."
+                      }
+                    },
+                    {
+                      "@type": "Offer",
+                      "itemOffered": {
+                        "@type": "Service",
+                        "name": "Mobile App Development",
+                        "description": "Android, iOS, Flutter, and React Native mobile application development."
+                      }
+                    },
+                    {
+                      "@type": "Offer",
+                      "itemOffered": {
+                        "@type": "Service",
+                        "name": "AI Development & Agentic Automation",
+                        "description": "AI chatbots, autonomous AI agents, machine learning, and business process automation."
+                      }
+                    },
+                    {
+                      "@type": "Offer",
+                      "itemOffered": {
+                        "@type": "Service",
+                        "name": "Cloud Infrastructure & DevOps",
+                        "description": "AWS, GCP, Kubernetes orchestration, CI/CD pipelines, and high-availability architecture."
+                      }
+                    }
+                  ]
                 }
               }
             ])

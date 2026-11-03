@@ -16,6 +16,141 @@ export async function generateStaticParams() {
   }));
 }
 
+import Script from "next/script";
+
+const specializedServiceMetadata: Record<string, { title: string; desc: string; keywords: string[] }> = {
+  "web-applications": {
+    title: "Website Development Company | Next.js & React JS Development Services",
+    desc: "Top-rated website development company in Noida & Delhi NCR. Full-stack custom web development services using React JS, Next.js, and Node.js for startups and enterprises.",
+    keywords: [
+      "Website Development Company",
+      "Web Development Agency",
+      "Custom Website Development Services",
+      "Full Stack Development Company",
+      "E-commerce Website Development Company",
+      "Business Website Development",
+      "React JS Development Company",
+      "Next.js Development Company",
+      "MERN Stack Development Company",
+      "Web Development Company in Noida",
+      "Looking for a company to develop my business website"
+    ]
+  },
+  "mobile-applications": {
+    title: "Mobile App Development Company in Noida | Android, iOS & Flutter Apps",
+    desc: "Leading mobile app development company in Noida & Delhi NCR. Custom iOS, Android, Flutter, and React Native mobile applications engineered for high performance.",
+    keywords: [
+      "Mobile App Development Company",
+      "Android App Development Company",
+      "iOS App Development Company",
+      "Custom Mobile App Development",
+      "Cross Platform App Development",
+      "Flutter App Development Company",
+      "React Native Development Company",
+      "App Development Company in Noida",
+      "Mobile app development company near me",
+      "Mobile App Development Services"
+    ]
+  },
+  "ai-chatbots": {
+    title: "AI Chatbot Development Company | Conversational AI & Agentic Bots",
+    desc: "Premier AI chatbot development company in Noida. We build intelligent conversational agents, customer support bots, and LLM-powered enterprise chatbots.",
+    keywords: [
+      "AI Chatbot Development Company",
+      "AI Development Company",
+      "Conversational AI",
+      "AI Automation Agency",
+      "Generative AI Development Company",
+      "Hire an AI development agency",
+      "AI Integration Services"
+    ]
+  },
+  "workflow-automation": {
+    title: "AI Automation Agency & Business Workflow Automation Services",
+    desc: "Enterprise AI automation agency in Noida & Delhi NCR. Automate business workflows, repetitive operations, and enterprise tasks with intelligent automation.",
+    keywords: [
+      "AI Automation Agency",
+      "Artificial Intelligence Development Services",
+      "Agentic AI Development Company",
+      "Business Automation",
+      "Workflow Automation",
+      "AI Development Company in Delhi NCR"
+    ]
+  },
+  "intelligent-systems": {
+    title: "Agentic AI Development Company & Machine Learning Systems",
+    desc: "Agentic AI development company in Noida & Delhi NCR. Autonomous AI agents, custom machine learning models, and predictive data intelligence systems.",
+    keywords: [
+      "Agentic AI Development Company",
+      "Agentic AI Development Agency",
+      "AI Development Company",
+      "Machine Learning Development Company",
+      "Data Science Consulting Company",
+      "AI Integration Services",
+      "Generative AI Development Company"
+    ]
+  },
+  "enterprise-software": {
+    title: "Custom Software Development Company | Enterprise Software Architecture",
+    desc: "High-concurrency custom software development company in Noida & Delhi NCR. Scalable microservices, distributed systems, and enterprise architecture.",
+    keywords: [
+      "Software Development Company",
+      "Custom Software Development Company",
+      "Software Development Agency",
+      "Software Development Services",
+      "Software Development Firm",
+      "Software Development Company in Noida",
+      "Outsource Software Development",
+      "IT Solutions Company"
+    ]
+  },
+  "custom-platforms": {
+    title: "Custom Software Developers for Hire & SaaS Product Engineering",
+    desc: "Need a team to build SaaS products? Hire expert custom software developers in Noida. Scalable cloud architectures, multi-tenant SaaS, and API systems.",
+    keywords: [
+      "Need a team to build SaaS product",
+      "Custom Software Developers for Hire",
+      "Hire Software Development Company",
+      "Software Development Company for Startups",
+      "Affordable custom software development services",
+      "Software Development Partner"
+    ]
+  },
+  "crm-development": {
+    title: "Custom CRM Development Company | Enterprise CRM Solutions",
+    desc: "Custom CRM development company in Noida. Tailored client relationship management platforms, pipeline automation, and enterprise integrations.",
+    keywords: [
+      "Custom CRM Development Company",
+      "CRM Development Services",
+      "Enterprise CRM",
+      "IT Company in Noida",
+      "Business Automation"
+    ]
+  },
+  "erp-solutions": {
+    title: "Custom ERP Development Company | Business Management Solutions",
+    desc: "Custom ERP development company in Noida & Delhi NCR. Unified inventory, billing, multi-branch operations, and institutional reporting platforms.",
+    keywords: [
+      "Custom ERP Development Company",
+      "ERP Solutions",
+      "Enterprise Software Development",
+      "IT Solutions Company in Noida",
+      "Business Process Automation"
+    ]
+  },
+  "seo": {
+    title: "Enterprise SEO Agency & Organic Growth Consulting in Noida",
+    desc: "Data-driven SEO agency in Noida & Delhi NCR. Technical SEO audits, programmatic SEO, Core Web Vitals optimization, and high-intent organic rankings.",
+    keywords: [
+      "SEO Company in Noida",
+      "Enterprise SEO Services",
+      "Web Development and SEO Company",
+      "Digital Marketing Agency",
+      "Performance Marketing"
+    ]
+  }
+};
+
 export async function generateMetadata({ params }: ServicePageProps): Promise<Metadata> {
   const { slug } = await params;
   const service = servicesData[slug];
@@ -26,24 +161,30 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     };
   }
 
+  const specialized = specializedServiceMetadata[slug];
+  const pageTitle = specialized ? specialized.title : `${service.title} | Software Development Services | Verve Nova`;
+  const pageDesc = specialized ? specialized.desc : (service.overview.length > 160 ? `${service.overview.slice(0, 157)}...` : service.overview);
+  const pageKeywords = specialized ? specialized.keywords : [
+    service.title,
+    `${service.title} services`,
+    ...service.capabilities,
+    "Software Development Company in Noida",
+    "Custom Software Development Company",
+    "Verve Nova Technologies"
+  ];
+
   const canonicalUrl = `https://vervenovatech.com/services/${slug}`;
 
   return {
-    title: `${service.title} | Enterprise Software & Cloud Solutions`,
-    description: service.overview.length > 160 ? `${service.overview.slice(0, 157)}...` : service.overview,
-    keywords: [
-      service.title,
-      `${service.title} services`,
-      ...service.capabilities,
-      "enterprise engineering",
-      "Verve Nova Technologies",
-    ],
+    title: pageTitle,
+    description: pageDesc,
+    keywords: pageKeywords,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${service.title} | Verve Nova Technologies`,
-      description: service.subtitle,
+      title: `${pageTitle} | Verve Nova Technologies`,
+      description: pageDesc,
       url: canonicalUrl,
       siteName: "Verve Nova Technologies",
       locale: "en_US",
@@ -59,8 +200,9 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     },
     twitter: {
       card: "summary_large_image",
-      title: `${service.title} | Verve Nova Technologies`,
-      description: service.subtitle,
+      title: pageTitle,
+      description: pageDesc,
+      creator: "@vervenova",
     },
   };
 }
@@ -73,15 +215,65 @@ export default async function ServicePage({ params }: ServicePageProps) {
     notFound();
   }
 
+  const specialized = specializedServiceMetadata[slug];
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": specialized ? specialized.title : service.title,
+    "description": service.overview,
+    "provider": {
+      "@type": "ProfessionalService",
+      "name": "Verve Nova Technologies",
+      "telephone": "+91-7380663685",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Sector 62",
+        "addressLocality": "Noida",
+        "addressRegion": "Uttar Pradesh",
+        "postalCode": "201301",
+        "addressCountry": "IN"
+      }
+    },
+    "areaServed": [
+      "Noida",
+      "Delhi NCR",
+      "Greater Noida",
+      "Gurgaon",
+      "Ghaziabad",
+      "Lucknow",
+      "India",
+      "Global"
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": service.deliverableLabel,
+      "itemListElement": service.deliverables.map((d) => ({
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": d.title,
+          "description": d.description
+        }
+      }))
+    }
+  };
+
   return (
-    <ServiceTemplate
-      title={service.title}
-      subtitle={service.subtitle}
-      overview={service.overview}
-      deliverables={service.deliverables}
-      capabilities={service.capabilities}
-      ctaText={service.ctaText}
-      deliverableLabel={service.deliverableLabel}
-    />
+    <>
+      <Script
+        id={`service-ld-${slug}`}
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <ServiceTemplate
+        title={service.title}
+        subtitle={service.subtitle}
+        overview={service.overview}
+        deliverables={service.deliverables}
+        capabilities={service.capabilities}
+        ctaText={service.ctaText}
+        deliverableLabel={service.deliverableLabel}
+      />
+    </>
   );
 }

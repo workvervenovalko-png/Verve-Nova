@@ -19,31 +19,36 @@ import {
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "About Us & Leadership | Puneet Kushwaha - Founder & CEO",
-  description:
-    "Learn about Verve Nova Technologies and Founder & CEO Puneet Kushwaha—Principal Systems Architect and enterprise technology executive leading high-scale cloud and software engineering.",
+  title: "About Us | Best Software Development Company & Leadership in Noida",
+  description: "Learn about Verve Nova Technologies and Founder & CEO Puneet Kushwaha. Top software development firm in Noida & Delhi NCR delivering custom cloud systems, mobile apps, and AI platforms.",
   keywords: [
+    "Software Development Company",
+    "Best Software Development Company",
+    "Software Development Firm",
+    "Software Development Partner",
+    "Professional Software Developers",
+    "Software Development Company in Noida",
+    "IT Company in Noida",
     "Puneet Kushwaha",
-    "Puneet Kushwaha Verve Nova",
     "Puneet Kushwaha Founder CEO",
-    "Verve Nova Technologies Leadership",
-    "Enterprise Software Architect",
-    "Principal Systems Architect",
-    "VNT Billzer",
-    "Verve CRM",
-    "Verve ERP"
+    "Verve Nova Technologies Leadership"
   ],
   alternates: {
     canonical: "https://vervenovatech.com/about",
   },
   openGraph: {
-    title: "About Verve Nova Technologies & Founder Puneet Kushwaha",
-    description:
-      "Engineered with architectural rigor. Meet Puneet Kushwaha, Founder & CEO at Verve Nova Technologies, Principal Systems Architect.",
+    title: "About Verve Nova Technologies | Best Software Development Company in Noida",
+    description: "Engineered with architectural rigor. Meet Puneet Kushwaha, Founder & CEO at Verve Nova Technologies.",
     url: "https://vervenovatech.com/about",
     siteName: "Verve Nova Technologies",
     locale: "en_US",
     type: "profile",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Verve Nova Technologies | Leadership & Architecture",
+    description: "Meet the team and leadership powering Verve Nova Technologies in Noida & Delhi NCR.",
+    creator: "@vervenova",
   },
 };
 
