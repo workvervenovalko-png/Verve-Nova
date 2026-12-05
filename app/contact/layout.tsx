@@ -1,38 +1,52 @@
-import { Metadata } from "next";
+import Script from "next/script";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Hire Software Development Company | Request Proposal & Consultation",
-  description: "Hire top software developers and AI engineers in Noida & Delhi NCR. Get a custom software development quote within 2-4 hours. Free technical architecture discovery.",
+export const metadata = buildPageMetadata({
+  title: "Contact Verve Nova Technologies | Book a Free Software & AI Consultation",
+  description:
+    "Get a custom software, mobile app, or Agentic AI development quote. Reach Verve Nova Technologies in Noida (Sector 62) & Delhi NCR, or schedule a discovery call worldwide.",
+  path: "/contact",
   keywords: [
-    "Hire Software Development Company",
-    "Custom Software Developers for Hire",
-    "Outsource Software Development",
-    "Software Development Company in Noida",
-    "Hire an AI development agency",
-    "Request Software Proposal",
-    "Software Development Partner",
-    "Looking for a company to develop my business website",
-    "Contact Verve Nova"
+    "Contact Verve Nova Technologies",
+    "Software Development Company Noida Contact",
+    "Get Custom Software Quote",
+    "Hire AI Developers Delhi NCR",
+    "Book Software Consultation",
   ],
-  alternates: {
-    canonical: "https://vervenovatech.com/contact",
-  },
-  openGraph: {
-    title: "Hire Software Development Company | Request Consultation | Verve Nova",
-    description: "Get in touch with Verve Nova's software engineering and systems leadership in Noida. Rapid 2-4 hour executive response.",
-    url: "https://vervenovatech.com/contact",
-    siteName: "Verve Nova Technologies",
-    type: "website",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Contact - Verve Nova Tech" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Hire Software Development Company in Noida | Verve Nova",
-    description: "Request a custom quote or architectural discovery consultation.",
-    creator: "@vervenova",
-  },
-};
+});
 
 export default function ContactLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Contact", path: "/contact" },
+  ]);
+
+  const contactSchema = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name: "Contact Verve Nova Technologies",
+    url: "https://vervenovatech.com/contact",
+    mainEntity: {
+      "@type": "Organization",
+      name: "Verve Nova Technologies",
+      telephone: "+91-7380663685",
+      email: "contact@vervenovatech.com",
+    },
+  };
+
+  return (
+    <>
+      {children}
+      <Script
+        id="contact-breadcrumb-ld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
+      <Script
+        id="contact-page-ld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}
+      />
+    </>
+  );
 }

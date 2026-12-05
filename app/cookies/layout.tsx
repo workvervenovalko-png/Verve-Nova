@@ -1,20 +1,12 @@
-import { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Cookie Policy & Telemetry Notice",
-  description: "Transparent cookie and telemetry policy explaining session maintenance, performance metrics, and client preference handling.",
-  alternates: {
-    canonical: "https://vervenovatech.com/cookies",
-  },
-  openGraph: {
-    title: "Cookie Policy | Verve Nova Technologies",
-    description: "Detailed cookie and telemetry guidelines for vervenovatech.com visitors.",
-    url: "https://vervenovatech.com/cookies",
-    siteName: "Verve Nova Technologies",
-    type: "website",
-  },
-};
+export const metadata = buildPageMetadata({
+  title: "Cookie Policy | Verve Nova Technologies",
+  description:
+    "Cookie Policy explaining how Verve Nova Technologies uses essential and analytics cookies to improve website performance.",
+  path: "/cookies",
+});
 
 export default function CookiesLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return <>{children}</>;
 }

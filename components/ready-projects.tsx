@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight, ShieldCheck, CheckCircle2, Award, ShoppingBag, Wrench, Headphones, Building2 } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, ShieldCheck, CheckCircle2, Award, ShoppingBag, Wrench, Headphones, Building2, ShoppingCart } from "lucide-react";
 import Link from "next/link";
 
 export function ReadyProjects() {
@@ -9,6 +9,21 @@ export function ReadyProjects() {
 
   const projects = [
     {
+      slug: "cocoon",
+      title: "COCOON",
+      subtitle: "Slow-Fashion Crochet E-Commerce",
+      category: "D2C E-Commerce Boutique",
+      image: "/projects/cocoon.jpg",
+      imageContain: true,
+      bgGradient: "from-[#2B1D16] via-[#4A3226] to-[#1A110C]",
+      glowColor: "rgba(217, 119, 6, 0.45)",
+      badgeColor: "text-amber-300 border-amber-400/30 bg-amber-500/15",
+      icon: ShoppingCart,
+      link: "/projects/cocoon",
+      isExternal: false,
+    },
+    {
+      slug: "chotu",
       title: "ChotU (छोटू)",
       subtitle: "Hyperlocal Quick Commerce",
       category: "Mobile App Ecosystem",
@@ -18,10 +33,11 @@ export function ReadyProjects() {
       logo: "/projects/chotu.png",
       logoBg: "bg-black/40 backdrop-blur-xl p-4 rounded-3xl border border-white/10 shadow-2xl",
       icon: ShoppingBag,
-      link: "/case-studies",
+      link: "/projects/chotu",
       isExternal: false,
     },
     {
+      slug: "servicehub",
       title: "ServiceHub",
       subtitle: "On-Demand Home Repairs",
       category: "Play Store Live App",
@@ -31,10 +47,11 @@ export function ReadyProjects() {
       logo: "/projects/servicehub.png",
       logoBg: "bg-white p-3 rounded-2xl shadow-2xl",
       icon: Wrench,
-      link: "https://play.google.com/store/apps/details?id=com.sahil.servicehub&pcampaignid=web_share",
-      isExternal: true,
+      link: "/projects/servicehub",
+      isExternal: false,
     },
     {
+      slug: "advance-transcription",
       title: "Advance Transcription",
       subtitle: "Audio Speech-to-Text AI",
       category: "AI SaaS Platform",
@@ -43,10 +60,11 @@ export function ReadyProjects() {
       badgeColor: "text-purple-400 border-purple-500/30 bg-purple-500/10",
       image: "/projects/transcription.png",
       icon: Headphones,
-      link: "https://www.advancetranscription.com/",
-      isExternal: true,
+      link: "/projects/advance-transcription",
+      isExternal: false,
     },
     {
+      slug: "siora-infra-design",
       title: "Siora Infra Design",
       subtitle: "3D Infrastructure Portal",
       category: "Enterprise Web Portal",
@@ -55,8 +73,8 @@ export function ReadyProjects() {
       badgeColor: "text-amber-400 border-amber-500/30 bg-amber-500/10",
       image: "/projects/siora.png",
       icon: Building2,
-      link: "https://siorainfradesign.com/",
-      isExternal: true,
+      link: "/projects/siora-infra-design",
+      isExternal: false,
     },
   ];
 
@@ -156,14 +174,34 @@ export function ReadyProjects() {
                           {project.subtitle}
                         </span>
                       </div>
-                    ) : (
-                      <div className="w-full h-full relative rounded-2xl overflow-hidden flex items-center justify-center border border-white/10 shadow-xl">
+                    ) : project.image ? (
+                      <div
+                        className={`w-full h-full relative rounded-2xl overflow-hidden flex items-center justify-center border border-white/10 shadow-xl ${
+                          (project as any).imageContain ? "bg-[#F7F1EA] p-2" : ""
+                        }`}
+                      >
                         <img
                           src={project.image}
                           alt={project.title}
-                          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                          className={`w-full h-full group-hover:scale-105 transition-transform duration-500 ${
+                            (project as any).imageContain ? "object-contain" : "object-cover object-top"
+                          }`}
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none" />
+                        {!(project as any).imageContain && (
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none" />
+                        )}
+                      </div>
+                    ) : (
+                      <div className="relative z-10 flex flex-col items-center text-center group-hover:scale-105 transition-transform duration-500">
+                        <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-amber-200/80 mb-2">
+                          Handcrafted Boutique
+                        </span>
+                        <span className="text-3xl sm:text-4xl font-black tracking-[0.18em] text-white uppercase">
+                          {project.title}
+                        </span>
+                        <span className="text-[11px] font-mono text-white/70 mt-2">
+                          gococoon.store
+                        </span>
                       </div>
                     )}
                   </div>
@@ -179,15 +217,13 @@ export function ReadyProjects() {
                       </p>
                     </div>
 
-                    <a
+                    <Link
                       href={project.link}
-                      target={project.isExternal ? "_blank" : "_self"}
-                      rel={project.isExternal ? "noopener noreferrer" : undefined}
                       className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-[#1b67b2] text-[#1b67b2] text-xs font-bold hover:bg-[#1b67b2] hover:text-white transition-all shrink-0 cursor-pointer"
                     >
                       <span>View Case Study</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                    </a>
+                    </Link>
                   </div>
                 </div>
               ))}

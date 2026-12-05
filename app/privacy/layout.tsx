@@ -1,20 +1,12 @@
-import { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Protocol & Data Sovereignty Policy",
-  description: "Zero-data-harvesting privacy policy, AES-256 encryption standards, and data protection practices of Verve Nova Technologies.",
-  alternates: {
-    canonical: "https://vervenovatech.com/privacy",
-  },
-  openGraph: {
-    title: "Privacy Policy | Verve Nova Technologies",
-    description: "Enterprise data privacy and protection protocols of Verve Nova Technologies.",
-    url: "https://vervenovatech.com/privacy",
-    siteName: "Verve Nova Technologies",
-    type: "website",
-  },
-};
+export const metadata = buildPageMetadata({
+  title: "Privacy Policy | Verve Nova Technologies",
+  description:
+    "Privacy Policy for Verve Nova Technologies detailing how we collect, process, and safeguard user and client data.",
+  path: "/privacy",
+});
 
 export default function PrivacyLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return <>{children}</>;
 }

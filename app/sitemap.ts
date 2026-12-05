@@ -3,6 +3,7 @@ import { staticBlogs } from '@/lib/blogs-data';
 import { servicesData } from '@/lib/services-data';
 import { industriesData } from '@/lib/industries-data';
 import { internshipRoles } from '@/lib/internship-data';
+import { projectsData } from '@/lib/projects-data';
 import { getPublicBlogs } from '@/app/actions/admin';
 
 // Revalidate sitemap every 1 hour (ISR) so new blog posts & roles reflect automatically
@@ -71,6 +72,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }));
 
+  // 4b. Project Case Study Pages
+  const projectEntries: MetadataRoute.Sitemap = projectsData.map((project) => ({
+    url: `${baseUrl}/projects/${project.slug}`,
+    lastModified: now,
+    changeFrequency: 'weekly',
+    priority: 0.85,
+  }));
+
   // 5. Career & Internship Tracks
   const internshipSlugs = Object.keys(internshipRoles);
   const internshipDetailEntries: MetadataRoute.Sitemap = internshipSlugs.map((slug) => ({
@@ -111,6 +120,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...serviceEntries,
     ...industryEntries,
     ...productEntries,
+    ...projectEntries,
     ...internshipDetailEntries,
     ...internshipApplyEntries,
     ...blogEntries,

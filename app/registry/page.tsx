@@ -119,8 +119,8 @@ export default function RegistryPage() {
                       <strong className="text-slate-900 font-bold">contact@vervenovatech.com</strong>
                     </div>
                     <div>
-                      <span className="font-semibold text-slate-400 block text-[10px] uppercase">Headquarters</span>
-                      <strong className="text-slate-900 font-bold">Lucknow, UP, India</strong>
+                      <span className="font-semibold text-slate-400 block text-[10px] uppercase">Main Office</span>
+                      <strong className="text-slate-900 font-bold">Sector 62, Noida, Delhi NCR, India</strong>
                     </div>
                   </div>
                 </div>

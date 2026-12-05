@@ -1,96 +1,69 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
-const productMetadata: Record<string, { title: string; desc: string; keywords: string[] }> = {
+const productMeta: Record<
+  string,
+  { title: string; description: string; keywords: string[] }
+> = {
   "verve-ledger": {
-    title: "VNT Billzer - Cloud POS & Retail Inventory Management SaaS | Verve Nova",
-    desc: "Institutional-grade SaaS billing, POS, and inventory management software engineered for retail chains, wholesalers, and multi-warehouse operations.",
+    title: "VNT Billzer — Smart POS, Billing & Inventory SaaS Platform",
+    description:
+      "VNT Billzer by Verve Nova Technologies is an institutional-grade SaaS billing, GST compliance, and multi-warehouse inventory platform with neural analytics.",
     keywords: [
       "VNT Billzer",
-      "Verve Ledger",
-      "Retail Billing Software",
-      "Cloud POS System",
-      "Inventory Management Software",
-      "Multi-tenant SaaS Platform",
-      "Software Development Company in Noida"
-    ]
+      "Smart POS Billing Software India",
+      "GST Billing Inventory SaaS",
+      "Retail Management Software Noida",
+    ],
   },
   "verve-crm": {
-    title: "Verve CRM - Intelligent Client Pipeline & Sales Automation | Verve Nova",
-    desc: "Enterprise client relationship management platform with omnichannel communication, automated lead pipelines, and AI performance intelligence.",
+    title: "Verve CRM — Intelligent Sales Pipeline & Client Management SaaS",
+    description:
+      "Verve CRM automates lead tracking, follow-ups, and sales pipelines so high-growth teams close more deals faster.",
     keywords: [
       "Verve CRM",
-      "Custom CRM Development Company",
-      "Enterprise CRM Platform",
-      "Sales Pipeline Automation",
-      "Lead Generation Software",
-      "Custom Software Development Services"
-    ]
+      "Custom CRM Software India",
+      "Sales Pipeline Automation SaaS",
+      "B2B Client Management Platform",
+    ],
   },
   "verve-erp": {
-    title: "Verve ERP - Enterprise Resource Planning & Operations Core | Verve Nova",
-    desc: "Unified ERP software suite coordinating procurement, human resources, accounting, and automated cross-departmental operations at scale.",
+    title: "Verve ERP — Enterprise Resource Planning & Operations Suite",
+    description:
+      "Verve ERP integrates logistics, HR, finance, and production into one unified enterprise orchestration platform.",
     keywords: [
       "Verve ERP",
-      "Custom ERP Development Company",
-      "Enterprise ERP Software",
-      "Business Management Platform",
-      "Operations Automation Software",
-      "IT Solutions Company in Noida"
-    ]
-  }
+      "Enterprise Resource Planning Software India",
+      "Custom ERP Development Noida",
+    ],
+  },
 };
 
-interface ProductLayoutProps {
-  children: React.ReactNode;
+export async function generateMetadata({
+  params,
+}: {
   params: Promise<{ slug: string }>;
-}
-
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+}): Promise<Metadata> {
   const { slug } = await params;
-  const prod = productMetadata[slug];
-
-  if (!prod) {
-    return {
-      title: "Product Suite | Verve Nova Technologies",
-      description: "Proprietary enterprise SaaS products engineered by Verve Nova Technologies."
-    };
-  }
-
-  const canonicalUrl = `https://vervenovatech.com/products/${slug}`;
-
-  return {
-    title: prod.title,
-    description: prod.desc,
-    keywords: prod.keywords,
-    alternates: {
-      canonical: canonicalUrl,
-    },
-    openGraph: {
-      title: `${prod.title} | Verve Nova Technologies`,
-      description: prod.desc,
-      url: canonicalUrl,
-      siteName: "Verve Nova Technologies",
-      locale: "en_US",
-      type: "website",
-      images: [
-        {
-          url: "/og-image.jpg",
-          width: 1200,
-          height: 630,
-          alt: `${prod.title} - Verve Nova Technologies`,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: prod.title,
-      description: prod.desc,
-      creator: "@vervenova",
-    },
+  const meta = productMeta[slug] ?? {
+    title: "Enterprise SaaS Product Suite",
+    description:
+      "Standardized, high-authority SaaS products engineered by Verve Nova Technologies.",
+    keywords: ["Verve Nova SaaS", "Enterprise Software India"],
   };
+
+  return buildPageMetadata({
+    title: meta.title,
+    description: meta.description,
+    path: `/products/${slug}`,
+    keywords: meta.keywords,
+  });
 }
 
-export default function ProductSlugLayout({ children }: { children: React.ReactNode }) {
-  return children;
+export default function ProductSlugLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return <>{children}</>;
 }
-

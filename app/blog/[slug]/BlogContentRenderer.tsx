@@ -37,14 +37,83 @@ export function BlogContentRenderer({ post }: BlogContentRendererProps) {
   };
 
   // Helper to render markdown content with clean styling
+  const renderInline = (text: string) => {
+    const parts = text.split(/(\*\*[^*]+\*\*)/g);
+    return parts.map((part, i) =>
+      part.startsWith("**") && part.endsWith("**") ? (
+        <strong key={i} className="font-bold text-slate-950">
+          {part.slice(2, -2)}
+        </strong>
+      ) : (
+        <React.Fragment key={i}>{part}</React.Fragment>
+      )
+    );
+  };
+
   const renderFormattedContent = (content: string) => {
     const lines = content.trim().split("\n");
     const elements: React.ReactNode[] = [];
     let inCodeBlock = false;
     let codeBuffer: string[] = [];
     let codeLanguage = "";
+    let tableBuffer: string[] = [];
+
+    const flushTable = (keyPrefix: number) => {
+      if (tableBuffer.length < 2) {
+        tableBuffer = [];
+        return;
+      }
+      const rows = tableBuffer
+        .map((r) =>
+          r
+            .trim()
+            .replace(/^\|/, "")
+            .replace(/\|$/, "")
+            .split("|")
+            .map((cell) => cell.trim())
+        )
+        .filter((cells) => !cells.every((c) => /^[-:\s]+$/.test(c)));
+
+      if (rows.length > 0) {
+        const [header, ...body] = rows;
+        elements.push(
+          <div key={`table-${keyPrefix}`} className="my-8 overflow-x-auto rounded-2xl border border-slate-200 shadow-xs">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr className="bg-blue-50/80 border-b border-slate-200">
+                  {header.map((cell, ci) => (
+                    <th key={ci} className="px-4 py-3 font-extrabold text-slate-900 uppercase tracking-wider text-xs">
+                      {renderInline(cell)}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 bg-white">
+                {body.map((row, ri) => (
+                  <tr key={ri} className="hover:bg-slate-50/80 transition-colors">
+                    {row.map((cell, ci) => (
+                      <td key={ci} className="px-4 py-3 text-slate-700 leading-relaxed">
+                        {renderInline(cell)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+      }
+      tableBuffer = [];
+    };
 
     lines.forEach((line, index) => {
+      // Markdown tables
+      if (line.trim().startsWith("|") && !inCodeBlock) {
+        tableBuffer.push(line);
+        return;
+      } else if (tableBuffer.length > 0) {
+        flushTable(index);
+      }
       // Code blocks
       if (line.startsWith("```")) {
         if (inCodeBlock) {
@@ -108,7 +177,7 @@ export function BlogContentRenderer({ post }: BlogContentRendererProps) {
       if (line.startsWith("- ")) {
         elements.push(
           <li key={index} className="ml-6 list-disc text-slate-700 text-base leading-relaxed my-1.5">
-            {line.replace("- ", "")}
+            {renderInline(line.replace("- ", ""))}
           </li>
         );
         return;
@@ -124,11 +193,15 @@ export function BlogContentRenderer({ post }: BlogContentRendererProps) {
       if (line.trim() !== "") {
         elements.push(
           <p key={index} className="text-base sm:text-lg text-slate-700 font-normal leading-relaxed my-4">
-            {line}
+            {renderInline(line)}
           </p>
         );
       }
     });
+
+    if (tableBuffer.length > 0) {
+      flushTable(lines.length);
+    }
 
     return elements;
   };

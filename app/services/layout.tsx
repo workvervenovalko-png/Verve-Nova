@@ -1,39 +1,36 @@
-import { Metadata } from "next";
+import Script from "next/script";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Software Development Services & Engineering Capabilities | Noida & Global",
-  description: "Explore 25+ specialized software development services in Noida & Delhi NCR: Web Applications, Mobile Apps (Android/iOS), Agentic AI, Cloud DevOps, and Custom Enterprise Software.",
+export const metadata = buildPageMetadata({
+  title: "Custom Software, AI & Cloud Development Services in Noida & Delhi NCR",
+  description:
+    "Explore Verve Nova Technologies' full-stack software engineering services: custom web apps, iOS & Android mobile apps, Agentic AI chatbots, CRM/ERP platforms, AWS/GCP DevOps, and cybersecurity.",
+  path: "/services",
   keywords: [
     "Software Development Services",
-    "Software Development Company",
-    "Custom Software Development Company",
-    "Software Development Company in Noida",
-    "Web & App Development Company",
-    "Mobile App Development Services",
-    "AI Development Company",
-    "IT Solutions Company",
-    "Hire Software Development Company",
-    "Software Development Firm"
+    "Custom Web Application Development",
+    "Mobile App Development Services Noida",
+    "Agentic AI Development Services",
+    "Enterprise CRM ERP Development",
+    "Cloud DevOps AWS GCP Services",
+    "Cybersecurity VAPT Audits India",
   ],
-  alternates: {
-    canonical: "https://vervenovatech.com/services",
-  },
-  openGraph: {
-    title: "Software Development Services | Verve Nova Technologies Noida",
-    description: "Full-spectrum software engineering, mobile apps, cloud systems, and AI automation for global enterprises.",
-    url: "https://vervenovatech.com/services",
-    siteName: "Verve Nova Technologies",
-    type: "website",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Services - Verve Nova Tech" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Software Development Services in Noida | Verve Nova",
-    description: "25+ specialized engineering services across web, mobile, cloud, and agentic AI.",
-    creator: "@vervenova",
-  },
-};
+});
 
 export default function ServicesLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+  ]);
+
+  return (
+    <>
+      {children}
+      <Script
+        id="services-breadcrumb-ld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
+    </>
+  );
 }

@@ -114,9 +114,9 @@ export function ContactSection() {
                     <MapPin className="w-5 h-5 text-emerald-600" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Registered Headquarters</p>
+                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Main Office &amp; Engineering Hub</p>
                     <p className="text-xs text-slate-800 font-semibold leading-relaxed">
-                      Sector 10, Indira Nagar, Lucknow, Uttar Pradesh 226016, India
+                      Sector 62, Electronic City, Noida, Uttar Pradesh 201301, India
                     </p>
                   </div>
                 </div>

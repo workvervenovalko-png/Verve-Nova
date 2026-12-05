@@ -1,20 +1,12 @@
-import { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Non-Disclosure Agreement (NDA) & Confidentiality Protocol",
-  description: "Bilateral Non-Disclosure Agreement, trade secret protections, and mutual confidentiality frameworks provided to all prospective Verve Nova clients.",
-  alternates: {
-    canonical: "https://vervenovatech.com/nda",
-  },
-  openGraph: {
-    title: "Non-Disclosure Agreement (NDA) | Verve Nova Technologies",
-    description: "Enterprise confidentiality protocols, trade secret defense, and downloadable NDA documentation.",
-    url: "https://vervenovatech.com/nda",
-    siteName: "Verve Nova Technologies",
-    type: "website",
-  },
-};
+export const metadata = buildPageMetadata({
+  title: "NDA & Intellectual Property Confidentiality | Verve Nova Technologies",
+  description:
+    "Learn how Verve Nova Technologies protects client source code, trade secrets, and 100% IP ownership under strict Non-Disclosure Agreements.",
+  path: "/nda",
+});
 
-export default function NDALayout({ children }: { children: React.ReactNode }) {
-  return children;
+export default function NdaLayout({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
 }

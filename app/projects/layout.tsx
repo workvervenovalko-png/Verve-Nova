@@ -1,38 +1,34 @@
-import { Metadata } from "next";
+import Script from "next/script";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Software Development Portfolio & SaaS Case Studies | Verve Nova",
-  description: "Explore live production software engineered by Verve Nova Technologies: Quick commerce platforms, mobile booking engines, AI audio transcription, and multi-tenant SaaS products.",
+export const metadata = buildPageMetadata({
+  title: "Portfolio & Production Software Projects | Web, Mobile & AI Systems",
+  description:
+    "Browse 50+ production software systems, mobile apps, and AI platforms built by Verve Nova Technologies—including ChotU quick commerce, ServiceHub, Advance Transcription, and Siora Infra Design.",
+  path: "/projects",
   keywords: [
-    "Need a team to build SaaS product",
-    "Software Development Company for Startups",
-    "Mobile App Development Company Near Me",
     "Software Development Portfolio",
-    "Production Systems",
-    "ChotU Quick Commerce",
-    "ServiceHub Play Store App",
-    "Advance Transcription AI",
-    "Verve Nova Projects"
+    "Mobile App Portfolio India",
+    "Web Application Projects Noida",
+    "AI SaaS Projects",
+    "Verve Nova Technologies Projects",
   ],
-  alternates: {
-    canonical: "https://vervenovatech.com/projects",
-  },
-  openGraph: {
-    title: "Featured Engineering Projects & Portfolio | Verve Nova Technologies",
-    description: "Explore live enterprise web platforms, mobile apps, and SaaS systems engineered by Verve Nova Technologies.",
-    url: "https://vervenovatech.com/projects",
-    siteName: "Verve Nova Technologies",
-    type: "website",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Projects - Verve Nova Tech" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Production Software Portfolio | Verve Nova Technologies",
-    description: "Live SaaS products, mobile apps, and cloud systems built by Verve Nova.",
-    creator: "@vervenova",
-  },
-};
+});
 
 export default function ProjectsLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Projects", path: "/projects" },
+  ]);
+
+  return (
+    <>
+      {children}
+      <Script
+        id="projects-breadcrumb-ld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
+    </>
+  );
 }

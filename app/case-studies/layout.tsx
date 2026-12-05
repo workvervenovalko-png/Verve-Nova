@@ -1,35 +1,33 @@
-import { Metadata } from "next";
+import Script from "next/script";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Engineering Case Studies & Custom Software Results | Verve Nova",
-  description: "Deep architectural case studies into enterprise systems, zero-commission quick commerce, real-time sync, and scalable mobile app ecosystems engineered by Verve Nova in Noida & globally.",
+export const metadata = buildPageMetadata({
+  title: "Engineering Case Studies | Real-World Scale, Architecture & ROI",
+  description:
+    "Deep-dive engineering case studies from Verve Nova Technologies: hyperlocal quick-commerce architecture, AI speech-to-text SaaS, and enterprise mobile app deployments.",
+  path: "/case-studies",
   keywords: [
-    "Software Architecture Case Studies",
-    "Enterprise Tech Case Studies",
-    "Custom Software Development Company",
-    "Software Development Company for Startups",
-    "ChotU Architecture",
-    "Verve Nova Engineering"
+    "Software Engineering Case Studies",
+    "Quick Commerce App Architecture",
+    "AI SaaS Case Study",
+    "Enterprise Software Case Studies India",
   ],
-  alternates: {
-    canonical: "https://vervenovatech.com/case-studies",
-  },
-  openGraph: {
-    title: "Engineering Case Studies | Verve Nova Technologies Noida",
-    description: "Detailed breakdowns of high-scale enterprise platforms and mobile systems delivered by Verve Nova Technologies.",
-    url: "https://vervenovatech.com/case-studies",
-    siteName: "Verve Nova Technologies",
-    type: "website",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Case Studies - Verve Nova Tech" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Engineering Case Studies | Verve Nova Technologies",
-    description: "Real-world production breakdowns of enterprise platforms and mobile apps.",
-    creator: "@vervenova",
-  },
-};
+});
 
 export default function CaseStudiesLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Case Studies", path: "/case-studies" },
+  ]);
+
+  return (
+    <>
+      {children}
+      <Script
+        id="case-studies-breadcrumb-ld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
+    </>
+  );
 }

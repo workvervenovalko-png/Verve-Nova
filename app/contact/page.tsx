@@ -25,11 +25,11 @@ export default function ContactPage() {
       accent: "text-emerald-600 bg-emerald-50 border-emerald-200"
     },
     {
-      label: "Registered Headquarters",
-      val: "Sector 10, Indira Nagar, Lucknow",
-      subtext: "Uttar Pradesh 226016, India (MSME: UDYAM-UP-10-0047070)",
+      label: "Main Office & Engineering Hub",
+      val: "Sector 62, Electronic City, Noida",
+      subtext: "Delhi NCR, Uttar Pradesh 201301, India (MSME: UDYAM-UP-10-0047070)",
       icon: MapPin,
-      link: "https://maps.google.com/?q=Sector+10+Indira+Nagar+Lucknow+226016",
+      link: "https://maps.google.com/?q=Sector+62+Electronic+City+Noida+201301",
       accent: "text-indigo-600 bg-indigo-50 border-indigo-200"
     }
   ];

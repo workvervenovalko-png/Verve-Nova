@@ -1,28 +1,32 @@
-import { Metadata } from "next";
+import Script from "next/script";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Corporate Registry & MSME Government Compliance",
-  description: "Official corporate registry, MSME Government of India registration (UDYAM-UP-10-0047070), client verification, and legal identity credentials for Verve Nova Technologies.",
+export const metadata = buildPageMetadata({
+  title: "MSME Govt. Registration & Company Registry (UDYAM-UP-10-0047070)",
+  description:
+    "Official MSME Udyam Registration details, corporate credentials, and compliance verification for Verve Nova Technologies Private Limited (UDYAM-UP-10-0047070).",
+  path: "/registry",
   keywords: [
-    "Verve Nova MSME Registration",
+    "Verve Nova Technologies MSME Registration",
     "UDYAM-UP-10-0047070",
-    "Corporate Verification",
-    "Verve Nova Legal Entity",
-    "Govt Registered Software Agency"
+    "Verified IT Company Noida",
   ],
-  alternates: {
-    canonical: "https://vervenovatech.com/registry",
-  },
-  openGraph: {
-    title: "Corporate Registry & MSME Compliance | Verve Nova Technologies",
-    description: "Verified institutional credentials and legal registration for Verve Nova Technologies.",
-    url: "https://vervenovatech.com/registry",
-    siteName: "Verve Nova Technologies",
-    type: "website",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Registry - Verve Nova Tech" }],
-  },
-};
+});
 
 export default function RegistryLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Company Registry", path: "/registry" },
+  ]);
+
+  return (
+    <>
+      {children}
+      <Script
+        id="registry-breadcrumb-ld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
+    </>
+  );
 }

@@ -103,20 +103,9 @@ export function Footer() {
                     <MapPin className="w-4 h-4 text-cyan-400" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[10px] font-bold text-cyan-400 uppercase tracking-wider">Engineering & Delivery Hub</span>
+                    <span className="text-[10px] font-bold text-cyan-400 uppercase tracking-wider">Main Office &amp; Engineering Hub</span>
                     <span className="text-[11px] font-semibold text-slate-300 leading-snug">
                       Sector 62, Noida, Delhi NCR, UP 201301, India
-                    </span>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3 pt-1">
-                  <div className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-slate-200 shrink-0 shadow-sm border border-white/15">
-                    <MapPin className="w-4 h-4 text-emerald-400" />
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">Registered Corporate HQ</span>
-                    <span className="text-[11px] font-semibold text-slate-300 leading-snug">
-                      Sector 10, Indira Nagar, Lucknow, UP 226016, India
                     </span>
                   </div>
                 </div>

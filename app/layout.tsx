@@ -220,10 +220,10 @@ export default function RootLayout({
                 "location": [
                   {
                     "@type": "Place",
-                    "name": "Verve Nova Technologies - Noida Engineering Hub",
+                    "name": "Verve Nova Technologies - Main Office & Engineering Hub",
                     "address": {
                       "@type": "PostalAddress",
-                      "streetAddress": "Sector 62",
+                      "streetAddress": "Sector 62, Electronic City",
                       "addressLocality": "Noida",
                       "addressRegion": "Uttar Pradesh",
                       "postalCode": "201301",
@@ -233,23 +233,6 @@ export default function RootLayout({
                       "@type": "GeoCoordinates",
                       "latitude": 28.6280,
                       "longitude": 77.3649
-                    }
-                  },
-                  {
-                    "@type": "Place",
-                    "name": "Verve Nova Technologies - Registered HQ",
-                    "address": {
-                      "@type": "PostalAddress",
-                      "streetAddress": "Sector 10, Indira Nagar",
-                      "addressLocality": "Lucknow",
-                      "addressRegion": "Uttar Pradesh",
-                      "postalCode": "226016",
-                      "addressCountry": "IN"
-                    },
-                    "geo": {
-                      "@type": "GeoCoordinates",
-                      "latitude": 26.8833,
-                      "longitude": 80.9933
                     }
                   }
                 ],

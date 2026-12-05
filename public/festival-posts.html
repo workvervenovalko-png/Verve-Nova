@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verve Nova Technologies - Festival Social Media Creatives</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      outline: none !important;
+    }
+    body {
+      background: #0B0F19;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      gap: 60px;
+    }
+    .post-wrapper {
+      width: 1080px;
+      height: 1080px;
+      background: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 25px 80px rgba(0,0,0,0.6);
+      user-select: none;
+    }
+
+    /* Common Post Background */
+    .bg-canvas {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 25% 25%, #FFFFFF 0%, #FAFBFD 55%, #F0F4FA 100%);
+    }
+
+    /* Mandalas */
+    .mandala-tl {
+      position: absolute;
+      top: -100px;
+      left: -100px;
+      width: 380px;
+      height: 380px;
+      pointer-events: none;
+    }
+    .mandala-bl {
+      position: absolute;
+      bottom: -110px;
+      left: -110px;
+      width: 390px;
+      height: 390px;
+      pointer-events: none;
+    }
+
+    /* Right Organic Wave */
+    .right-wave {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 620px;
+      height: 1080px;
+      pointer-events: none;
+    }
+
+    /* Left Content Area */
+    .content-box {
+      position: absolute;
+      top: 65px;
+      left: 75px;
+      width: 490px;
+      z-index: 20;
+    }
+
+    /* Logo Header */
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 45px;
+    }
+    .logo-mark {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+    }
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+    .logo-title {
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 2.5px;
+      color: #1B67B2;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+    .logo-sub {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 4.5px;
+      color: #64748B;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    /* Festive Typography */
+    .festive-pre {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 10px;
+      color: #1E293B;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .festive-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 24px;
+      letter-spacing: -0.5px;
+    }
+    .festive-title.blue-gold {
+      font-size: 74px;
+      background: linear-gradient(135deg, #1B67B2 0%, #2563EB 50%, #F59E0B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .festive-title.saffron-gold {
+      font-size: 64px;
+      background: linear-gradient(135deg, #EA580C 0%, #F59E0B 55%, #D97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Quotes / Blessings */
+    .quote-lead {
+      font-size: 15px;
+      font-weight: 600;
+      color: #334155;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .divider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      width: 320px;
+    }
+    .divider-line {
+      flex: 1;
+      height: 1.5px;
+      background: linear-gradient(90deg, #CBD5E1, #1B67B2);
+    }
+    .divider-diamond {
+      width: 9px;
+      height: 9px;
+      background: #F59E0B;
+      transform: rotate(45deg);
+    }
+    .quote-secondary {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #64748B;
+      line-height: 1.75;
+    }
+
+    /* Bottom Silhouette illustration */
+    .bottom-silhouette {
+      position: absolute;
+      bottom: 20px;
+      left: 60px;
+      width: 440px;
+      height: 270px;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    /* Website domain tag */
+    .website-tag {
+      position: absolute;
+      bottom: 45px;
+      right: 65px;
+      z-index: 30;
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      opacity: 0.95;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Hero Right Graphics Container */
+    .hero-weapon-box {
+      position: absolute;
+      top: 40px;
+      right: 35px;
+      width: 500px;
+      height: 980px;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== POST 1: HAPPY DUSSEHRA ==================== -->
+  <div class="post-wrapper" id="dussehra-post">
+    <div class="bg-canvas"></div>
+
+    <!-- Top-Left Mandala -->
+    <svg class="mandala-tl" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="200" cy="200" r="185" stroke="#1B67B2" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.35"/>
+      <circle cx="200" cy="200" r="155" stroke="#F59E0B" stroke-width="2.5" opacity="0.45"/>
+      <circle cx="200" cy="200" r="125" stroke="#1B67B2" stroke-width="1.5" opacity="0.3"/>
+      <g stroke="#D97706" stroke-width="1.5" opacity="0.4">
+        <path d="M200 15 L200 385 M15 200 L385 200 M70 70 L330 330 M70 330 L330 70"/>
+      </g>
+      <!-- Petals -->
+      <g fill="#F59E0B" opacity="0.2">
+        <path d="M200 60 C218 100 218 140 200 160 C182 140 182 100 200 60 Z"/>
+        <path d="M200 340 C218 300 218 260 200 240 C182 260 182 300 200 340 Z"/>
+        <path d="M60 200 C100 218 140 218 160 200 C140 182 100 182 60 200 Z"/>
+        <path d="M340 200 C300 218 260 218 240 200 C260 182 300 182 340 200 Z"/>
+      </g>
+      <circle cx="200" cy="200" r="42" fill="#1B67B2" opacity="0.15"/>
+      <circle cx="200" cy="200" r="22" fill="#F59E0B" opacity="0.35"/>
+    </svg>
+
+    <!-- Bottom-Left Mandala -->
+    <svg class="mandala-bl" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="200" cy="200" r="185" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.35"/>
+      <circle cx="200" cy="200" r="150" stroke="#1B67B2" stroke-width="2" opacity="0.4"/>
+      <circle cx="200" cy="200" r="115" stroke="#F59E0B" stroke-width="1.5" opacity="0.3"/>
+      <g stroke="#1B67B2" stroke-width="1.5" opacity="0.35">
+        <path d="M200 15 L200 385 M15 200 L385 200 M70 70 L330 330 M70 330 L330 70"/>
+      </g>
+    </svg>
+
+    <!-- Right Organic Wave (Verve Nova Blue & Gold Accent) -->
+    <svg class="right-wave" viewBox="0 0 620 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1B67B2" />
+          <stop offset="35%" stop-color="#15538e" />
+          <stop offset="100%" stop-color="#071930" />
+        </linearGradient>
+        <linearGradient id="goldEdge" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#FDE047" />
+          <stop offset="50%" stop-color="#F59E0B" />
+          <stop offset="100%" stop-color="#B45309" />
+        </linearGradient>
+        <filter id="shadowWave" x="-20%" y="-10%" width="140%" height="120%">
+          <feDropShadow dx="-14" dy="16" stdDeviation="28" flood-color="#0a1b33" flood-opacity="0.4" />
+        </filter>
+      </defs>
+
+      <!-- Main Wave Body -->
+      <g filter="url(#shadowWave)">
+        <path d="M160 0 C80 240 30 420 120 650 C200 830 130 980 70 1080 L620 1080 L620 0 Z" fill="url(#waveGrad)" />
+      </g>
+
+      <!-- Golden Border Wave Line -->
+      <path d="M160 0 C80 240 30 420 120 650 C200 830 130 980 70 1080" stroke="url(#goldEdge)" stroke-width="5" fill="none" opacity="0.95" />
+
+      <!-- Soft Radial Light Highlights -->
+      <circle cx="410" cy="440" r="300" fill="#38BDF8" opacity="0.18" filter="blur(65px)" />
+      <circle cx="360" cy="530" r="220" fill="#F59E0B" opacity="0.15" filter="blur(55px)" />
+    </svg>
+
+    <!-- Content Area Left -->
+    <div class="content-box">
+      <!-- Verve Nova Logo Header -->
+      <div class="logo-container">
+        <!-- Verve Nova Vector Logo Icon -->
+        <svg class="logo-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 30 L45 75 L60 48 L75 75 L95 30" stroke="#1B67B2" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M45 75 L60 48 L75 75" stroke="#F59E0B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-title">VERVE NOVA</span>
+          <span class="logo-sub">TECHNOLOGIES</span>
+        </div>
+      </div>
+
+      <!-- Festive Greeting -->
+      <div class="festive-pre">H A P P Y</div>
+      <h1 class="festive-title blue-gold">Dussehra</h1>
+
+      <!-- Blessing Lead -->
+      <p class="quote-lead">
+        May the triumph of Lord Rama over evil inspire your path with courage, wisdom, and boundless success.
+      </p>
+
+      <!-- Divider -->
+      <div class="divider-wrap">
+        <div class="divider-line"></div>
+        <div class="divider-diamond"></div>
+        <div class="divider-line"></div>
+      </div>
+
+      <!-- Secondary Message -->
+      <p class="quote-secondary">
+        On this auspicious festival of Vijayadashami, may every obstacle turn into opportunity and divine light lead your personal and professional journey!
+      </p>
+    </div>
+
+    <!-- Bottom Silhouette (Lord Rama & Ayodhya Temples) -->
+    <svg class="bottom-silhouette" viewBox="0 0 500 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ramaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.95" />
+          <stop offset="60%" stop-color="#EA580C" stop-opacity="0.8" />
+          <stop offset="100%" stop-color="#1B67B2" stop-opacity="0.45" />
+        </linearGradient>
+      </defs>
+
+      <!-- Temples Silhouette in Background -->
+      <g fill="#EA580C" opacity="0.28">
+        <!-- Temple Spire 1 -->
+        <path d="M240 260 L260 155 L280 260 Z"/>
+        <path d="M255 155 L260 140 L265 155 Z"/>
+        <circle cx="260" cy="138" r="3"/>
+        <!-- Temple Spire 2 -->
+        <path d="M290 260 L315 175 L340 260 Z"/>
+        <path d="M310 175 L315 160 L320 175 Z"/>
+        <!-- Domes -->
+        <path d="M200 260 Q220 215 240 260 Z"/>
+        <path d="M335 260 Q355 225 375 260 Z"/>
+      </g>
+
+      <!-- Lord Rama Archer Silhouette in Foreground -->
+      <g fill="url(#ramaGrad)">
+        <!-- Sun Halo -->
+        <circle cx="130" cy="170" r="70" fill="#FEF08A" opacity="0.25"/>
+        <circle cx="130" cy="170" r="50" fill="#FDE047" opacity="0.35"/>
+
+        <!-- Figure drawing bow -->
+        <path d="M125 150 Q130 180 135 220 L150 260 L120 260 L115 220 Z"/>
+        <circle cx="130" cy="132" r="12"/>
+        <path d="M124 125 L130 110 L136 125 Z"/>
+        <!-- Quiver with arrows -->
+        <rect x="110" y="130" width="8" height="40" rx="3" transform="rotate(-20 110 130)"/>
+        <!-- Arms -->
+        <path d="M130 145 L165 150 L175 160" stroke="url(#ramaGrad)" stroke-width="9" stroke-linecap="round"/>
+        <path d="M130 145 L105 155 L95 165" stroke="url(#ramaGrad)" stroke-width="9" stroke-linecap="round"/>
+        <!-- Grand Bow -->
+        <path d="M90 95 Q60 165 95 240" stroke="#EA580C" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+        <!-- Bowstring -->
+        <line x1="90" y1="95" x2="165" y2="165" stroke="#FDE047" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <line x1="165" y1="165" x2="95" y2="240" stroke="#FDE047" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <!-- Arrow -->
+        <line x1="85" y1="162" x2="195" y2="168" stroke="#F59E0B" stroke-width="3"/>
+        <path d="M195 168 L178 160 L178 176 Z" fill="#F59E0B"/>
+      </g>
+    </svg>
+
+    <!-- Hero 3D Weapon: Golden Bow & Arrow (Right Side) -->
+    <div class="hero-weapon-box">
+      <svg width="450" height="880" viewBox="0 0 450 880" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="goldShaft" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#FFFBEB" />
+            <stop offset="25%" stop-color="#FDE047" />
+            <stop offset="60%" stop-color="#F59E0B" />
+            <stop offset="85%" stop-color="#D97706" />
+            <stop offset="100%" stop-color="#78350F" />
+          </linearGradient>
+
+          <linearGradient id="goldBlade" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="25%" stop-color="#FDE047" />
+            <stop offset="65%" stop-color="#D97706" />
+            <stop offset="100%" stop-color="#78350F" />
+          </linearGradient>
+
+          <linearGradient id="clothRed" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#EF4444" />
+            <stop offset="30%" stop-color="#DC2626" />
+            <stop offset="70%" stop-color="#991B1B" />
+            <stop offset="100%" stop-color="#450A0A" />
+          </linearGradient>
+
+          <radialGradient id="marigoldGrad" cx="35%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#FEF08A" />
+            <stop offset="30%" stop-color="#FBBF24" />
+            <stop offset="70%" stop-color="#F59E0B" />
+            <stop offset="100%" stop-color="#92400E" />
+          </radialGradient>
+
+          <filter id="weaponGlow" x="-20%" y="-10%" width="140%" height="120%">
+            <feDropShadow dx="-12" dy="20" stdDeviation="24" flood-color="#000000" flood-opacity="0.7" />
+          </filter>
+        </defs>
+
+        <g filter="url(#weaponGlow)">
+          <!-- Central Arrow Shaft -->
+          <rect x="215" y="75" width="20" height="730" rx="10" fill="url(#goldShaft)" />
+
+          <!-- Upper Bow Arc -->
+          <path d="M225 75 Q100 200 130 380 Q145 460 225 480" stroke="url(#goldBlade)" stroke-width="32" stroke-linecap="round" fill="none"/>
+          <path d="M225 75 Q100 200 130 380 Q145 460 225 480" stroke="#FEF08A" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.85"/>
+
+          <!-- Lower Bow Arc -->
+          <path d="M225 480 Q145 500 130 580 Q100 760 225 805" stroke="url(#goldBlade)" stroke-width="32" stroke-linecap="round" fill="none"/>
+          <path d="M225 480 Q145 500 130 580 Q100 760 225 805" stroke="#FEF08A" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.85"/>
+
+          <!-- Bow String -->
+          <line x1="225" y1="80" x2="225" y2="800" stroke="#FFFFFF" stroke-width="4.5" opacity="0.95" />
+          <line x1="225" y1="80" x2="225" y2="800" stroke="#FDE047" stroke-width="1.8" />
+
+          <!-- Golden Arrow Head Top -->
+          <path d="M225 15 L255 80 L225 65 L195 80 Z" fill="url(#goldBlade)" />
+          <path d="M225 15 L225 65 L195 80 Z" fill="#FFFFFF" opacity="0.6"/>
+
+          <!-- Marigold Flower Garland (Genda Phool) around center -->
+          <g>
+            <circle cx="210" cy="425" r="22" fill="url(#marigoldGrad)" />
+            <circle cx="240" cy="425" r="22" fill="url(#marigoldGrad)" />
+            <circle cx="195" cy="450" r="24" fill="url(#marigoldGrad)" />
+            <circle cx="225" cy="455" r="26" fill="url(#marigoldGrad)" />
+            <circle cx="255" cy="450" r="24" fill="url(#marigoldGrad)" />
+            <circle cx="210" cy="485" r="22" fill="url(#marigoldGrad)" />
+            <circle cx="240" cy="485" r="22" fill="url(#marigoldGrad)" />
+          </g>
+
+          <!-- Flowing Sacred Red Cloth with Gold Borders -->
+          <path d="M205 470 C165 510 135 580 175 680 C190 715 225 730 205 800 L245 820 C275 730 235 670 245 600 C255 540 245 480 205 470 Z" fill="url(#clothRed)" />
+          <path d="M175 680 C190 715 225 730 205 800" stroke="#FDE047" stroke-width="6.5" fill="none" />
+          <path d="M245 820 C275 730 235 670 245 600" stroke="#FDE047" stroke-width="6.5" fill="none" />
+
+          <!-- Flying Ribbon Tail Right -->
+          <path d="M235 475 C295 510 365 550 335 620 C315 660 265 670 295 730 L325 735 C355 670 365 610 315 540 C285 500 245 480 235 475 Z" fill="url(#clothRed)" />
+          <path d="M335 620 C315 660 265 670 295 730" stroke="#FDE047" stroke-width="6.5" fill="none" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Website URL -->
+    <div class="website-tag">
+      <span>www.vervenovatech.com</span>
+    </div>
+  </div>
+
+
+  <!-- ==================== POST 2: HAPPY VIJAYADASHAMI ==================== -->
+  <div class="post-wrapper" id="dashami-post">
+    <div class="bg-canvas"></div>
+
+    <!-- Top-Left Mandala -->
+    <svg class="mandala-tl" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="200" cy="200" r="185" stroke="#EA580C" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.35"/>
+      <circle cx="200" cy="200" r="155" stroke="#1B67B2" stroke-width="2.5" opacity="0.45"/>
+      <circle cx="200" cy="200" r="125" stroke="#EA580C" stroke-width="1.5" opacity="0.3"/>
+      <g stroke="#F59E0B" stroke-width="1.5" opacity="0.4">
+        <path d="M200 15 L200 385 M15 200 L385 200 M70 70 L330 330 M70 330 L330 70"/>
+      </g>
+      <!-- Petals -->
+      <g fill="#EA580C" opacity="0.2">
+        <path d="M200 60 C218 100 218 140 200 160 C182 140 182 100 200 60 Z"/>
+        <path d="M200 340 C218 300 218 260 200 240 C182 260 182 300 200 340 Z"/>
+        <path d="M60 200 C100 218 140 218 160 200 C140 182 100 182 60 200 Z"/>
+        <path d="M340 200 C300 218 260 218 240 200 C260 182 300 182 340 200 Z"/>
+      </g>
+      <circle cx="200" cy="200" r="42" fill="#EA580C" opacity="0.15"/>
+      <circle cx="200" cy="200" r="22" fill="#1B67B2" opacity="0.35"/>
+    </svg>
+
+    <!-- Bottom-Left Mandala -->
+    <svg class="mandala-bl" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="200" cy="200" r="185" stroke="#1B67B2" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.35"/>
+      <circle cx="200" cy="200" r="150" stroke="#EA580C" stroke-width="2" opacity="0.4"/>
+      <circle cx="200" cy="200" r="115" stroke="#1B67B2" stroke-width="1.5" opacity="0.3"/>
+    </svg>
+
+    <!-- Right Organic Wave (Warm Saffron with Royal Navy Accent - Matching Reference) -->
+    <svg class="right-wave" viewBox="0 0 620 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="waveGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#EA580C" />
+          <stop offset="40%" stop-color="#C2410C" />
+          <stop offset="80%" stop-color="#1E3A8A" />
+          <stop offset="100%" stop-color="#0F172A" />
+        </linearGradient>
+        <linearGradient id="goldEdge2" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#FEF08A" />
+          <stop offset="50%" stop-color="#F59E0B" />
+          <stop offset="100%" stop-color="#D97706" />
+        </linearGradient>
+        <filter id="shadowWave2" x="-20%" y="-10%" width="140%" height="120%">
+          <feDropShadow dx="-14" dy="16" stdDeviation="28" flood-color="#7c2d12" flood-opacity="0.35" />
+        </filter>
+      </defs>
+
+      <!-- Main Wave Body -->
+      <g filter="url(#shadowWave2)">
+        <path d="M160 0 C80 230 30 430 120 640 C190 810 120 970 70 1080 L620 1080 L620 0 Z" fill="url(#waveGrad2)" />
+      </g>
+
+      <!-- Golden Border Wave -->
+      <path d="M160 0 C80 230 30 430 120 640 C190 810 120 970 70 1080" stroke="url(#goldEdge2)" stroke-width="5" fill="none" opacity="0.95" />
+
+      <!-- Soft Radial Light Highlight -->
+      <circle cx="410" cy="420" r="300" fill="#FBBF24" opacity="0.22" filter="blur(65px)" />
+      <circle cx="360" cy="510" r="220" fill="#EA580C" opacity="0.2" filter="blur(55px)" />
+    </svg>
+
+    <!-- Content Area Left -->
+    <div class="content-box">
+      <!-- Verve Nova Logo Header -->
+      <div class="logo-container">
+        <!-- Verve Nova Vector Logo Icon -->
+        <svg class="logo-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 30 L45 75 L60 48 L75 75 L95 30" stroke="#1B67B2" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M45 75 L60 48 L75 75" stroke="#F59E0B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-title">VERVE NOVA</span>
+          <span class="logo-sub">TECHNOLOGIES</span>
+        </div>
+      </div>
+
+      <!-- Festive Greeting -->
+      <div class="festive-pre">H A P P Y</div>
+      <h1 class="festive-title saffron-gold">Vijayadashami</h1>
+
+      <!-- Blessing Lead -->
+      <p class="quote-lead">
+        May the supreme divine power bless you with unyielding strength, clarity of thought, and limitless prosperity.
+      </p>
+
+      <!-- Divider -->
+      <div class="divider-wrap">
+        <div class="divider-line"></div>
+        <div class="divider-diamond"></div>
+        <div class="divider-line"></div>
+      </div>
+
+      <!-- Secondary Message -->
+      <p class="quote-secondary">
+        On this auspicious Dashami, may truth dispel all falsehood, courage conquer fear, and innovation guide you toward victory in every endeavor!
+      </p>
+    </div>
+
+    <!-- Bottom Silhouette (Maa Durga Victory / Lion Silhouette & Temples) -->
+    <svg class="bottom-silhouette" viewBox="0 0 500 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="durgaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#EA580C" stop-opacity="0.95" />
+          <stop offset="60%" stop-color="#F59E0B" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#1B67B2" stop-opacity="0.4" />
+        </linearGradient>
+      </defs>
+
+      <!-- Temple Spire in Background -->
+      <g fill="#F59E0B" opacity="0.25">
+        <path d="M260 260 L285 155 L310 260 Z"/>
+        <path d="M280 155 L285 140 L290 155 Z"/>
+        <circle cx="285" cy="138" r="3.5"/>
+        <path d="M320 260 L345 180 L370 260 Z"/>
+        <path d="M220 260 Q240 220 260 260 Z"/>
+      </g>
+
+      <!-- Goddess Durga on Lion Silhouette (Exact Style from Reference) -->
+      <g fill="url(#durgaGrad)">
+        <!-- Aura Circle -->
+        <circle cx="150" cy="165" r="75" fill="#FEF08A" opacity="0.25"/>
+        <circle cx="150" cy="165" r="52" fill="#FDE047" opacity="0.35"/>
+
+        <!-- Lion Body & Mane -->
+        <path d="M90 260 Q110 230 140 220 Q165 210 190 230 Q210 245 220 260 Z" />
+        <!-- Lion Head & Roar -->
+        <path d="M190 215 Q210 195 225 215 Q220 230 200 235 Z" />
+        <!-- Lion Legs -->
+        <rect x="95" y="240" width="14" height="25" rx="5" />
+        <rect x="135" y="240" width="14" height="25" rx="5" />
+        <rect x="180" y="245" width="14" height="20" rx="5" />
+        <rect x="205" y="245" width="14" height="20" rx="5" />
+
+        <!-- Maa Durga Figure Seated on Lion -->
+        <path d="M140 165 C135 190 130 210 150 225 C160 220 165 200 155 175 Z" />
+        <circle cx="147" cy="148" r="11" />
+        <path d="M141 142 L147 126 L153 142 Z" />
+
+        <!-- Divine Arms & Weapons -->
+        <path d="M148 160 Q175 140 185 125" stroke="url(#durgaGrad)" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <path d="M148 165 Q180 160 195 155" stroke="url(#durgaGrad)" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <path d="M148 170 Q180 180 190 195" stroke="url(#durgaGrad)" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <!-- Trishul held in front hand -->
+        <line x1="140" y1="210" x2="210" y2="105" stroke="#EA580C" stroke-width="3.5"/>
+        <path d="M210 105 L218 88 L226 105 Z" fill="#EA580C"/>
+
+        <!-- Left side weapons -->
+        <path d="M142 160 Q120 140 110 125" stroke="url(#durgaGrad)" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <path d="M142 165 Q115 160 100 155" stroke="url(#durgaGrad)" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <path d="M142 170 Q118 180 110 195" stroke="url(#durgaGrad)" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <!-- Sudarshan Chakra -->
+        <circle cx="110" cy="120" r="10" stroke="#F59E0B" stroke-width="3" fill="none"/>
+      </g>
+    </svg>
+
+    <!-- Hero 3D Weapon (Right Side: Golden Trishul With Marigold & Red Cloth) -->
+    <div class="hero-weapon-box">
+      <svg width="450" height="880" viewBox="0 0 450 880" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="trishulGold" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#FFFBEB" />
+            <stop offset="25%" stop-color="#FDE047" />
+            <stop offset="60%" stop-color="#F59E0B" />
+            <stop offset="90%" stop-color="#D97706" />
+            <stop offset="100%" stop-color="#78350F" />
+          </linearGradient>
+
+          <linearGradient id="prongsGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="20%" stop-color="#FEF08A" />
+            <stop offset="55%" stop-color="#F59E0B" />
+            <stop offset="85%" stop-color="#B45309" />
+            <stop offset="100%" stop-color="#451A03" />
+          </linearGradient>
+
+          <filter id="trishulGlow" x="-20%" y="-10%" width="140%" height="120%">
+            <feDropShadow dx="-12" dy="20" stdDeviation="24" flood-color="#000000" flood-opacity="0.75" />
+          </filter>
+        </defs>
+
+        <g filter="url(#trishulGlow)">
+          <!-- Long Golden Staff / Shaft -->
+          <rect x="215" y="225" width="22" height="590" rx="11" fill="url(#trishulGold)" />
+          <!-- Engraved Metallic Bands on Shaft -->
+          <rect x="211" y="265" width="30" height="10" rx="4" fill="url(#prongsGold)" />
+          <rect x="211" y="315" width="30" height="10" rx="4" fill="url(#prongsGold)" />
+          <rect x="211" y="550" width="30" height="10" rx="4" fill="url(#prongsGold)" />
+          <rect x="211" y="700" width="30" height="10" rx="4" fill="url(#prongsGold)" />
+
+          <!-- Trishul Center Spear Prong -->
+          <path d="M226 35 L248 155 L226 140 L204 155 Z" fill="url(#prongsGold)" />
+          <rect x="219" y="135" width="14" height="105" fill="url(#trishulGold)" />
+
+          <!-- Left Curved Prong -->
+          <path d="M219 195 C155 175 125 115 140 55 C145 85 165 125 219 145 Z" fill="url(#prongsGold)" />
+          <path d="M140 55 L150 85 L135 80 Z" fill="#FFFFFF" />
+
+          <!-- Right Curved Prong -->
+          <path d="M233 195 C297 175 327 115 312 55 C307 85 287 125 233 145 Z" fill="url(#prongsGold)" />
+          <path d="M312 55 L302 85 L317 80 Z" fill="#FFFFFF" />
+
+          <!-- Center Ornamental Base Mount -->
+          <path d="M200 205 C200 195 252 195 252 205 L243 235 L209 235 Z" fill="url(#prongsGold)" />
+
+          <!-- Marigold Flower Garland (Genda Phool) around neck -->
+          <g>
+            <circle cx="200" cy="275" r="22" fill="url(#marigoldGrad)" />
+            <circle cx="230" cy="275" r="23" fill="url(#marigoldGrad)" />
+            <circle cx="255" cy="285" r="21" fill="url(#marigoldGrad)" />
+            <circle cx="190" cy="305" r="23" fill="url(#marigoldGrad)" />
+            <circle cx="220" cy="310" r="25" fill="url(#marigoldGrad)" />
+            <circle cx="250" cy="315" r="22" fill="url(#marigoldGrad)" />
+            <circle cx="210" cy="340" r="22" fill="url(#marigoldGrad)" />
+            <circle cx="240" cy="345" r="20" fill="url(#marigoldGrad)" />
+          </g>
+
+          <!-- Flowing Sacred Red Cloth with Gold Borders -->
+          <path d="M195 320 C145 370 125 440 165 550 C185 600 225 630 200 730 L250 750 C275 650 225 590 240 510 C255 440 250 350 195 320 Z" fill="url(#clothRed)" />
+          <path d="M165 550 C185 600 225 630 200 730" stroke="#FDE047" stroke-width="7" fill="none" />
+          <path d="M250 750 C275 650 225 590 240 510" stroke="#FDE047" stroke-width="7" fill="none" />
+
+          <!-- Flying Ribbon Tail Right -->
+          <path d="M235 330 C295 380 375 420 345 500 C325 545 270 560 305 630 L340 635 C370 560 380 490 325 420 C290 370 245 340 235 330 Z" fill="url(#clothRed)" />
+          <path d="M345 500 C325 545 270 560 305 630" stroke="#FDE047" stroke-width="7" fill="none" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Website URL -->
+    <div class="website-tag">
+      <span>www.vervenovatech.com</span>
+    </div>
+  </div>
+
+</body>
+</html>
