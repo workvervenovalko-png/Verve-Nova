@@ -166,7 +166,7 @@ Primary Category Tag: "${selectedTopic.primaryTag}"
 Target SEO Keywords to weave naturally: ${selectedTopic.targetKeywords.join(", ")}
 
 Follow this exact high-converting editorial structure inside "content" (Markdown):
-1. Compelling Introduction + **Key Takeaways** bullet list
+1. Compelling Introduction (start directly with ## Introduction — NEVER use single # H1 inside content) + **Key Takeaways** bullet list (use "- " for bullets, never "*" for bullets or footnotes)
 2. Deep-dive ## sections explaining the core concepts / technologies
 3. A clear **Markdown Comparison Table** (\`| Criteria | Option A | Option B |\`) comparing options, cost, speed, or ROI
 4. ## Real-World Business Applications & ROI (how startups & enterprises benefit)

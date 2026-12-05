@@ -38,16 +38,24 @@ export function BlogContentRenderer({ post }: BlogContentRendererProps) {
 
   // Helper to render markdown content with clean styling
   const renderInline = (text: string) => {
-    const parts = text.split(/(\*\*[^*]+\*\*)/g);
-    return parts.map((part, i) =>
-      part.startsWith("**") && part.endsWith("**") ? (
-        <strong key={i} className="font-bold text-slate-950">
-          {part.slice(2, -2)}
-        </strong>
-      ) : (
-        <React.Fragment key={i}>{part}</React.Fragment>
-      )
-    );
+    const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+    return parts.map((part, i) => {
+      if (part.startsWith("**") && part.endsWith("**")) {
+        return (
+          <strong key={i} className="font-bold text-slate-950">
+            {part.slice(2, -2)}
+          </strong>
+        );
+      }
+      if (part.startsWith("*") && part.endsWith("*")) {
+        return (
+          <em key={i} className="italic text-slate-600">
+            {part.slice(1, -1)}
+          </em>
+        );
+      }
+      return <React.Fragment key={i}>{part.replace(/\*/g, "")}</React.Fragment>;
+    });
   };
 
   const renderFormattedContent = (content: string) => {
@@ -140,11 +148,21 @@ export function BlogContentRenderer({ post }: BlogContentRendererProps) {
         return;
       }
 
+      // H1 Headings (render cleanly as H2 without #)
+      if (line.startsWith("# ")) {
+        elements.push(
+          <h2 key={index} className="text-2xl sm:text-3xl font-extrabold text-slate-950 mt-10 mb-4 tracking-tight border-b border-slate-200 pb-3">
+            {renderInline(line.replace(/^#+\s*/, ""))}
+          </h2>
+        );
+        return;
+      }
+
       // H2 Headings
       if (line.startsWith("## ")) {
         elements.push(
           <h2 key={index} className="text-2xl sm:text-3xl font-extrabold text-slate-950 mt-12 mb-4 tracking-tight border-b border-slate-200 pb-3">
-            {line.replace("## ", "")}
+            {renderInline(line.replace("## ", ""))}
           </h2>
         );
         return;
@@ -154,7 +172,7 @@ export function BlogContentRenderer({ post }: BlogContentRendererProps) {
       if (line.startsWith("### ")) {
         elements.push(
           <h3 key={index} className="text-xl sm:text-2xl font-bold text-slate-900 mt-8 mb-3 tracking-tight">
-            {line.replace("### ", "")}
+            {renderInline(line.replace("### ", ""))}
           </h3>
         );
         return;
@@ -269,11 +287,6 @@ export function BlogContentRenderer({ post }: BlogContentRendererProps) {
                   <p className="text-sm font-extrabold text-slate-950 leading-tight">Verve Nova Technologies</p>
                   <p className="text-xs font-medium text-slate-500 leading-tight mt-0.5">Software Engineering & Cloud Architecture</p>
                 </div>
-              </div>
-
-              <div className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Verified Dispatch</span>
               </div>
             </div>
           </header>
