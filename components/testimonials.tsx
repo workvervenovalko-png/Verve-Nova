@@ -3,11 +3,18 @@
 import React, { useState, useEffect } from "react";
 import { Star, ArrowRight, ShieldCheck, ExternalLink, Smartphone, CheckCircle2, Globe, Sparkles, Building2 } from "lucide-react";
 import Link from "next/link";
-import { Testimonial } from "@/lib/testimonials-data";
+import { Testimonial, testimonials as staticTestimonials } from "@/lib/testimonials-data";
 import { getPublishedReviews } from "@/app/actions/reviews";
 import { motion } from "framer-motion";
 
 const LIVE_VERIFIED_PROJECTS = [
+  {
+    name: "COCOON (gococoon.store)",
+    tag: "D2C E-Commerce Boutique",
+    platform: "Live Storefront",
+    desc: "Slow-fashion crochet boutique built for Mehak Agarwal with fast UPI checkout & custom variants.",
+    url: "https://www.gococoon.store/",
+  },
   {
     name: "ServiceHub",
     tag: "Live Android App",
@@ -33,15 +40,15 @@ const LIVE_VERIFIED_PROJECTS = [
 
 export function Testimonials() {
   const [index, setIndex] = useState(0);
-  const [reviews, setReviews] = useState<Testimonial[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [reviews, setReviews] = useState<Testimonial[]>(staticTestimonials);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     async function fetchReviews() {
       try {
         const res = await getPublishedReviews();
-        if (res.success && res.reviews) {
-          const formatted: Testimonial[] = res.reviews.map((r: any) => ({
+        if (res.success && Array.isArray(res.reviews) && res.reviews.length > 0) {
+          const dbReviews: Testimonial[] = res.reviews.map((r: any) => ({
             id: r.id,
             name: r.name,
             role: r.role,
@@ -58,10 +65,18 @@ export function Testimonials() {
             verificationUrl: r.linkedIn || r.websiteUrl || undefined,
             submittedAt: r.submittedAt,
           }));
-          setReviews(formatted);
+          // Merge DB reviews with curated project-owner reviews (avoid duplicate by author name)
+          const dbNames = new Set(dbReviews.map((d) => d.name.toLowerCase().trim()));
+          const merged = [
+            ...dbReviews,
+            ...staticTestimonials.filter(
+              (st) => !dbNames.has(st.name.toLowerCase().trim())
+            ),
+          ];
+          setReviews(merged);
         }
-      } catch (e) {
-        // Fallback
+      } catch {
+        // Keep staticTestimonials fallback
       } finally {
         setLoading(false);
       }

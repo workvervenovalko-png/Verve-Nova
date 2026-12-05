@@ -171,8 +171,8 @@ export const projectsData: ProjectCaseStudy[] = [
     review: {
       quote:
         "From architecture to Play Store launch in 6 weeks—Verve Nova nailed every detail. The siren alert system and automated technician wallet cut our dispatch overhead by more than half.",
-      author: "Sahil Verma",
-      role: "Founder, ServiceHub",
+      author: "Sahil",
+      role: "Founder & Operations Lead, ServiceHub Technologies",
       rating: 5
     }
   },
@@ -304,9 +304,9 @@ export const projectsData: ProjectCaseStudy[] = [
     ],
     review: {
       quote:
-        "Verve Nova built us a rock-solid AI transcription platform in 5 weeks. Our users love how fast large audio files upload and convert into clean, ready-to-publish transcripts.",
-      author: "David Miller",
-      role: "Director, Advance Transcription",
+        "Working with Verve Nova felt like having an in-house senior engineering squad. Their chunked upload pipeline and cloud optimization cut our monthly AWS bill by 40%.",
+      author: "Vivek Mishra",
+      role: "Engineering Lead, Advance Transcription",
       rating: 5
     }
   },
@@ -348,9 +348,9 @@ export const projectsData: ProjectCaseStudy[] = [
     ],
     review: {
       quote:
-        "Our new portal immediately elevated how enterprise clients perceive Siora Infra Design. The 3D presentation and clean project structure helped us win bigger infrastructure mandates.",
-      author: "Vikramaditya Kapoor",
-      role: "Managing Partner, Siora Infra Design",
+        "The web portal Verve Nova built for our architectural firm is unmatched in visual clarity and speed. It immediately elevated how enterprise clients view our work.",
+      author: "Ar. S. Agnihotri",
+      role: "Principal Partner, Siora Infra Design",
       rating: 5
     }
   }
