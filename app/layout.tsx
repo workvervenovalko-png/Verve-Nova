@@ -150,6 +150,9 @@ export const metadata: Metadata = {
   },
   verification: {
     google: 'GfKcs2U6i040Xdk3gc6yBf27eDH2FyIyiqlP4GxQgYE',
+    other: {
+      'msvalidate.01': '2293EAFBD62BF16BB3C9FA2E39CB0565',
+    },
   },
 }
 
