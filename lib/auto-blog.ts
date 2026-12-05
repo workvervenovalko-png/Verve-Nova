@@ -183,6 +183,43 @@ Return ONLY a JSON object with these exact keys:
   "content": "Full Markdown article (1100-1500 words) following the exact 7-part structure above."
 }`;
 
+  // Dynamically select best available chat model on this Groq account
+  let selectedModel = "llama-3.1-8b-instant";
+  try {
+    const modelsRes = await fetch("https://api.groq.com/openai/v1/models", {
+      headers: { Authorization: `Bearer ${groqApiKey}` },
+    });
+    if (modelsRes.ok) {
+      const modelsJson = await modelsRes.json();
+      const availableIds: string[] = (modelsJson?.data || [])
+        .map((m: any) => String(m.id))
+        .filter(
+          (id: string) =>
+            !id.includes("whisper") &&
+            !id.includes("tts") &&
+            !id.includes("guard") &&
+            !id.includes("safeguard")
+        );
+      const preferredOrder = [
+        "llama-3.3-70b-versatile",
+        "openai/gpt-oss-120b",
+        "meta-llama/llama-4-maverick-17b-128e-instruct",
+        "meta-llama/llama-4-scout-17b-16e-instruct",
+        "qwen/qwen3-32b",
+        "llama-3.1-8b-instant",
+        "openai/gpt-oss-20b",
+      ];
+      const match = preferredOrder.find((p) => availableIds.includes(p));
+      if (match) {
+        selectedModel = match;
+      } else if (availableIds.length > 0) {
+        selectedModel = availableIds[0];
+      }
+    }
+  } catch {
+    // Fallback to llama-3.1-8b-instant
+  }
+
   const groqRes = await fetch(
     "https://api.groq.com/openai/v1/chat/completions",
     {
@@ -192,7 +229,7 @@ Return ONLY a JSON object with these exact keys:
         Authorization: `Bearer ${groqApiKey}`,
       },
       body: JSON.stringify({
-        model: "llama-3.3-70b-versatile",
+        model: selectedModel,
         temperature: 0.65,
         max_tokens: 3200,
         response_format: { type: "json_object" },
