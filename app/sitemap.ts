@@ -4,6 +4,7 @@ import { servicesData } from '@/lib/services-data';
 import { industriesData } from '@/lib/industries-data';
 import { internshipRoles } from '@/lib/internship-data';
 import { projectsData } from '@/lib/projects-data';
+import { localSeoPages } from '@/lib/local-seo-data';
 import { getPublicBlogs } from '@/app/actions/admin';
 
 // Revalidate sitemap every 1 hour (ISR) so new blog posts & roles reflect automatically
@@ -80,6 +81,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }));
 
+  // 4c. Noida & Delhi NCR Local SEO Landing Pages
+  const locationEntries: MetadataRoute.Sitemap = localSeoPages.map((loc) => ({
+    url: `${baseUrl}/locations/${loc.slug}`,
+    lastModified: now,
+    changeFrequency: 'weekly',
+    priority: 0.92,
+  }));
+
   // 5. Career & Internship Tracks
   const internshipSlugs = Object.keys(internshipRoles);
   const internshipDetailEntries: MetadataRoute.Sitemap = internshipSlugs.map((slug) => ({
@@ -121,6 +130,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...industryEntries,
     ...productEntries,
     ...projectEntries,
+    ...locationEntries,
     ...internshipDetailEntries,
     ...internshipApplyEntries,
     ...blogEntries,

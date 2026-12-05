@@ -89,6 +89,25 @@ export const SEO_TOPIC_BANK: AutoBlogTopic[] = [
       "Next.js E-Commerce India",
     ],
   },
+  {
+    topic: "Custom Software & Website Development Cost in Noida & Delhi NCR (2026 Pricing Breakdown)",
+    primaryTag: "Software Engineering",
+    targetKeywords: [
+      "Website Development Cost in Noida",
+      "Software Development Company in Noida",
+      "Custom Software Cost India",
+      "Delhi NCR IT Company",
+    ],
+  },
+  {
+    topic: "How Delhi NCR Businesses Use Agentic AI & WhatsApp Automation to Cut Support Costs by 60%",
+    primaryTag: "Agentic AI",
+    targetKeywords: [
+      "AI Automation Agency Delhi NCR",
+      "WhatsApp AI Chatbot Noida",
+      "Agentic AI Workflows India",
+    ],
+  },
 ];
 
 function slugify(input: string): string {

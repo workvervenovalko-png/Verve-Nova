@@ -292,6 +292,17 @@ export function Footer() {
           </div>
         </div>
 
+        {/* Noida & Delhi NCR Local SEO Links */}
+        <div className="py-5 border-t border-white/10 flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-2 text-[10px] font-semibold text-slate-400">
+          <span className="text-[#38bdf8] uppercase tracking-widest font-bold">Noida &amp; Delhi NCR:</span>
+          <Link href="/locations/software-development-company-noida" className="hover:text-white transition-colors">Software Company in Noida</Link>
+          <Link href="/locations/mobile-app-development-company-noida" className="hover:text-white transition-colors">App Development in Noida</Link>
+          <Link href="/locations/website-development-company-noida" className="hover:text-white transition-colors">Website Development in Noida</Link>
+          <Link href="/locations/ai-automation-company-delhi-ncr" className="hover:text-white transition-colors">AI Agency Delhi NCR</Link>
+          <Link href="/locations/software-development-company-greater-noida" className="hover:text-white transition-colors">Greater Noida</Link>
+          <Link href="/locations/software-development-company-gurgaon" className="hover:text-white transition-colors">Gurgaon</Link>
+        </div>
+
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-white/15 flex flex-col md:flex-row justify-between items-center gap-6">
           <p className="text-[11px] font-bold text-slate-400 tracking-[0.3em] uppercase">
