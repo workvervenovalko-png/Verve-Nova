@@ -1,0 +1,45 @@
+# Verve Nova Technologies
+
+> Verve Nova Technologies (VNT) is an MSME-registered custom software development, mobile app, cloud architecture, and Agentic AI engineering company based in Sector 62, Noida, Delhi NCR, India (UDYAM-UP-10-0047070). We build scalable web platforms, iOS & Android apps, D2C e-commerce storefronts, enterprise CRM/ERP suites, and autonomous AI workflows for startups and global enterprises.
+
+## Main Office & Contact
+- Location: Sector 62, Electronic City, Noida, Uttar Pradesh 201301, India (Serving Noida, Greater Noida, Delhi NCR, Gurgaon, Pan-India & Global US/UK/UAE clients)
+- Phone / WhatsApp: +91 7380663685
+- Email: contact@vervenovatech.com
+- Website: https://vervenovatech.com
+- MSME Udyam Registration: UDYAM-UP-10-0047070
+
+## Core Services
+- [Custom Software & Web Engineering](https://vervenovatech.com/software-engineering): Next.js, React, TypeScript, Node.js, Python SaaS platforms & enterprise systems.
+- [Mobile App Development](https://vervenovatech.com/services/mobile-applications): Flutter, React Native, native Android & iOS production apps.
+- [Agentic AI & Automation](https://vervenovatech.com/ai-automation): Multi-agent AI workflows, custom RAG chatbots, LLM integrations & process automation.
+- [Cloud Infrastructure & DevOps](https://vervenovatech.com/cloud-infrastructure): AWS, GCP, Kubernetes, CI/CD & Cloud FinOps optimization.
+- [Cybersecurity & VAPT](https://vervenovatech.com/cybersecurity): Vulnerability Assessment, Penetration Testing & zero-trust API security.
+- [Digital Experience & E-Commerce](https://vervenovatech.com/digital-experience): High-converting D2C storefronts and 3D interactive web portals.
+
+## Proprietary SaaS Products
+- [VNT Billzer](https://vervenovatech.com/products/verve-ledger): Cloud POS, GST billing & multi-branch inventory SaaS (Live: https://verve-ledger.vercel.app/).
+- [Verve CRM](https://vervenovatech.com/products/verve-crm): Intelligent sales pipeline & lead retention CRM (Live: https://www.vervenovatechcrm.online/login).
+- [Verve ERP](https://vervenovatech.com/products/verve-erp): Enterprise resource planning for logistics, HR, finance & production.
+
+## Verified Case Studies & Client Portfolio
+- [COCOON (gococoon.store)](https://vervenovatech.com/projects/cocoon): Slow-fashion crochet D2C e-commerce boutique built in 3 weeks for Founder Mehak Agarwal.
+- [ChotU (छोटू)](https://vervenovatech.com/projects/chotu): Zero-commission 3-app hyperlocal quick-commerce ecosystem (Customer, Merchant, Rider) built in 8 weeks.
+- [ServiceHub](https://vervenovatech.com/projects/servicehub): Play Store-live on-demand home-repair app with real-time dispatch & technician wallets built in 6 weeks.
+- [Advance Transcription](https://vervenovatech.com/projects/advance-transcription): AI speech-to-text SaaS platform with chunked uploads & 40% AWS cost savings.
+- [Siora Infra Design](https://vervenovatech.com/projects/siora-infra-design): Interactive 3D construction & infrastructure web portal.
+
+## Noida & Delhi NCR Regional Pages
+- [Software Development Company in Noida](https://vervenovatech.com/locations/software-development-company-noida)
+- [Mobile App Development Company in Noida](https://vervenovatech.com/locations/mobile-app-development-company-noida)
+- [Website Development Company in Noida](https://vervenovatech.com/locations/website-development-company-noida)
+- [AI Automation Agency in Delhi NCR](https://vervenovatech.com/locations/ai-automation-company-delhi-ncr)
+- [Software Development Company in Greater Noida](https://vervenovatech.com/locations/software-development-company-greater-noida)
+- [Software Development Company in Gurgaon](https://vervenovatech.com/locations/software-development-company-gurgaon)
+
+## Key Pages
+- [Engineering Blog](https://vervenovatech.com/blog)
+- [Client Testimonials (4.9/5 Rating)](https://vervenovatech.com/testimonials)
+- [Pricing & MVP Packages](https://vervenovatech.com/pricing)
+- [MSME Company Registry](https://vervenovatech.com/registry)
+- [Book a Free Consultation](https://vervenovatech.com/contact)
