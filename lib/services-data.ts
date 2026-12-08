@@ -701,5 +701,88 @@ export const servicesData: Record<string, ServiceDetail> = {
       "Vendor Management"
     ],
     ctaText: "Get Expert Advice"
+  },
+
+  // CX, BPO & Tech Support
+  "customer-support-bpo": {
+    title: "Customer Support & CX (BPO)",
+    subtitle: "Omnichannel Customer Experience & Managed Support Operations.",
+    overview: "Consistent, empathetic customer communication directly drives retention and repeat sales. Our brand-trained CX and BPO operations pods manage high-volume inquiries across WhatsApp, email, live chat, Instagram DMs, and voice—allowing founders and core teams to focus on growth without managing hiring or shift logistics.",
+    deliverableLabel: "Support Operations",
+    deliverables: [
+      {
+        title: "Omnichannel Support Desk (Voice, Chat & Email)",
+        description: "Fast, brand-aligned responses across WhatsApp Business, live chat, email ticketing, and inbound/outbound voice calls."
+      },
+      {
+        title: "D2C Order, COD & Appointment Operations",
+        description: "End-to-end handling of Shopify/e-commerce order tracking, COD confirmations, returns/exchanges, and clinic or consultation booking desks."
+      },
+      {
+        title: "Lead Qualification & Retention Calls",
+        description: "Proactive outbound follow-ups on Meta/Google ad leads, appointment reminders, and customer feedback loops."
+      }
+    ],
+    capabilities: [
+      "WhatsApp Business & Social DM Support",
+      "Inbound & Outbound Voice Operations",
+      "Shopify & Logistics Workflow Handling",
+      "7-Day & Global Shift Coverage"
+    ],
+    ctaText: "Launch Your Support Pod"
+  },
+  "technical-support": {
+    title: "Tier-1 & Tier-2 Tech Support",
+    subtitle: "Engineering-Backed SaaS Support, Onboarding & Troubleshooting.",
+    overview: "Modern software, SaaS platforms, and Shopify/e-commerce apps require support teams who understand technology—not rigid call-center scripts. Our technical support pods are staffed by professionals with real web and API familiarity, resolving 80%+ of Tier-1 and Tier-2 issues independently before escalating genuine code bugs to your core engineers.",
+    deliverableLabel: "Technical Support Scope",
+    deliverables: [
+      {
+        title: "SaaS Onboarding & Helpdesk Ops",
+        description: "Guided user onboarding, product walkthroughs, and SLA-driven ticket resolution in Zendesk, Intercom, Freshdesk, and HubSpot."
+      },
+      {
+        title: "API, Webhook & Log Troubleshooting",
+        description: "Hands-on diagnosis of integration issues, webhook payloads, CSS/theme conflicts, and application logs with clean engineering escalations."
+      },
+      {
+        title: "L1/L2 Application Maintenance",
+        description: "Continuous bug triage, staging verification, and proactive uptime monitoring for live web and mobile products."
+      }
+    ],
+    capabilities: [
+      "Zendesk, Intercom & Freshdesk Mastery",
+      "HTML/CSS, React & API Diagnostics",
+      "Clean Bug Reproduction & Escalations",
+      "Off-Hours & Live Event Coverage"
+    ],
+    ctaText: "Deploy Tech Support"
+  },
+  "virtual-operations": {
+    title: "Managed Support Pods (BPO)",
+    subtitle: "Dedicated Remote Support & Overflow Operations Teams.",
+    overview: "Whether you are a fast-growing startup scaling support capacity or an agency handling seasonal volume spikes, building an in-house operations team takes months. We deploy lean, NDA-protected 1 to 5+ seat support pods that plug seamlessly into your CRM, helpdesk, and SOPs—starting with a low-risk 1-week pilot.",
+    deliverableLabel: "Pod Models",
+    deliverables: [
+      {
+        title: "Dedicated 1–5+ Seat Support Pods",
+        description: "Trained customer experience and technical support specialists dedicated exclusively to your brand workflows and SLAs."
+      },
+      {
+        title: "White-Label Agency & Overflow Support",
+        description: "Silent sub-contracting capacity for BPOs, marketing agencies, and SaaS teams during product launches, weekends, or international shifts."
+      },
+      {
+        title: "1-Week Pilot Deployment",
+        description: "Rapid onboarding onto your tools and tone guidelines with measurable First Response Time (FRT) and CSAT tracking."
+      }
+    ],
+    capabilities: [
+      "Zero Hiring & Infrastructure Overhead",
+      "NDA-Protected SLA Operations",
+      "Hindi, English & Global Shift Support",
+      "CRM, HubSpot & Zoho Integration"
+    ],
+    ctaText: "Start a 1-Week Pilot"
   }
 };

@@ -148,6 +148,38 @@ const specializedServiceMetadata: Record<string, { title: string; desc: string; 
       "Digital Marketing Agency",
       "Performance Marketing"
     ]
+  },
+  "customer-support-bpo": {
+    title: "Managed Customer Support & CX Operations (BPO) | Verve Nova",
+    desc: "Dedicated remote customer support & BPO pods in Noida & Delhi NCR. WhatsApp, Email, Live Chat, D2C order/COD support, and voice operations with 7-day coverage.",
+    keywords: [
+      "Customer Support Outsourcing India",
+      "Managed CX Services Noida",
+      "D2C WhatsApp Support Team",
+      "BPO Customer Support Partner",
+      "Omnichannel Support Outsourcing"
+    ]
+  },
+  "technical-support": {
+    title: "Tier-1 & Tier-2 Technical Support Pods for SaaS | Verve Nova",
+    desc: "Engineering-backed Tier-1 and Tier-2 technical support teams for SaaS startups and app makers. Helpdesk ops (Zendesk/Intercom), API/log debugging, and onboarding.",
+    keywords: [
+      "SaaS Technical Support Outsourcing India",
+      "Tier 1 Tier 2 Tech Support Team",
+      "Outsourced Helpdesk Support",
+      "Customer Onboarding Support Pod",
+      "Application Maintenance Support"
+    ]
+  },
+  "virtual-operations": {
+    title: "Managed Support Pods & White-Label BPO Overflow | Verve Nova",
+    desc: "Flexible 1–5+ seat remote customer support and virtual operations pods for startups, D2C brands, and agencies. NDA-protected with a 1-week pilot option.",
+    keywords: [
+      "Dedicated Support Pod India",
+      "White Label BPO Overflow Partner",
+      "Remote Customer Operations Team",
+      "Startup Support Outsourcing"
+    ]
   }
 };
 

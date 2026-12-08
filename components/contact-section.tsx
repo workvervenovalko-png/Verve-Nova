@@ -226,6 +226,8 @@ export function ContactSection() {
                         {[
                           "Custom Mobile Application (iOS & Android)",
                           "Full-Stack Web Application / Platform",
+                          "Managed Customer Support & CX (BPO)",
+                          "Tier-1 / Tier-2 Technical Support Pod",
                           "AI Integration & Automated Workflows",
                           "Enterprise CRM & ERP Systems",
                           "Cloud Architecture, DevOps & Database Migration",
@@ -259,6 +261,7 @@ export function ContactSection() {
                         </SelectTrigger>
                         <SelectContent side="bottom" sideOffset={4} className="rounded-xl bg-white border-slate-200 shadow-2xl text-slate-900">
                           {[
+                            "₹18,000 – ₹75,000 / mo (Support Pod Retainer)",
                             "Under ₹1,00,000 (MVP / Starter)",
                             "₹1,00,000 – ₹3,00,000 (Standard SaaS / App)",
                             "₹3,00,000 – ₹10,00,000 (Complex Multi-Module)",

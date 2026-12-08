@@ -11,6 +11,7 @@ import {
   BarChart3,
   Cloud,
   ShieldCheck,
+  Headphones,
   ChevronRight,
   ArrowRight,
 } from "lucide-react";
@@ -91,6 +92,15 @@ export function Services() {
         { name: "IT Consulting", slug: "it-consulting" },
       ],
     },
+    {
+      title: "CX, BPO & Tech Support",
+      icon: Headphones,
+      items: [
+        { name: "Customer Support (BPO)", slug: "customer-support-bpo" },
+        { name: "Tier-1 & Tier-2 Tech Support", slug: "technical-support" },
+        { name: "Managed Support Pods", slug: "virtual-operations" },
+      ],
+    },
   ];
 
   return (
@@ -106,12 +116,12 @@ export function Services() {
             Solutions for <span className="text-[#1b67b2]">Your Business</span>
           </h2>
           <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
-            High-performance engineering capabilities tailored for rapid scale and digital transformation.
+            High-performance engineering, AI automation, and managed customer &amp; technical support capabilities tailored for rapid scale.
           </p>
         </div>
 
-        {/* AppSquadz Signature 8-Card Grid (Top border line + rounded-br-[40px]) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        {/* 9-Card Symmetrical Grid (Top border line + rounded-br-[40px]) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
           {serviceCategories.map((category, index) => {
             const Icon = category.icon;
             return (

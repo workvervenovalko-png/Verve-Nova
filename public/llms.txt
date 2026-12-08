@@ -16,6 +16,9 @@
 - [Cloud Infrastructure & DevOps](https://vervenovatech.com/cloud-infrastructure): AWS, GCP, Kubernetes, CI/CD & Cloud FinOps optimization.
 - [Cybersecurity & VAPT](https://vervenovatech.com/cybersecurity): Vulnerability Assessment, Penetration Testing & zero-trust API security.
 - [Digital Experience & E-Commerce](https://vervenovatech.com/digital-experience): High-converting D2C storefronts and 3D interactive web portals.
+- [Customer Support & CX (BPO)](https://vervenovatech.com/services/customer-support-bpo): Omnichannel WhatsApp, Email, Live Chat, Voice & D2C order/appointment support pods.
+- [Tier-1 & Tier-2 Technical Support](https://vervenovatech.com/services/technical-support): Engineering-backed SaaS onboarding, Zendesk/Intercom helpdesk ops & API/log debugging.
+- [Managed Support Pods](https://vervenovatech.com/services/virtual-operations): Dedicated 1–5+ remote support teams & white-label overflow capacity.
 
 ## Proprietary SaaS Products
 - [VNT Billzer](https://vervenovatech.com/products/verve-ledger): Cloud POS, GST billing & multi-branch inventory SaaS (Live: https://verve-ledger.vercel.app/).

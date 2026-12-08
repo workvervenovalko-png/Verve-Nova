@@ -30,14 +30,17 @@ import {
   Search,
   ChevronRight,
   ExternalLink,
-  ShieldAlert
+  ShieldAlert,
+  Headphones,
+  LifeBuoy,
+  Users
 } from "lucide-react";
 
 interface ServiceItem {
   id: string;
   slug: string;
   title: string;
-  category: "Web & Mobile" | "AI & Automation" | "Enterprise & Cloud" | "Security & Audits" | "Design & Growth";
+  category: "Web & Mobile" | "AI & Automation" | "Enterprise & Cloud" | "Security & Audits" | "Design & Growth" | "CX, BPO & Tech Support";
   badge: string;
   description: string;
   icon: React.ComponentType<{ className?: string }>;
@@ -259,9 +262,46 @@ const allServices: ServiceItem[] = [
     deliverables: ["Sub-Second Core Web Vitals", "Dynamic OpenGraph & Schema", "Sitemap & Robots Automation"],
     techStack: ["Next.js SSR", "Google Search Console", "Lighthouse"],
   },
+
+  // CX, BPO & Tech Support
+  {
+    id: "customer-support-bpo",
+    slug: "customer-support-bpo",
+    title: "Customer Support & CX Operations (BPO)",
+    category: "CX, BPO & Tech Support",
+    badge: "Omnichannel CX",
+    description: "Brand-trained remote support pods managing WhatsApp, Email, Live Chat, Instagram DMs, D2C order/COD confirmations, and voice support across 7 days.",
+    icon: Headphones,
+    deliverables: ["WhatsApp, Chat & Voice Support", "D2C Order, COD & Returns Desk", "Lead Calling & Appointment Booking"],
+    techStack: ["WhatsApp Business", "Shopify", "HubSpot", "Zoho CRM"],
+    featured: true,
+  },
+  {
+    id: "technical-support",
+    slug: "technical-support",
+    title: "Tier-1 & Tier-2 Technical Support",
+    category: "CX, BPO & Tech Support",
+    badge: "Tech-Trained Pods",
+    description: "Engineering-backed technical support for SaaS, web platforms, and app makers—handling user onboarding, API/log debugging, and clean bug escalations.",
+    icon: LifeBuoy,
+    deliverables: ["SaaS Onboarding & Helpdesk Ops", "API, Webhook & Theme Debugging", "L1/L2 Application Maintenance"],
+    techStack: ["Zendesk", "Intercom", "Freshdesk", "Jira"],
+    featured: true,
+  },
+  {
+    id: "virtual-operations",
+    slug: "virtual-operations",
+    title: "Managed Support Pods & Overflow Ops",
+    category: "CX, BPO & Tech Support",
+    badge: "Flexible Seats",
+    description: "Lean 1–5+ seat dedicated remote teams and white-label overflow capacity for startups, D2C brands, and agencies—starting with a low-risk 1-week pilot.",
+    icon: Users,
+    deliverables: ["Dedicated 1–5+ Seat Support Pods", "White-Label Agency Overflow", "7-Day & Global Shift Coverage"],
+    techStack: ["SLA Monitoring", "NDA Protected", "CSAT Tracking", "CRM Sync"],
+  },
 ];
 
-const categories = ["All Services", "Web & Mobile", "AI & Automation", "Enterprise & Cloud", "Security & Audits", "Design & Growth"] as const;
+const categories = ["All Services", "Web & Mobile", "AI & Automation", "Enterprise & Cloud", "Security & Audits", "Design & Growth", "CX, BPO & Tech Support"] as const;
 
 export default function ServicesPage() {
   const [activeCategory, setActiveCategory] = useState<string>("All Services");
@@ -301,7 +341,7 @@ export default function ServicesPage() {
             </h1>
 
             <p className="text-base sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed mb-10 font-normal">
-              From high-concurrency web platforms and mobile ecosystems to enterprise software, cloud infrastructure, and AI automation. We architect robust digital products with 100% IP ownership, transparent agile delivery, and zero vendor lock-in.
+              From high-concurrency web platforms, mobile apps, and AI automation to managed customer support (BPO) and Tier-1/Tier-2 tech support pods. We help businesses build, launch, and support digital products with full confidentiality and zero vendor lock-in.
             </p>
 
             {/* Quick Guarantees Bar */}
@@ -543,7 +583,7 @@ export default function ServicesPage() {
             Technologies Powering Our Client Systems
           </h3>
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 max-w-4xl mx-auto">
-            {["Next.js 15", "React 19", "TypeScript", "React Native", "Flutter", "Node.js", "Python", "PostgreSQL", "Supabase", "Docker", "AWS", "Redis", "OpenAI API", "Tailwind CSS"].map((tech) => (
+            {["Next.js 15", "React 19", "TypeScript", "React Native", "Flutter", "Node.js", "Python", "PostgreSQL", "Supabase", "Docker", "AWS", "OpenAI API", "Zendesk", "Intercom", "WhatsApp Business", "Tailwind CSS"].map((tech) => (
               <span
                 key={tech}
                 className="px-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 hover:border-blue-400 hover:text-[#1b67b2] transition-colors"
