@@ -38,8 +38,32 @@ export function BlogContentRenderer({ post }: BlogContentRendererProps) {
 
   // Helper to render markdown content with clean styling
   const renderInline = (text: string) => {
-    const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+    const parts = text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*)/g);
     return parts.map((part, i) => {
+      const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+      if (linkMatch) {
+        const [, label, href] = linkMatch;
+        const isInternal = href.startsWith("/");
+        return isInternal ? (
+          <Link
+            key={i}
+            href={href}
+            className="font-semibold text-[#1b67b2] underline underline-offset-4 hover:text-blue-800 transition-colors"
+          >
+            {label}
+          </Link>
+        ) : (
+          <a
+            key={i}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#1b67b2] underline underline-offset-4 hover:text-blue-800 transition-colors"
+          >
+            {label}
+          </a>
+        );
+      }
       if (part.startsWith("**") && part.endsWith("**")) {
         return (
           <strong key={i} className="font-bold text-slate-950">

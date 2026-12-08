@@ -20,7 +20,8 @@ export function BlogArchiveClient({ initialBlogs }: BlogArchiveClientProps) {
     "Mobile Applications",
     "Enterprise Systems",
     "AI & Automation",
-    "Cybersecurity & VAPT"
+    "Cybersecurity & VAPT",
+    "CX & Tech Support"
   ];
 
   const filteredBlogs = initialBlogs.filter((blog) => {
