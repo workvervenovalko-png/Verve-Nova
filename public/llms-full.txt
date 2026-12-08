@@ -8,6 +8,11 @@ Verve Nova Technologies (VNT) is an MSME-registered software development and Age
 - Rapid MVP delivery (1–3 weeks for websites/D2C stores, 4–8 weeks for full-stack SaaS & mobile apps)
 - Serving Noida, Greater Noida, Delhi NCR, Gurgaon, pan-India, and global clients (US, UK, UAE)
 
+## Managed CX, BPO & Technical Support Services
+- **Customer Support & CX Operations (BPO)** (https://vervenovatech.com/services/customer-support-bpo): Dedicated remote pods handling WhatsApp Business, Email, Live Chat, Instagram DMs, Inbound/Outbound Voice, D2C order/COD confirmations, returns, and clinic appointment booking across 7 days.
+- **Tier-1 & Tier-2 Technical Support** (https://vervenovatech.com/services/technical-support): Engineering-backed SaaS onboarding, Zendesk/Intercom/Freshdesk helpdesk operations, API/webhook & log debugging, Shopify/theme troubleshooting, and L1/L2 application maintenance.
+- **Managed Support Pods & White-Label Overflow** (https://vervenovatech.com/services/virtual-operations): Lean 1–5+ seat remote support teams and NDA-protected overflow capacity for startups, D2C brands, and agencies—with a 1-week pilot option.
+
 ## Verified Client Reviews
 - **Mehak Agarwal (Founder, COCOON — gococoon.store):** "Verve Nova understood the soul of COCOON from day one. They turned my vision for a warm, handcrafted slow-fashion boutique into a super-fast online store that customers genuinely enjoy shopping on."
 - **Sahil (Founder, ServiceHub Technologies):** "Outstanding engineering team! They rebuilt our technician dispatch, live tracking, and wallet system cleanly—highly recommended for any mobile or web project."

@@ -22,6 +22,8 @@ export function Footer() {
       { name: "Cloud Ops", href: "/cloud-infrastructure" },
       { name: "Cybersecurity", href: "/cybersecurity" },
       { name: "Enterprise Solutions", href: "/enterprise-solutions" },
+      { name: "CX & BPO Support", href: "/services/customer-support-bpo" },
+      { name: "Tech Support", href: "/services/technical-support" },
     ],
     registry: [
       { name: "Privacy Protocol", href: "/privacy" },
@@ -76,7 +78,7 @@ export function Footer() {
               </Link>
               <div className="h-px w-full max-w-[140px] bg-gradient-to-r from-blue-500/50 to-transparent my-1 hidden md:block" />
               <p className="text-[11px] text-slate-300 font-semibold leading-relaxed max-w-xs uppercase tracking-wider">
-                Full-Stack Software Engineering • Mobile Apps • AI & Cloud Infrastructure.
+                Full-Stack Software Engineering • Mobile Apps • AI, CX &amp; Tech Support.
               </p>
             </div>
 
