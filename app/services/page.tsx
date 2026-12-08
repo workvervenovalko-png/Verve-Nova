@@ -368,15 +368,15 @@ export default function ServicesPage() {
       </section>
 
       {/* Filter and Search Bar */}
-      <section className="py-8 px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-200 sticky top-[72px] z-30 shadow-xs backdrop-blur-md bg-white/95">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <section className="py-6 px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-200 sticky top-[72px] z-30 shadow-xs backdrop-blur-md bg-white/95">
+        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4">
           {/* Category Filter Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-none">
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 w-full lg:w-auto">
             {categories.map((category) => (
               <button
                 key={category}
                 onClick={() => setActiveCategory(category)}
-                className={`px-4 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+                className={`px-3.5 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
                   activeCategory === category
                     ? "bg-[#1b67b2] text-white shadow-md shadow-blue-500/20"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 border border-transparent"
@@ -388,7 +388,7 @@ export default function ServicesPage() {
           </div>
 
           {/* Search Box */}
-          <div className="relative w-full md:w-72">
+          <div className="relative w-full lg:w-64 shrink-0">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
