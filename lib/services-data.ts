@@ -9,6 +9,20 @@ export interface ServiceDetail {
   }[];
   capabilities: string[];
   ctaText: string;
+  detailedSections?: {
+    heading: string;
+    body: string;
+  }[];
+  tools?: string[];
+  pricingSummary?: {
+    label: string;
+    price: string;
+    details: string;
+  }[];
+  faqs?: {
+    q: string;
+    a: string;
+  }[];
 }
 
 export const servicesData: Record<string, ServiceDetail> = {
@@ -707,20 +721,20 @@ export const servicesData: Record<string, ServiceDetail> = {
   "customer-support-bpo": {
     title: "Customer Support & CX (BPO)",
     subtitle: "Omnichannel Customer Experience & Managed Support Operations.",
-    overview: "Consistent, empathetic customer communication directly drives retention and repeat sales. Our brand-trained CX and BPO operations pods manage high-volume inquiries across WhatsApp, email, live chat, Instagram DMs, and voice—allowing founders and core teams to focus on growth without managing hiring or shift logistics.",
+    overview: "Consistent, empathetic customer communication directly drives retention, reduces Return-to-Origin (RTO) losses, and turns first-time buyers into repeat customers. Our brand-trained CX and BPO operations pods manage high-volume inquiries across WhatsApp Business, email, live chat, Instagram DMs, and inbound/outbound voice—allowing founders and clinic/D2C operators to scale smoothly across 7 days without the overhead of recruiting, shift scheduling, or payroll management.",
     deliverableLabel: "Support Operations",
     deliverables: [
       {
         title: "Omnichannel Support Desk (Voice, Chat & Email)",
-        description: "Fast, brand-aligned responses across WhatsApp Business, live chat, email ticketing, and inbound/outbound voice calls."
+        description: "Fast, brand-aligned responses across WhatsApp Business, live chat, email ticketing, Instagram DMs, and inbound/outbound voice calls with strict First Response Time (FRT) SLAs."
       },
       {
         title: "D2C Order, COD & Appointment Operations",
-        description: "End-to-end handling of Shopify/e-commerce order tracking, COD confirmations, returns/exchanges, and clinic or consultation booking desks."
+        description: "End-to-end handling of Shopify/WooCommerce order tracking, COD verification calls to prevent fake RTO shipments, NDR courier follow-ups, returns/exchanges, and clinic or consultation booking desks."
       },
       {
         title: "Lead Qualification & Retention Calls",
-        description: "Proactive outbound follow-ups on Meta/Google ad leads, appointment reminders, and customer feedback loops."
+        description: "Proactive outbound follow-ups on Meta and Google ad leads, appointment confirmation reminders, feedback collection, and repeat-purchase nudges."
       }
     ],
     capabilities: [
@@ -729,25 +743,87 @@ export const servicesData: Record<string, ServiceDetail> = {
       "Shopify & Logistics Workflow Handling",
       "7-Day & Global Shift Coverage"
     ],
+    detailedSections: [
+      {
+        heading: "Why D2C Brands, Clinics & Startups Outsource CX to Verve Nova",
+        body: "Most fast-growing Indian consumer brands and clinics face two broken choices: either burn core team hours replying to repetitive WhatsApp and tracking queries, or sign rigid 25-seat contracts with traditional call centers that sound scripted and robotic. Verve Nova bridges that gap with lean, brand-trained remote pods starting from just 1 to 2 dedicated specialists. Our agents learn your exact brand tone, product/treatment FAQs, and shipping or booking SOPs within 48 hours—reducing RTO losses by 25–40% through proactive COD verification and NDR calling, while capturing evening and weekend sales inquiries that otherwise go cold."
+      },
+      {
+        heading: "Seamless Integration Into Your Existing Stack & Workflows",
+        body: "There is zero disruption to your existing operations. Our team plugs directly into your Shopify store, Shiprocket/Delhivery shipping dashboards, WhatsApp Business API (Wati, Interakt, Aisensy, or DelightChat), HubSpot/Zoho CRM, and helpdesk inbox. Every interaction is tagged and logged cleanly, and you receive a daily end-of-day (EOD) summary covering ticket volume, top customer objections, COD conversion rate, and unresolved escalations."
+      },
+      {
+        heading: "Built-In Tech & Automation Advantage",
+        body: "Because Verve Nova Technologies is also a full-stack software and AI engineering studio, our CX pods do not stop at manual ticket replies. Whenever we spot repetitive customer friction—such as manual appointment reminders, broken checkout flows, or missing order-tracking webhooks—our engineering team can optionally set up automated WhatsApp triggers, AI FAQ triage, and CRM sync pipelines alongside your human support desk."
+      }
+    ],
+    tools: [
+      "WhatsApp Business API",
+      "Shopify & WooCommerce",
+      "Shiprocket / Delhivery",
+      "Wati / Interakt / Aisensy",
+      "Freshdesk & Zendesk",
+      "HubSpot & Zoho CRM",
+      "Instagram & Meta Business Suite"
+    ],
+    pricingSummary: [
+      {
+        label: "1-Week Trial Pilot",
+        price: "₹7,500 – ₹10,000",
+        details: "Test live WhatsApp, email, and order/appointment response speed on your real customer queue before committing."
+      },
+      {
+        label: "1 Dedicated Full-Time Seat",
+        price: "₹22,000 – ₹35,000 / mo",
+        details: "Single brand-trained specialist covering 8-hour shifts (6 days/week) across WhatsApp, email, and voice."
+      },
+      {
+        label: "2-Seat 7-Day Managed Pod",
+        price: "₹48,000 – ₹75,000 / mo",
+        details: "Full morning + evening & weekend coverage for scaling D2C brands, multi-clinic chains, and high-volume campaigns."
+      }
+    ],
+    faqs: [
+      {
+        q: "How much does a dedicated customer support pod cost in India?",
+        a: "A single dedicated full-time remote customer support specialist typically ranges from ₹22,000 to ₹35,000 per month depending on voice/shift requirements, while a 2-person pod providing 7-day morning and evening coverage ranges from ₹48,000 to ₹75,000 per month."
+      },
+      {
+        q: "Can we start with a 1-week trial before signing a monthly retainer?",
+        a: "Yes. We recommend starting with a low-risk 1-week pilot so you can verify our First Response Time (FRT), brand tone, and resolution quality on live customer tickets and WhatsApp queries."
+      },
+      {
+        q: "Do your agents handle WhatsApp, Shopify, Shiprocket, and Instagram DMs?",
+        a: "Yes. Our teams work directly inside WhatsApp Business (including Wati, Interakt, and Aisensy), Shopify, WooCommerce, Shiprocket, Instagram/Facebook DMs, Zoho CRM, HubSpot, and Freshdesk/Zendesk."
+      },
+      {
+        q: "Can you cover evenings, Sundays, and COD confirmation calls?",
+        a: "Yes. Our 2-seat pod structure is specifically designed to cover peak evening hours (7 PM–11 PM) and weekends, alongside proactive outbound COD verification and NDR courier recovery calls."
+      },
+      {
+        q: "How do you protect customer data and brand confidentiality?",
+        a: "Every engagement is governed by a mutual Non-Disclosure Agreement (NDA), role-based tool access (with zero personal device downloads), and strict data privacy protocols."
+      }
+    ],
     ctaText: "Launch Your Support Pod"
   },
   "technical-support": {
     title: "Tier-1 & Tier-2 Tech Support",
     subtitle: "Engineering-Backed SaaS Support, Onboarding & Troubleshooting.",
-    overview: "Modern software, SaaS platforms, and Shopify/e-commerce apps require support teams who understand technology—not rigid call-center scripts. Our technical support pods are staffed by professionals with real web and API familiarity, resolving 80%+ of Tier-1 and Tier-2 issues independently before escalating genuine code bugs to your core engineers.",
+    overview: "Modern software, SaaS platforms, AI products, and Shopify/WordPress app makers require support teams who understand code and APIs—not rigid call-center scripts. Our technical support pods are staffed by professionals with real web, JavaScript, API, and database familiarity, resolving 80%+ of Tier-1 and Tier-2 user issues independently so your core product engineers stay focused on shipping roadmap features.",
     deliverableLabel: "Technical Support Scope",
     deliverables: [
       {
         title: "SaaS Onboarding & Helpdesk Ops",
-        description: "Guided user onboarding, product walkthroughs, and SLA-driven ticket resolution in Zendesk, Intercom, Freshdesk, and HubSpot."
+        description: "Guided user onboarding walkthroughs, workspace configuration, billing/subscription assistance, and SLA-driven ticket resolution across Zendesk, Intercom, Freshdesk, and Crisp."
       },
       {
         title: "API, Webhook & Log Troubleshooting",
-        description: "Hands-on diagnosis of integration issues, webhook payloads, CSS/theme conflicts, and application logs with clean engineering escalations."
+        description: "Hands-on diagnosis of REST API integration errors, webhook payload failures, CORS/auth issues, Shopify/WordPress CSS theme conflicts, and browser console/server log inspection."
       },
       {
-        title: "L1/L2 Application Maintenance",
-        description: "Continuous bug triage, staging verification, and proactive uptime monitoring for live web and mobile products."
+        title: "L1/L2 Application Maintenance & Clean Escalations",
+        description: "Reproducing reported bugs in staging, fixing minor frontend/configuration defects directly, and writing clean, developer-ready Jira or Linear escalation tickets."
       }
     ],
     capabilities: [
@@ -756,25 +832,87 @@ export const servicesData: Record<string, ServiceDetail> = {
       "Clean Bug Reproduction & Escalations",
       "Off-Hours & Live Event Coverage"
     ],
+    detailedSections: [
+      {
+        heading: "Stop Distracting Senior Developers With Repetitive Support Tickets",
+        body: "At early-stage and growth-stage SaaS companies, every time a product engineer stops coding to help a customer configure a webhook, fix an embedded widget, or debug a CSV import error, sprint velocity drops sharply. Yet outsourcing to a non-technical call center fails because generic agents cannot read JSON responses or inspect browser DevTools. Verve Nova's technical support pods solve both problems: our specialists carry real HTML/CSS, JavaScript/React, Node.js, and REST API fluency, letting them solve Tier-1 and Tier-2 issues end-to-end before escalating genuine backend defects."
+      },
+      {
+        heading: "Built for SaaS Platforms, Shopify/WordPress Apps & Live Event Tech",
+        body: "Whether you run an Indian SME SaaS product needing bilingual (Hindi + English) customer hand-holding, a Shopify/WordPress plugin studio receiving daily merchant theme-integration tickets, or an AI/event-tech platform running live global events over weekends, we adapt to your exact technical stack. We document recurring issues into your Help Center/Notion knowledge base so ticket volume drops over time even as your active user base grows."
+      },
+      {
+        heading: "Global Shift Coverage & Structured SLA Reporting",
+        body: "We support IST business hours, overlapping US/UK/EU time zones, and dedicated weekend/live-event spikes. Every escalated ticket includes exact reproduction steps, screen recordings, affected tenant IDs, and API/console error traces inside Jira, Linear, or GitHub Issues."
+      }
+    ],
+    tools: [
+      "Zendesk & Intercom",
+      "Freshdesk & Crisp",
+      "Jira & Linear",
+      "Postman & REST/Webhooks",
+      "Browser DevTools & Cloud Logs",
+      "Shopify Admin & Liquid/CSS",
+      "HubSpot & Notion"
+    ],
+    pricingSummary: [
+      {
+        label: "Part-Time / Trial Tech Support",
+        price: "₹18,000 – ₹25,000 / mo",
+        details: "Ideal for micro-SaaS and Shopify/WordPress app makers needing daily queue clearance and merchant setup help."
+      },
+      {
+        label: "Dedicated Tier-1/Tier-2 Engineer",
+        price: "₹35,000 – ₹55,000 / mo",
+        details: "Full-time developer-trained technical support & onboarding specialist embedded in your Slack and helpdesk."
+      },
+      {
+        label: "24/7 or US+India Shift Tech Pod",
+        price: "₹75,000+ / mo",
+        details: "Multi-shift technical coverage for global SaaS, AI agent platforms, and live event-tech products."
+      }
+    ],
+    faqs: [
+      {
+        q: "How is Verve Nova's Tech Support different from a regular BPO?",
+        a: "Our technical support agents have hands-on software and web engineering backgrounds. They understand REST APIs, webhooks, JSON payloads, HTML/CSS, React, and application logs—allowing them to resolve Tier-1 and Tier-2 issues instead of blindly forwarding every ticket to your developers."
+      },
+      {
+        q: "Which helpdesk and engineering tools do you support?",
+        a: "We work natively inside Intercom, Zendesk, Freshdesk, Crisp, HubSpot Service Hub, Jira, Linear, GitHub Issues, Postman, and Slack/Microsoft Teams."
+      },
+      {
+        q: "Can your team handle both live customer onboarding calls and written tickets?",
+        a: "Yes. For B2B and SME SaaS platforms, our specialists conduct live screen-share onboarding walkthroughs, data import assistance, and Hindi/English voice support alongside chat and email queues."
+      },
+      {
+        q: "Do you cover US/UK time zones or weekend live events?",
+        a: "Yes. We offer flexible shift structures covering India business hours, US/UK overlapping shifts, and weekend or live-event surge windows."
+      },
+      {
+        q: "Can we start with 1 support engineer on a short pilot?",
+        a: "Yes. Most SaaS teams start with a 1-week or 1-month single-seat pilot on their Intercom/Zendesk queue and scale up once they verify resolution quality."
+      }
+    ],
     ctaText: "Deploy Tech Support"
   },
   "virtual-operations": {
     title: "Managed Support Pods (BPO)",
     subtitle: "Dedicated Remote Support & Overflow Operations Teams.",
-    overview: "Whether you are a fast-growing startup scaling support capacity or an agency handling seasonal volume spikes, building an in-house operations team takes months. We deploy lean, NDA-protected 1 to 5+ seat support pods that plug seamlessly into your CRM, helpdesk, and SOPs—starting with a low-risk 1-week pilot.",
+    overview: "Whether you are a fast-growing startup scaling customer operations or an agency/BPO handling seasonal volume spikes, building an in-house operations team takes months of hiring and training. We deploy lean, NDA-protected 1 to 5+ seat support pods that plug seamlessly into your CRM, helpdesk, and SLAs—starting with a low-risk 1-week pilot and zero infrastructure overhead.",
     deliverableLabel: "Pod Models",
     deliverables: [
       {
         title: "Dedicated 1–5+ Seat Support Pods",
-        description: "Trained customer experience and technical support specialists dedicated exclusively to your brand workflows and SLAs."
+        description: "Trained customer experience and technical support specialists dedicated exclusively to your brand workflows, tone guidelines, and response SLAs."
       },
       {
         title: "White-Label Agency & Overflow Support",
-        description: "Silent sub-contracting capacity for BPOs, marketing agencies, and SaaS teams during product launches, weekends, or international shifts."
+        description: "Silent sub-contracting capacity for BPOs, digital marketing agencies, and SaaS teams during product launches, ad-lead surges, weekends, or international shifts."
       },
       {
         title: "1-Week Pilot Deployment",
-        description: "Rapid onboarding onto your tools and tone guidelines with measurable First Response Time (FRT) and CSAT tracking."
+        description: "Rapid 48-hour onboarding onto your tools and SOPs with measurable First Response Time (FRT), First Contact Resolution (FCR), and CSAT tracking."
       }
     ],
     capabilities: [
@@ -782,6 +920,59 @@ export const servicesData: Record<string, ServiceDetail> = {
       "NDA-Protected SLA Operations",
       "Hindi, English & Global Shift Support",
       "CRM, HubSpot & Zoho Integration"
+    ],
+    detailedSections: [
+      {
+        heading: "White-Label Overflow Capacity for Marketing Agencies & Boutique BPOs",
+        body: "Digital marketing agencies and boutique CX/VA firms frequently win client retainers where the client asks for post-ad lead qualification calling, WhatsApp inquiry handling, or off-hours chat support—or suddenly needs 3 to 5 extra seats during a campaign spike. Hiring permanent staff for variable demand hurts margins. Verve Nova provides silent, white-label sub-contracting pods under strict NDA that operate inside your client's CRM or Slack as an extension of your own team."
+      },
+      {
+        heading: "Lean Operations Built for Startups & Growing Brands",
+        body: "Traditional outsourcing vendors turn away startups that only need 1, 2, or 3 seats. Our Managed Support Pods are engineered specifically for agile teams: fast kickoff in 3–5 days, transparent monthly pricing without hidden setup fees, built-in QA supervision, and seamless tech backup whenever your operations need custom automation or CRM scripts."
+      }
+    ],
+    tools: [
+      "Zendesk, Freshdesk & Intercom",
+      "WhatsApp Business & Meta Suite",
+      "HubSpot, Zoho & Salesforce",
+      "Google Sheets & Notion SOPs",
+      "Slack & Microsoft Teams",
+      "Shopify & Cloud Telephony"
+    ],
+    pricingSummary: [
+      {
+        label: "1-Week Live Pilot",
+        price: "₹7,500 – ₹10,000",
+        details: "Fast onboarding and real-queue validation with daily SLA & ticket summaries."
+      },
+      {
+        label: "Single Dedicated Support Seat",
+        price: "₹22,000 – ₹35,000 / mo",
+        details: "Full-time remote specialist aligned to your brand SOPs, shift window, and CRM."
+      },
+      {
+        label: "Multi-Seat Overflow Pod (2–5 Seats)",
+        price: "₹48,000 – ₹1,40,000 / mo",
+        details: "Scalable 7-day or multi-shift capacity for growing brands, D2C campaigns, and agency overflow."
+      }
+    ],
+    faqs: [
+      {
+        q: "What is the minimum seat requirement for a Managed Support Pod?",
+        a: "There is no rigid 20-seat minimum. You can start with just 1 dedicated specialist (or even a 1-week trial pilot) and scale to 2–5+ seats as your ticket or calling volume grows."
+      },
+      {
+        q: "Do you work white-label under NDA for digital agencies and BPOs?",
+        a: "Yes. We sign strict bilateral NDAs and operate silently under your agency or BPO brand—joining your Slack/CRM workflows with zero direct solicitation."
+      },
+      {
+        q: "How quickly can a new support pod go live?",
+        a: "Once your FAQs, SOPs, and tool access are shared, our team completes onboarding and shadowing within 48 to 72 hours."
+      },
+      {
+        q: "Can pods handle outbound lead qualification calls for ad agencies?",
+        a: "Yes. Our pods regularly handle rapid lead-qualification calls and WhatsApp follow-ups for Meta and Google ad campaigns across real estate, healthcare/clinics, education, and D2C."
+      }
     ],
     ctaText: "Start a 1-Week Pilot"
   }

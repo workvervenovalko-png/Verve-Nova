@@ -290,6 +290,19 @@ export default async function ServicePage({ params }: ServicePageProps) {
     }
   };
 
+  const faqSchema = service.faqs && service.faqs.length > 0 ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": service.faqs.map((f) => ({
+      "@type": "Question",
+      "name": f.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": f.a
+      }
+    }))
+  } : null;
+
   return (
     <>
       <Script
@@ -297,6 +310,13 @@ export default async function ServicePage({ params }: ServicePageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
+      {faqSchema && (
+        <Script
+          id={`service-faq-ld-${slug}`}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
       <ServiceTemplate
         title={service.title}
         subtitle={service.subtitle}
@@ -305,6 +325,10 @@ export default async function ServicePage({ params }: ServicePageProps) {
         capabilities={service.capabilities}
         ctaText={service.ctaText}
         deliverableLabel={service.deliverableLabel}
+        detailedSections={service.detailedSections}
+        tools={service.tools}
+        pricingSummary={service.pricingSummary}
+        faqs={service.faqs}
       />
     </>
   );

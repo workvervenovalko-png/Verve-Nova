@@ -18,6 +18,20 @@ interface ServicePageProps {
   capabilities: string[];
   ctaText: string;
   deliverableLabel?: string;
+  detailedSections?: {
+    heading: string;
+    body: string;
+  }[];
+  tools?: string[];
+  pricingSummary?: {
+    label: string;
+    price: string;
+    details: string;
+  }[];
+  faqs?: {
+    q: string;
+    a: string;
+  }[];
 }
 
 export function ServiceTemplate({
@@ -27,7 +41,11 @@ export function ServiceTemplate({
   deliverables,
   capabilities,
   ctaText,
-  deliverableLabel = "What We Deliver"
+  deliverableLabel = "What We Deliver",
+  detailedSections,
+  tools,
+  pricingSummary,
+  faqs
 }: ServicePageProps) {
   return (
     <main className="min-h-screen bg-white text-slate-900 selection:bg-blue-500/20 font-sans">
@@ -120,6 +138,110 @@ export function ServiceTemplate({
           </div>
         </div>
       </section>
+
+      {/* Detailed Playbook Sections (when available) */}
+      {detailedSections && detailedSections.length > 0 && (
+        <section className="py-20 px-6 bg-slate-50 border-b border-slate-200">
+          <div className="max-w-6xl mx-auto space-y-12">
+            {detailedSections.map((sec) => (
+              <div key={sec.heading} className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div className="lg:col-span-4">
+                  <h2 className="text-lg md:text-xl font-black text-slate-950 tracking-tight leading-snug">
+                    {sec.heading}
+                  </h2>
+                </div>
+                <div className="lg:col-span-8">
+                  <p className="text-base md:text-lg text-slate-700 leading-relaxed font-normal">
+                    {sec.body}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Tools & Platforms Supported */}
+      {tools && tools.length > 0 && (
+        <section className="py-16 px-6 bg-white border-b border-slate-200">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-xs font-black tracking-[0.4em] text-[#1b67b2] uppercase mb-8">
+              Tools &amp; Platforms We Work Inside
+            </h2>
+            <div className="flex flex-wrap gap-3">
+              {tools.map((tool) => (
+                <span
+                  key={tool}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-800"
+                >
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>{tool}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Pricing Transparency */}
+      {pricingSummary && pricingSummary.length > 0 && (
+        <section className="py-20 px-6 bg-slate-50 border-b border-slate-200">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-xs font-black tracking-[0.4em] text-[#1b67b2] uppercase mb-3">
+              Transparent Engagement Models
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base mb-10 max-w-2xl">
+              Start small with a 1-week trial or scale with dedicated monthly pods—zero hidden setup fees or long-term lock-ins.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {pricingSummary.map((tier) => (
+                <div
+                  key={tier.label}
+                  className="p-7 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="text-xs font-bold text-[#1b67b2] uppercase tracking-wider mb-2">
+                      {tier.label}
+                    </div>
+                    <div className="text-2xl font-black text-slate-950 mb-3">
+                      {tier.price}
+                    </div>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      {tier.details}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* FAQs */}
+      {faqs && faqs.length > 0 && (
+        <section className="py-20 px-6 bg-white border-b border-slate-200">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-xs font-black tracking-[0.4em] text-[#1b67b2] uppercase mb-10">
+              Frequently Asked Questions
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {faqs.map((faq) => (
+                <div
+                  key={faq.q}
+                  className="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200"
+                >
+                  <h3 className="text-base font-extrabold text-slate-950 mb-2.5 leading-snug">
+                    {faq.q}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {faq.a}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* CTA */}
       <section className="py-28 px-6 text-center bg-slate-50">
