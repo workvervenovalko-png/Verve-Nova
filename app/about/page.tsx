@@ -97,9 +97,9 @@ export default function AboutPage() {
       {/* Editorial Halftone Studio Hero */}
       <section className="pt-36 sm:pt-44 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-10">
         <div className="max-w-[1392px] mx-auto">
-          <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#0070F3] text-white font-mono text-[10px] font-bold uppercase tracking-[0.2em] mb-7">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-500 mb-5">
             THE STUDIO PROFILE · SECTOR 62 NOIDA
-          </span>
+          </p>
 
           <h1 className="font-display text-5xl sm:text-7xl lg:text-[5.25rem] font-normal text-[#0A0A0C] leading-[0.96] tracking-[-0.04em] max-w-5xl mb-8">
             Architected with{" "}
@@ -308,9 +308,9 @@ export default function AboutPage() {
         <div className="max-w-[1392px] mx-auto">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
             <div>
-              <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#7C3AED] text-white font-mono text-[10px] font-bold uppercase tracking-[0.2em] mb-4">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-400 mb-4">
                 ENGINEERING STANDARDS
-              </span>
+              </p>
               <h2 className="font-display text-4xl sm:text-5xl lg:text-[4rem] font-normal leading-[0.98] tracking-[-0.035em]">
                 Why founders choose{" "}
                 <span className="text-[#0070F3]">Verve Nova Tech.</span>

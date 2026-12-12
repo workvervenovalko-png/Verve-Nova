@@ -73,9 +73,9 @@ export function TechStackSection() {
         
         {/* Header Section */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-100 text-[#1b67b2] text-xs font-bold uppercase tracking-wider mb-4">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-500 mb-4">
             Technical Architecture
-          </div>
+          </p>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
             Future-Ready Technology Stack for Enterprise Scale
           </h2>

@@ -225,9 +225,9 @@ export function Process() {
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                 className="w-full"
               >
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0070F3]/10 border border-[#0070F3]/25 text-[#0070F3] font-mono text-[11px] font-bold uppercase tracking-[0.18em] mb-5">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-500 mb-4">
                   {active.tag}
-                </div>
+                </p>
 
                 <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#0A0A0C] leading-[1.06] tracking-[-0.03em] mb-5">
                   {active.headline}

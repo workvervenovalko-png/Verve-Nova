@@ -101,9 +101,9 @@ export function Testimonials() {
         {/* Header Section */}
         <div className="flex flex-col md:flex-row justify-between items-center md:items-end gap-6 mb-14">
           <div className="max-w-xl text-center md:text-left">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-100 text-[#1b67b2] text-xs font-bold uppercase tracking-wider mb-3">
-              <ShieldCheck className="w-3.5 h-3.5" /> 100% Real Client Feedback
-            </div>
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-500 mb-3">
+              100% Real Client Feedback
+            </p>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0f172a] uppercase tracking-tight">
               Client Reviews & <span className="text-[#1b67b2]">Live Deployed Systems</span>
             </h2>

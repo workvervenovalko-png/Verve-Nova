@@ -66,9 +66,9 @@ export function Industries() {
         {/* Header Section (Exact Verve Nova Strings + AppSquadz Style) */}
         <div className="flex flex-col md:flex-row justify-between items-center md:items-end gap-6 mb-16">
           <div className="max-w-2xl text-center md:text-left">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-100 text-[#1b67b2] text-xs font-bold uppercase tracking-wider mb-3">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-500 mb-3">
               Market Verticals
-            </div>
+            </p>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0f172a] uppercase tracking-tight">
               Sector <span className="text-[#1b67b2]">Expertise</span>
             </h2>

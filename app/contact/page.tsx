@@ -232,9 +232,9 @@ export default function ContactPage() {
       {/* Editorial Halftone Hero + 12-Col Channels & Brief Form */}
       <section className="pt-36 sm:pt-44 pb-20 px-4 sm:px-6 lg:px-10">
         <div className="max-w-[1392px] mx-auto">
-          <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#0070F3] text-white font-mono text-[10px] font-bold uppercase tracking-[0.2em] mb-7">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-500 mb-5">
             START YOUR ENGINEERING JOURNEY
-          </span>
+          </p>
 
           <h1 className="font-display text-5xl sm:text-7xl lg:text-[5.25rem] font-normal text-[#0A0A0C] leading-[0.96] tracking-[-0.04em] max-w-5xl mb-7">
             Connect with our{" "}

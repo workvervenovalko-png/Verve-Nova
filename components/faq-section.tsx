@@ -77,9 +77,9 @@ export function FAQSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
           {/* LEFT STICKY COLUMN: Flush-Left "GOOD QUESTIONS" (~5.25rem) */}
           <div className="lg:col-span-5 lg:sticky lg:top-[16vh]">
-            <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#0070F3] text-white font-mono text-[11px] font-bold uppercase tracking-[0.2em] mb-6">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-500 mb-4">
               FAQ
-            </span>
+            </p>
 
             <h2 className="font-display text-5xl sm:text-6xl lg:text-[5.25rem] font-normal text-[#0A0A0C] uppercase leading-[0.92] tracking-[-0.045em] mb-6">
               GOOD

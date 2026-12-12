@@ -62,9 +62,9 @@ export function Capabilities() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-14">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#0070F3]/10 border border-[#0070F3]/25 text-[#0070F3] font-mono text-[10px] font-bold uppercase tracking-[0.2em] mb-3">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-500 mb-3">
               Execution Pillars
-            </span>
+            </p>
             <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#0A0A0C] tracking-tight">
               Specialized <span className="text-[#0070F3]">Capabilities</span>
             </h2>

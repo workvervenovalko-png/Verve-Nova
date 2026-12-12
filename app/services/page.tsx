@@ -432,9 +432,9 @@ export default function ServicesPage() {
       {/* Editorial Halftone Hero */}
       <section className="pt-36 sm:pt-44 pb-14 px-4 sm:px-6 lg:px-10">
         <div className="max-w-[1392px] mx-auto">
-          <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#0070F3] text-white font-mono text-[10px] font-bold uppercase tracking-[0.2em] mb-7">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-500 mb-5">
             CAPABILITIES · SOFTWARE, AI &amp; CX
-          </span>
+          </p>
 
           <h1 className="font-display text-5xl sm:text-7xl lg:text-[5.25rem] font-normal text-[#0A0A0C] leading-[0.96] tracking-[-0.04em] max-w-5xl mb-7">
             Engineering services{" "}
@@ -645,9 +645,9 @@ export default function ServicesPage() {
         <div className="max-w-[1392px] mx-auto">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
             <div>
-              <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#0070F3] text-white font-mono text-[10px] font-bold uppercase tracking-[0.2em] mb-4">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-400 mb-4">
                 DELIVERY METHODOLOGY
-              </span>
+              </p>
               <h2 className="font-display text-4xl sm:text-5xl font-normal tracking-[-0.03em]">
                 How we engineer &amp; deliver.
               </h2>

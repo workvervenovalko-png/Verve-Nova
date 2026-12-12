@@ -47,10 +47,9 @@ export function ProductEcosystem() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div>
-            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#7C3AED] text-white font-mono text-[10px] font-bold uppercase tracking-[0.2em] mb-4 shadow-[3px_3px_0px_#0A0A0C]">
-              <Globe className="w-3.5 h-3.5" />
-              <span>The Verve Nova Ecosystem</span>
-            </span>
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-500 mb-3">
+              The Verve Nova Ecosystem
+            </p>
             <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#0A0A0C] tracking-tight">
               Our SaaS <span className="text-[#0070F3]">Products</span>
             </h2>
