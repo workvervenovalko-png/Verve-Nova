@@ -113,7 +113,7 @@ export function ReadyProjects() {
         </h2>
         <p className="text-base sm:text-lg text-zinc-600 max-w-xl mx-auto leading-relaxed">
           Production web platforms, D2C boutiques, SaaS suites, and mobile apps
-          shipped by Verve Nova.
+          shipped by Verve Nova Technologies (VNT).
         </p>
       </div>
 

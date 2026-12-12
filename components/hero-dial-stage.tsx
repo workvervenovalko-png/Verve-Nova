@@ -224,7 +224,7 @@ export function HeroDialStage() {
           {/* Centered Focal Stack */}
           <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
             <p className="font-mono text-[10px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-zinc-600 mb-4">
-              VERVE NOVA · SOFTWARE, APPS &amp; AI FOR WHAT COMES NEXT
+              VERVE NOVA TECHNOLOGIES (VNT) · SOFTWARE, APPS &amp; AI FOR WHAT COMES NEXT
             </p>
 
             <h1 className="font-display text-5xl sm:text-7xl lg:text-[5.5rem] font-normal text-[#0A0A0C] leading-[1.02] tracking-[-0.035em] max-w-4xl">

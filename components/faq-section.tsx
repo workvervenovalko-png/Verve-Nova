@@ -89,7 +89,7 @@ export function FAQSection() {
 
             <p className="text-sm sm:text-base text-zinc-600 leading-relaxed max-w-[340px] mb-8">
               Everything founders ask before kicking off a software, mobile app,
-              or Agentic AI build with Verve Nova.
+              or Agentic AI build with Verve Nova Technologies (VNT).
             </p>
 
             {/* Black Pill with Inner White Circle Arrow */}

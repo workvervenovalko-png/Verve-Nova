@@ -59,13 +59,13 @@ export function RedesignNotice() {
       </button>
 
       <h3 className="font-display text-base font-medium text-white tracking-tight pr-6">
-        Yes, you&apos;re on Verve Nova!
+        Yes, you&apos;re on Verve Nova Technologies (VNT)!
       </h3>
 
       <p className="text-xs text-zinc-300 leading-relaxed mt-1.5">
-        We&apos;ve redesigned our website with a fresh look and faster
-        experience. Same Noida engineering team, MSME registered
-        (<span className="text-white font-mono">UDYAM-UP-10-0047070</span>).
+        Welcome to the redesigned Verve Nova Tech website. Same Noida
+        engineering team, MSME registered (
+        <span className="text-white font-mono">UDYAM-UP-10-0047070</span>).
       </p>
 
       <div className="flex items-center gap-2.5 mt-4">
