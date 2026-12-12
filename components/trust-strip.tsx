@@ -7,7 +7,7 @@ import Link from "next/link";
 
 const trustItems = [
   { text: "MSME GOVT. OF INDIA REGISTERED", link: "/registry#msme-udyam", icon: Award, highlight: true },
-  { text: "ISO 27001 : 2022 CERTIFIED", link: "/registry", icon: ShieldCheck, highlight: false },
+  { text: "100% FULL CLIENT IP OWNERSHIP", link: "/registry", icon: ShieldCheck, highlight: false },
   { text: "100% NDA CONFIDENTIALITY", link: "/registry", icon: CheckCircle2, highlight: false },
   { text: "GOOGLE PLAY DEVELOPER VERIFIED", link: "/projects", icon: Smartphone, highlight: true },
   { text: "ENTERPRISE WEB & APP ARCHITECTURE", link: "/services", icon: Globe, highlight: false },

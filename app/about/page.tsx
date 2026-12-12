@@ -77,7 +77,7 @@ export default function AboutPage() {
         "High-Concurrency SaaS Engineering",
         "Next.js, TypeScript & Node.js Ecosystems",
         "Enterprise ERP & POS Platforms (VNT Billzer, Verve CRM, Verve ERP)",
-        "Zero-Trust Cybersecurity & ISO 27001 Governance Standards",
+        "Zero-Trust Cybersecurity & VAPT Hardening Standards",
       ],
       sameAs: [
         "https://www.linkedin.com/company/verve-nova/",
@@ -180,7 +180,7 @@ export default function AboutPage() {
                 </div>
                 <div className="flex items-center gap-3 text-xs font-medium text-[#0A0A0C]">
                   <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Zero-Trust Cybersecurity &amp; ISO 27001 Standards</span>
+                  <span>Zero-Trust Cybersecurity &amp; VAPT Audits</span>
                 </div>
               </div>
 

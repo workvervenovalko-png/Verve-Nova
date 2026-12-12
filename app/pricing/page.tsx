@@ -82,7 +82,7 @@ export default function PricingPage() {
         "Dedicated Team: Tech Lead, Full-Stack Devs, QA & DevOps",
         "High-Concurrency Distributed Cloud Architecture",
         "Vulnerability Assessment & Penetration Testing (VAPT)",
-        "ISO / SOC2 Security & Data Privacy Compliance Protocols",
+        "OWASP Top 10 Security & Data Privacy Protocols",
         "99.9% Uptime SLA & 24/7 Priority Emergency Support",
         "Direct Private Slack & WhatsApp Developer Channel",
         "Weekly Strategic Architecture & Executive Reviews",

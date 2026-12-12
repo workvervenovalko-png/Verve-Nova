@@ -220,10 +220,10 @@ export default function RegistryPage() {
                 <CheckCircle2 className="w-4 h-4 text-[#60A5FA] shrink-0" />
                 <div>
                   <span className="text-xs font-semibold text-white block">
-                    ISO 9001:2015
+                    MSME Registered
                   </span>
                   <span className="font-mono text-[10px] text-zinc-400">
-                    Quality Delivery
+                    Govt. of India Verified
                   </span>
                 </div>
               </div>
@@ -231,10 +231,10 @@ export default function RegistryPage() {
                 <ShieldCheck className="w-4 h-4 text-[#A78BFA] shrink-0" />
                 <div>
                   <span className="text-xs font-semibold text-white block">
-                    ISO 27001:2022
+                    OWASP &amp; VAPT
                   </span>
                   <span className="font-mono text-[10px] text-zinc-400">
-                    InfoSec Aligned
+                    Security Hardened
                   </span>
                 </div>
               </div>
