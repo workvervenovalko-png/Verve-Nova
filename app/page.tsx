@@ -54,39 +54,18 @@ export const metadata: Metadata = {
 };
 
 import { Navbar } from "@/components/navbar";
-import { Hero } from "@/components/hero";
-import { TrustMatrix } from "@/components/trust-matrix";
-import { TrustStrip } from "@/components/trust-strip";
-import { ProductEcosystem } from "@/components/product-ecosystem";
+import { HeroDialStage } from "@/components/hero-dial-stage";
 import { ReadyProjects } from "@/components/ready-projects";
-import { Capabilities } from "@/components/capabilities";
-import { Services } from "@/components/services";
-import { Industries } from "@/components/industries";
-import { Testimonials } from "@/components/testimonials";
-import { BlogPreview } from "@/components/blog-preview";
-import { Process } from "@/components/process";
 import { FAQSection } from "@/components/faq-section";
 import { ContactSection } from "@/components/contact-section";
-import { InstagramFeed } from "@/components/instagram-feed";
 import { Footer } from "@/components/footer";
-import { SocialSidebar } from "@/components/social-sidebar";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background text-foreground relative font-sans selection:bg-indigo-500/30">
+    <main className="min-h-screen bg-[#EDEDED] text-[#0A0A0C] relative font-sans selection:bg-[#0070F3]/20">
       <Navbar />
-      <Hero />
-      <TrustMatrix />
-      <TrustStrip />
-      <ProductEcosystem />
+      <HeroDialStage />
       <ReadyProjects />
-      <Capabilities />
-      <Services />
-      <Industries />
-      <InstagramFeed />
-      <Testimonials />
-      <BlogPreview />
-      <Process />
       <FAQSection />
       <ContactSection />
             <Script
@@ -134,7 +113,7 @@ export default function Home() {
                 "name": "Do you provide software development services across Noida, Delhi NCR, and globally?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes, Verve Nova Technologies operates engineering hubs serving clients across Noida, Greater Noida, Delhi NCR, Gurgaon, Lucknow, pan-India, and international clients across the US, UK, and UAE."
+                  "text": "Yes, Verve Nova Technologies operates from its main engineering hub in Sector 62, Noida, serving clients across Noida, Greater Noida, Delhi NCR, Gurgaon, pan-India, and international clients across the US, UK, and UAE."
                 }
               }
             ]
@@ -142,7 +121,6 @@ export default function Home() {
         }}
       />
       <Footer />
-      <SocialSidebar />
     </main>
   );
 }

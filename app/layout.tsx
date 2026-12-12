@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
-import { Inter, Poppins } from 'next/font/google'
+import { Inter, Poppins, Inter_Tight, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
@@ -13,6 +13,18 @@ const poppins = Poppins({
   weight: ['400', '500', '600', '700', '800', '900'],
   subsets: ["latin"],
   variable: '--font-poppins',
+});
+
+const interTight = Inter_Tight({
+  weight: ['400', '500', '600', '700', '800', '900'],
+  subsets: ['latin'],
+  variable: '--font-inter-tight',
+});
+
+const geistMono = Geist_Mono({
+  weight: ['400', '500', '600', '700'],
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
 });
 
 export const viewport: Viewport = {
@@ -159,6 +171,9 @@ export const metadata: Metadata = {
 import { Providers } from '@/components/providers'
 import { SocialSidebar } from '@/components/social-sidebar';
 import { MaintenanceGuard } from '@/components/maintenance-guard';
+import { AmbientProvider } from '@/components/ambient-context';
+import { NiceCrateChrome } from '@/components/nicecrate-chrome';
+import { RedesignNotice } from '@/components/redesign-notice';
 
 export default function RootLayout({
   children,
@@ -166,13 +181,17 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${poppins.variable} light`}>
-      <body className="font-sans antialiased bg-white text-slate-900 selection:bg-[#1b67b2] selection:text-white">
+    <html lang="en" className={`${inter.variable} ${poppins.variable} ${interTight.variable} ${geistMono.variable} light`}>
+      <body className="font-sans antialiased bg-[#EDEDED] text-[#0A0A0C] selection:bg-[#0070F3] selection:text-white">
         <Providers>
-          <MaintenanceGuard>
-            {children}
-          </MaintenanceGuard>
-          <SocialSidebar />
+          <AmbientProvider>
+            <MaintenanceGuard>
+              {children}
+            </MaintenanceGuard>
+            <SocialSidebar />
+            <NiceCrateChrome />
+            <RedesignNotice />
+          </AmbientProvider>
         </Providers>
         <Analytics />
         <Script

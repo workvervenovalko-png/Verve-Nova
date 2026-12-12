@@ -9,6 +9,7 @@ import {
   Phone,
 } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const socialLinks = [
   {
@@ -58,6 +59,9 @@ const socialLinks = [
 ];
 
 export function SocialSidebar() {
+  const pathname = usePathname();
+  if (pathname === "/") return null;
+
   return (
     <div className="fixed right-6 top-1/2 -translate-y-1/2 z-[100] hidden xl:flex flex-col gap-3">
       {socialLinks.map((link, i) => (

@@ -51,13 +51,13 @@ export const projectsData: ProjectCaseStudy[] = [
     ctaText: "Visit Live Store",
     isApp: false,
     features: ["Custom Product Catalog", "Seamless Checkout", "Mobile-First Boutique"],
-    client: "Mehak Agarwal (Founder, COCOON)",
+    client: "Shikha Agarwal (Founder, COCOON)",
     clientLocation: "Agra, Uttar Pradesh, India",
     timeline: "3 Weeks",
     year: "2026",
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Razorpay / UPI", "Cloud CDN", "SEO Schema"],
     about:
-      "COCOON (gococoon.store) is an independent slow-fashion crochet studio founded by artisan Mehak Agarwal in Agra, India. They needed a warm, editorial online boutique that reflects the tactile, handcrafted luxury of organic milk-cotton and chenille pieces while delivering instant mobile load speeds and frictionless Indian & international checkout.",
+      "COCOON (gococoon.store) is an independent slow-fashion crochet studio founded by artisan Shikha Agarwal in Agra, India. They needed a warm, editorial online boutique that reflects the tactile, handcrafted luxury of organic milk-cotton and chenille pieces while delivering instant mobile load speeds and frictionless Indian & international checkout.",
     challenges: [
       "Translating the warmth and intricate yarn texture of handmade crochet pieces onto a fast-loading digital storefront without heavy image bloat.",
       "Managing made-to-order lead times, custom color variants, and limited-drop inventory cleanly for a solo-founder studio.",
@@ -77,7 +77,7 @@ export const projectsData: ProjectCaseStudy[] = [
     review: {
       quote:
         "Verve Nova understood the soul of COCOON from day one. They turned my vision for a warm, handcrafted slow-fashion boutique into a super-fast, effortless online store. My customers constantly compliment how clean and easy it is to browse and order!",
-      author: "Mehak Agarwal",
+      author: "Shikha Agarwal",
       role: "Founder, COCOON (gococoon.store)",
       rating: 5
     }

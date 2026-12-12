@@ -12,7 +12,7 @@ const LIVE_VERIFIED_PROJECTS = [
     name: "COCOON (gococoon.store)",
     tag: "D2C E-Commerce Boutique",
     platform: "Live Storefront",
-    desc: "Slow-fashion crochet boutique built for Mehak Agarwal with fast UPI checkout & custom variants.",
+    desc: "Slow-fashion crochet boutique built for Shikha Agarwal with fast UPI checkout & custom variants.",
     url: "https://www.gococoon.store/",
   },
   {

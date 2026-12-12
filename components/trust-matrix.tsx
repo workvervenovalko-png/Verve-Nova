@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
-import { Award, Briefcase, Users, RefreshCw, ChevronRight } from "lucide-react";
+import { Award, Briefcase, Users, RefreshCw, ShieldCheck, Check } from "lucide-react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 
 export function TrustMatrix() {
   const metrics = [
@@ -38,7 +39,7 @@ export function TrustMatrix() {
       value: "MSME URN",
       label: "Govt. Registered",
       sub: "UDYAM-UP-10-0047070",
-      icon: Award,
+      icon: ShieldCheck,
       link: "/registry",
     },
   ];
@@ -57,114 +58,76 @@ export function TrustMatrix() {
   ];
 
   return (
-    <div className="w-full bg-white py-12 border-b border-[#e2e8f0]">
-      
-      {/* 1. AppSquadz Style 5-Card Metrics Strip with Exact Verve Nova Stats */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
-        <div className="text-center mb-8">
-          <p className="text-xs font-bold text-[#1b67b2] uppercase tracking-[0.4em] mb-2">Why Clients Trust Us</p>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a] uppercase tracking-tight">
-            Proven Results & Verified Delivery
-          </h2>
+    <section className="w-full halftone-canvas py-16 sm:py-20 border-b border-zinc-300/80">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span className="font-mono text-[10px] font-bold text-[#0070F3] uppercase tracking-[0.25em] block mb-2">
+              Why Clients Trust Us
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0A0A0C] tracking-tight">
+              Proven Results &amp; Verified Delivery
+            </h2>
+          </div>
+          <p className="text-sm text-zinc-600 max-w-md">
+            Backed by milestone transparency, 100% IP ownership, and MSME registration.
+          </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-10">
           {metrics.map((item, idx) => {
             const Icon = item.icon;
             return (
-              <Link
-                key={idx}
-                href={item.link}
-                className="flex flex-col items-center text-center bg-[#f8fafc] hover:bg-white hover:border-[#1b67b2] p-5 rounded-[16px] border border-[#e2e8f0] transition-all duration-300 hover:shadow-md cursor-pointer group"
+              <motion.div
+                key={item.label}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.05 }}
               >
-                {/* Circular Blue Icon */}
-                <div className="w-11 h-11 rounded-full bg-[#1b67b2] group-hover:bg-[#15538e] flex items-center justify-center shrink-0 text-white shadow-sm mb-3 transition-colors">
-                  <Icon className="w-5 h-5 text-white" />
-                </div>
-
-                <span className="text-xl sm:text-2xl font-black text-[#0f172a] tracking-tight group-hover:text-[#1b67b2] transition-colors">
-                  {item.value}
-                </span>
-                <p className="text-xs font-bold text-[#1b67b2] mt-0.5 uppercase tracking-wider">
-                  {item.label}
-                </p>
-                <p className="text-[11px] text-[#64748b] mt-0.5">
-                  {item.sub}
-                </p>
-                <span className="text-[10px] font-bold text-slate-400 group-hover:text-[#1b67b2] mt-2 inline-flex items-center gap-0.5">
-                  Verify Proof →
-                </span>
-              </Link>
+                <Link
+                  href={item.link}
+                  className="h-full flex flex-col justify-between bg-white hover:border-[#0070F3] p-5 rounded-2xl border border-zinc-300/90 transition-all duration-300 hover:shadow-[4px_4px_0px_#0A0A0C] group"
+                >
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-[#0070F3]/10 text-[#0070F3] flex items-center justify-center group-hover:bg-[#0070F3] group-hover:text-white transition-colors">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className="font-mono text-[10px] font-bold text-zinc-400">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                  <div>
+                    <p className="font-display text-2xl font-black text-[#0A0A0C]">
+                      {item.value}
+                    </p>
+                    <p className="text-xs font-bold text-zinc-800 mt-0.5">
+                      {item.label}
+                    </p>
+                    <p className="font-mono text-[10px] text-zinc-500 mt-1">
+                      {item.sub}
+                    </p>
+                  </div>
+                </Link>
+              </motion.div>
             );
           })}
         </div>
-      </div>
 
-      {/* 2. "Trusted to Deliver Across Every Cloud & Software Dimension" Competency Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-[#f8fafc] rounded-2xl border border-[#e2e8f0] p-8 sm:p-12 shadow-sm">
-          
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            
-            {/* Left Column: Heading, Subhead & Competency Grid with Orange Dots */}
-            <div className="lg:col-span-8">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-[#1b67b2] text-xs font-bold uppercase tracking-wider mb-3">
-                Core Engineering Capabilities
+        <div className="rounded-3xl bg-white border border-zinc-300/90 p-6 sm:p-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            {competencies.map((comp) => (
+              <div
+                key={comp}
+                className="flex items-start gap-2.5 bg-[#F4F4F2] rounded-xl px-3.5 py-2.5 text-xs font-semibold text-zinc-700 border border-zinc-200/80"
+              >
+                <Check className="w-3.5 h-3.5 text-[#0070F3] shrink-0 mt-0.5" />
+                <span className="leading-snug">{comp}</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0f172a] tracking-tight mb-4">
-                Trusted Across Every Software & Digital Dimension
-              </h2>
-              <p className="text-sm sm:text-base text-[#475569] font-normal leading-relaxed mb-8 max-w-2xl">
-                Recognized as a premier digital engineering firm, our competencies reflect the engineering precision and reliability behind every successful software deployment.
-              </p>
-
-              {/* 2-Column List with Orange Bullets (Exact AppSquadz Design) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5">
-                {competencies.map((comp, idx) => (
-                  <div key={idx} className="flex items-center gap-3">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#f9661b] shrink-0" />
-                    <span className="text-sm sm:text-[15px] font-bold text-[#1e293b]">
-                      {comp}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Right Column: Verve Nova MSME / Enterprise Partner Badge */}
-            <div className="lg:col-span-4 flex flex-col items-center justify-center">
-              <div className="w-64 p-6 bg-white rounded-2xl border-2 border-[#f9661b]/40 shadow-lg flex flex-col items-center text-center relative overflow-hidden group hover:border-[#f9661b] transition-all">
-                <div className="absolute top-0 right-0 w-20 h-20 bg-orange-100/60 rounded-bl-full -z-0" />
-                
-                <div className="w-16 h-16 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center mb-4 relative z-10">
-                  <Award className="w-9 h-9 text-[#f9661b]" />
-                </div>
-
-                <div className="text-xs font-mono font-bold uppercase text-[#f9661b] tracking-widest mb-1 relative z-10">
-                  VERVE NOVA TECH
-                </div>
-                <h3 className="text-base font-extrabold text-[#0f172a] mb-1 relative z-10">
-                  MSME Govt. Registered
-                </h3>
-                <p className="text-xs text-[#64748b] mb-4 relative z-10">
-                  ISO 27001 : 2022 Certified, NDA Protected Enterprise Software Engineering
-                </p>
-
-                <Link
-                  href="/registry"
-                  className="w-full bg-[#1b67b2] hover:bg-[#15538e] text-white text-xs font-bold uppercase py-2.5 rounded-lg transition-colors flex items-center justify-center gap-1.5 relative z-10 shadow-sm"
-                >
-                  <span>Verify Credentials</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
-
+            ))}
           </div>
-
         </div>
       </div>
-
-    </div>
+    </section>
   );
 }

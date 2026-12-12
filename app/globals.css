@@ -2,47 +2,40 @@
 @import 'tw-animate-css';
 
 /* ═══════════════════════════════════════════════════════════
-   VERVE NOVA TECH — MODERN ENTERPRISE LIGHT DESIGN SYSTEM
-   Inspired by AppSquadz, Cyient & High-Performance Tech Studios
+   VERVE NOVA TECH — NICECREATE-INSPIRED EDITORIAL LIGHT SYSTEM
+   Halftone Concrete Canvas + Verve Azure (#0070F3) & Violet (#7C3AED)
    ═══════════════════════════════════════════════════════════ */
 
 :root {
-  /* Crisp Light Theme Canvas */
-  --background: #FFFFFF;
-  --foreground: #0F172A;
+  --background: #EDEDED;
+  --foreground: #0A0A0C;
   --card: #FFFFFF;
-  --card-foreground: #0F172A;
+  --card-foreground: #0A0A0C;
   --popover: #FFFFFF;
-  --popover-foreground: #0F172A;
+  --popover-foreground: #0A0A0C;
 
-  /* AppSquadz Royal Blue & Dynamic Accents */
-  --primary: #1B67B2;
+  /* Verve Nova Logo Gradient Accents */
+  --primary: #0070F3;
   --primary-foreground: #FFFFFF;
-  --secondary: #F8FAFC;
-  --secondary-foreground: #0F172A;
-  --muted: #F1F5F9;
-  --muted-foreground: #64748B;
-  --accent: #2563EB;
+  --secondary: #F4F4F2;
+  --secondary-foreground: #0A0A0C;
+  --muted: #E4E4E2;
+  --muted-foreground: #52525B;
+  --accent: #7C3AED;
   --accent-foreground: #FFFFFF;
   --destructive: #EF4444;
   --destructive-foreground: #FFFFFF;
 
-  /* Structural Borders & Inputs */
-  --border: #E2E8F0;
-  --input: #F8FAFC;
-  --ring: #1B67B2;
-  --radius: 0.75rem;
-
-  /* Luminous Light Glow Accents */
-  --glow-primary: rgba(27, 103, 178, 0.12);
-  --glow-cyan: rgba(6, 182, 212, 0.10);
-  --glow-violet: rgba(99, 102, 241, 0.10);
-  --glow-orange: rgba(249, 102, 27, 0.10);
+  --border: #D4D4D8;
+  --input: #FFFFFF;
+  --ring: #0070F3;
+  --radius: 1rem;
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), 'Inter', sans-serif;
-  --font-display: var(--font-poppins), 'Poppins', sans-serif;
+  --font-sans: var(--font-inter-tight), var(--font-inter), 'Inter Tight', 'Inter', sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-poppins), 'Inter Tight', sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -71,7 +64,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   * {
@@ -79,8 +72,9 @@
   }
 
   body {
-    @apply bg-background text-foreground;
-    overflow-x: hidden;
+    background-color: #EDEDED;
+    color: #0A0A0C;
+    overflow-x: clip;
     position: relative;
     width: 100%;
   }
@@ -92,66 +86,56 @@
   h5,
   h6 {
     @apply font-display;
+    letter-spacing: -0.025em;
   }
 }
 
-/* ═══════════════════════════════
-   LIGHT GLASS & CARD SYSTEM
-   ═══════════════════════════════ */
-
 @layer utilities {
+  /* NiceCrate Halftone Micro-Dot Canvas */
+  .halftone-canvas {
+    background-color: #EDEDED;
+    background-image:
+      radial-gradient(rgba(10, 10, 12, 0.11) 1px, transparent 1px),
+      radial-gradient(ellipse at 50% 0%, rgba(0, 112, 243, 0.05) 0%, transparent 60%),
+      radial-gradient(ellipse at 85% 90%, rgba(124, 58, 237, 0.05) 0%, transparent 55%);
+    background-size: 20px 20px, 100% 100%, 100% 100%;
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(rgba(10, 10, 12, 0.12) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* NiceCrate Vertical Dual-Span Text Roll on Hover */
+  .nc-roll {
+    display: inline-block;
+    overflow: hidden;
+    height: 1.25em;
+    line-height: 1.25em;
+    vertical-align: middle;
+  }
+
+  .nc-roll-inner {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .group:hover .nc-roll-inner,
+  a:hover > .nc-roll .nc-roll-inner,
+  button:hover > .nc-roll .nc-roll-inner,
+  .nc-roll:hover .nc-roll-inner {
+    transform: translateY(-50%);
+  }
+
   .glass {
-    @apply bg-white/90 backdrop-blur-xl border border-slate-200/80 shadow-sm;
-  }
-
-  .section-mobile-padding {
-    @apply py-16 px-4 md:py-28 md:px-8;
-  }
-
-  .glass-card {
-    background: #FFFFFF;
-    border: 1px solid #E2E8F0;
-    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
-  }
-
-  .glass-card-hover {
-    background: #FFFFFF;
-    border: 1px solid #1B67B2;
-    box-shadow: 0 12px 36px rgba(27, 103, 178, 0.12);
+    @apply bg-white/90 backdrop-blur-xl border border-zinc-300/80 shadow-sm;
   }
 
   .text-gradient {
     @apply bg-clip-text text-transparent;
     background-clip: text;
-    background-image: linear-gradient(135deg, #1B67B2 0%, #2563EB 50%, #4F46E5 100%);
-  }
-
-  .text-gradient-aurora {
-    @apply bg-clip-text text-transparent;
-    background-clip: text;
-    background-image: linear-gradient(135deg, #1B67B2, #2563EB, #F9661B);
-    background-size: 200% 200%;
-    animation: aurora-shift 8s ease-in-out infinite;
-  }
-
-  .glow-border {
-    position: relative;
-  }
-
-  .glow-border::before {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    background: linear-gradient(135deg, #1B67B2, #2563EB, #06B6D4);
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    z-index: -1;
-    filter: blur(6px);
-  }
-
-  .glow-border:hover::before {
-    opacity: 0.35;
+    background-image: linear-gradient(135deg, #0070F3 0%, #1B67B2 45%, #7C3AED 100%);
   }
 
   .no-scrollbar::-webkit-scrollbar {
@@ -162,147 +146,70 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
-
-  /* Dot Grid Pattern for Light Theme */
-  .dot-grid {
-    background-image: radial-gradient(#CBD5E1 1.2px, transparent 1.2px);
-    background-size: 28px 28px;
-  }
-
-  /* Light Mesh Gradient Backgrounds */
-  .mesh-gradient-1 {
-    background:
-      radial-gradient(ellipse at 20% 20%, rgba(27, 103, 178, 0.06) 0%, transparent 60%),
-      radial-gradient(ellipse at 80% 80%, rgba(6, 182, 212, 0.05) 0%, transparent 60%),
-      radial-gradient(ellipse at 50% 50%, rgba(249, 102, 27, 0.03) 0%, transparent 60%);
-  }
-
-  .mesh-gradient-2 {
-    background:
-      radial-gradient(ellipse at 30% 0%, rgba(27, 103, 178, 0.08) 0%, transparent 60%),
-      radial-gradient(ellipse at 70% 100%, rgba(37, 99, 235, 0.06) 0%, transparent 60%);
-  }
 }
 
 /* ═══════════════════════════════
-   ANIMATIONS
+   KINETIC KEYFRAMES (PAPER PLANES & STICKERS)
    ═══════════════════════════════ */
 
-@keyframes aurora-shift {
+@keyframes plane-glide-1 {
   0% {
-    background-position: 0% 50%;
+    transform: translate3d(-10vw, 20px, 0) rotate(-6deg);
   }
-  50% {
-    background-position: 100% 50%;
+  45% {
+    transform: translate3d(52vw, -36px, 0) rotate(4deg);
   }
   100% {
-    background-position: 0% 50%;
+    transform: translate3d(118vw, 18px, 0) rotate(-3deg);
   }
 }
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-12px) rotate(0.8deg);
-  }
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 16px rgba(27, 103, 178, 0.1);
+@keyframes plane-glide-2 {
+  0% {
+    transform: translate3d(10vw, 0, 0) rotate(5deg);
   }
   50% {
-    box-shadow: 0 0 32px rgba(27, 103, 178, 0.22);
+    transform: translate3d(-55vw, -30px, 0) rotate(-5deg);
+  }
+  100% {
+    transform: translate3d(-120vw, 22px, 0) rotate(3deg);
   }
 }
 
-.animate-float {
-  animation: float 6s ease-in-out infinite;
+.nc-plane-1 {
+  animation: plane-glide-1 26s linear infinite;
 }
 
-.animate-pulse-glow {
-  animation: pulse-glow 3s ease-in-out infinite;
+.nc-plane-2 {
+  animation: plane-glide-2 32s linear infinite;
+  animation-delay: -10s;
 }
 
-/* ═══════════════════════════════
-   LIGHT SCROLLBAR
-   ═══════════════════════════════ */
-
-::-webkit-scrollbar {
-  width: 8px;
+@keyframes float-sticker {
+  0%, 100% {
+    transform: translateY(0px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
 }
 
-::-webkit-scrollbar-track {
-  background: #F1F5F9;
+.animate-sticker {
+  animation: float-sticker 5.5s ease-in-out infinite;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
-  border-radius: 4px;
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #1B67B2;
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
 }
-
-/* ═══════════════════════════════
-   SELECTION STYLE
-   ═══════════════════════════════ */
-
-::selection {
-  background: rgba(27, 103, 178, 0.2);
-  color: #0F172A;
-}
-
-/* ═══════════════════════════════════════════════════════════
-   GLOBAL FIX: Anchor tags with fixed heights 
-   Prevents text from overflowing rounded pill/box buttons
-   ═══════════════════════════════════════════════════════════ */
-a[class*="h-10"],
-a[class*="h-12"],
-a[class*="h-14"],
-a[class*="h-16"] {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-}
-
-/* ═══════════════════════════════════════════════════════════
-   VNT BRANDING SYSTEM EXTRAS
-   ═══════════════════════════════════════════════════════════ */
-
-.vnt-monogram {
-  @apply font-black tracking-tighter;
-  background: linear-gradient(135deg, #0F172A 0%, #1B67B2 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.tech-signature {
-  @apply text-[9px] font-black uppercase tracking-[0.5em] text-slate-300 select-none;
-  writing-mode: vertical-lr;
-  rotate: 180deg;
-}
-
-.branded-border {
-  @apply relative;
-}
-
-.branded-border::after {
-  content: '';
-  @apply absolute top-0 right-0 w-2 h-2 border-t-2 border-r-2 border-blue-500/40 rounded-tr-sm opacity-0 transition-opacity duration-500;
-}
-
-.branded-border:hover::after {
-  @apply opacity-100;
-}
-
-/* ═══════════════════════════════════════════════════════════
-   SMOOTH MARQUEE ANIMATION FOR TRUST & COMPLIANCE STRIP
-   ═══════════════════════════════════════════════════════════ */
 
 @keyframes marquee {
   0% {
@@ -316,10 +223,34 @@ a[class*="h-16"] {
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee 30s linear infinite;
+  animation: marquee 32s linear infinite;
   will-change: transform;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+/* Hide native scrollbar so viewport width stays full 1440px (exact NiceCrate) */
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+::selection {
+  background: rgba(0, 112, 243, 0.18);
+  color: #0A0A0C;
+}
+
+a[class*="h-10"],
+a[class*="h-12"],
+a[class*="h-14"],
+a[class*="h-16"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
 }

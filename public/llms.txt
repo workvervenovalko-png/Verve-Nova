@@ -26,7 +26,7 @@
 - [Verve ERP](https://vervenovatech.com/products/verve-erp): Enterprise resource planning for logistics, HR, finance & production.
 
 ## Verified Case Studies & Client Portfolio
-- [COCOON (gococoon.store)](https://vervenovatech.com/projects/cocoon): Slow-fashion crochet D2C e-commerce boutique built in 3 weeks for Founder Mehak Agarwal.
+- [COCOON (gococoon.store)](https://vervenovatech.com/projects/cocoon): Slow-fashion crochet D2C e-commerce boutique built in 3 weeks for Founder Shikha Agarwal.
 - [ChotU (छोटू)](https://vervenovatech.com/projects/chotu): Zero-commission 3-app hyperlocal quick-commerce ecosystem (Customer, Merchant, Rider) built in 8 weeks.
 - [ServiceHub](https://vervenovatech.com/projects/servicehub): Play Store-live on-demand home-repair app with real-time dispatch & technician wallets built in 6 weeks.
 - [Advance Transcription](https://vervenovatech.com/projects/advance-transcription): AI speech-to-text SaaS platform with chunked uploads & 40% AWS cost savings.

@@ -21,7 +21,7 @@ export interface Testimonial {
 export const testimonials: Testimonial[] = [
   {
     id: "rev-cocoon",
-    name: "Mehak Agarwal",
+    name: "Shikha Agarwal",
     role: "Founder & Artisan",
     company: "COCOON",
     projectName: "COCOON (gococoon.store)",

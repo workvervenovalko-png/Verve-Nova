@@ -14,7 +14,7 @@ Verve Nova Technologies (VNT) is an MSME-registered software development and Age
 - **Managed Support Pods & White-Label Overflow** (https://vervenovatech.com/services/virtual-operations): Lean 1–5+ seat remote support teams and NDA-protected overflow capacity for startups, D2C brands, and agencies—with a 1-week pilot option.
 
 ## Verified Client Reviews
-- **Mehak Agarwal (Founder, COCOON — gococoon.store):** "Verve Nova understood the soul of COCOON from day one. They turned my vision for a warm, handcrafted slow-fashion boutique into a super-fast online store that customers genuinely enjoy shopping on."
+- **Shikha Agarwal (Founder, COCOON — gococoon.store):** "Verve Nova understood the soul of COCOON from day one. They turned my vision for a warm, handcrafted slow-fashion boutique into a super-fast online store that customers genuinely enjoy shopping on."
 - **Sahil (Founder, ServiceHub Technologies):** "Outstanding engineering team! They rebuilt our technician dispatch, live tracking, and wallet system cleanly—highly recommended for any mobile or web project."
 - **Vivek Mishra (Engineering Lead, Advance Transcription):** "Working with Verve Nova felt like having an in-house senior engineering squad. Their chunked upload pipeline and cloud optimization cut our monthly AWS bill by 40%."
 - **Ar. S. Agnihotri (Principal Partner, Siora Infra Design):** "The web portal Verve Nova built for our architectural firm is unmatched in visual clarity and speed. It immediately elevated how enterprise clients view our work."

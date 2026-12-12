@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, LogOut, ArrowRight, ShieldCheck } from "lucide-react";
+import { Menu, X, LogOut } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
@@ -13,24 +13,14 @@ export function Navbar() {
   const { data: session, status } = useSession();
   const pathname = usePathname();
 
-  const navLinks = [
+  const navLinks: { name: string; href: string; badge?: string }[] = [
     { name: "About", href: "/about" },
     { name: "Services", href: "/services" },
     { name: "Projects", href: "/projects" },
     { name: "Blogs", href: "/blog" },
-    { name: "Registry", href: "/registry" },
+    { name: "Registry", href: "/registry", badge: "MSME" },
   ];
 
-  const [typeKey, setTypeKey] = React.useState(0);
-
-  React.useEffect(() => {
-    const interval = setInterval(() => {
-      setTypeKey((prev) => prev + 1);
-    }, 8000);
-    return () => clearInterval(interval);
-  }, []);
-
-  // Smooth scroll for hash links across pages
   React.useEffect(() => {
     const handleHashScroll = () => {
       const hash = window.location.hash;
@@ -51,197 +41,250 @@ export function Navbar() {
   }, [pathname]);
 
   return (
-    <div className="fixed top-5 left-0 w-full z-[100] flex justify-center pointer-events-none px-4">
-      <motion.nav
-        initial={{ y: -20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="pointer-events-auto backdrop-blur-2xl bg-white/95 border border-slate-200/90 flex items-center justify-between px-6 lg:px-10 py-3 w-full max-w-[1300px] rounded-full shadow-[0_4px_25px_rgba(15,23,42,0.06)]"
-      >
-        {/* Logo Section - VNT BRANDING */}
-        <Link href="/" className="flex items-center gap-3 shrink-0 group pointer-events-auto mr-4">
-          <div className="relative">
-            <div className="w-10 h-10 flex items-center justify-center transition-all duration-300 group-hover:scale-105 overflow-hidden">
-              <img src="/vnt-logo.png" alt="Verve Nova Logo" className="w-9 h-9 object-contain" />
-            </div>
-          </div>
+    <>
+      {/* SVG Gooey Filter (#nav-shape) fusing top 16px black bezel into both notches */}
+      <svg className="sr-only" width="0" height="0" aria-hidden="true">
+        <defs>
+          <filter id="nav-shape">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
+            <feColorMatrix
+              in="blur"
+              mode="matrix"
+              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"
+              result="goo"
+            />
+            <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+          </filter>
+        </defs>
+      </svg>
 
-          <div className="flex flex-col">
-            <div className="flex overflow-hidden">
-              <span className="text-[13px] font-black text-[#1B67B2] tracking-widest uppercase leading-none group-hover:text-blue-700 transition-colors">
-                VERVE NOVA
-              </span>
-            </div>
-            <div className="flex overflow-hidden mt-1.5" key={typeKey}>
-              {"TECHNOLOGIES".split("").map((char, i) => (
-                <motion.span
-                  key={`${typeKey}-${i}`}
-                  initial={{ opacity: 0, y: 5 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    delay: i * 0.04,
-                    duration: 0.2,
-                    ease: "easeOut",
-                  }}
-                  className="text-[8px] font-bold text-slate-600 uppercase tracking-[0.45em] leading-none"
-                >
-                  {char}
-                </motion.span>
-              ))}
-            </div>
-          </div>
-        </Link>
+      <header className="fixed top-0 left-0 w-full z-[100] pointer-events-none">
+        {/* Consistent Solid Black Gooey Chrome Layer (exact 68px NiceCrate geometry) */}
+        <div
+          className="fixed top-0 left-0 w-full pointer-events-none"
+          style={{ filter: "url(#nav-shape)" }}
+          aria-hidden="true"
+        >
+          {/* Continuous 16px-tall top black bezel */}
+          <div className="absolute -inset-x-10 -top-6 h-10 bg-[#0A0A0C]" />
 
-        {/* Links Section - Crisp Light Theme, High Contrast */}
-        <div className="hidden lg:flex items-center gap-3 xl:gap-5">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              className="text-[11px] font-bold text-slate-700 hover:text-[#1B67B2] uppercase tracking-[0.14em] transition-colors relative group/link whitespace-nowrap py-1"
-            >
-              {link.name}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#1B67B2] group-hover/link:w-full transition-all duration-300" />
-            </Link>
-          ))}
+          <div className="w-full px-6 pt-3 flex items-start justify-between">
+            {/* Left Logo-Only Tab Shape (68x56) */}
+            <div className="w-[68px] h-[56px] bg-[#0A0A0C] rounded-b-3xl" />
 
-          {status === "authenticated" ? (
-            <div
-              className="relative flex items-center"
-              onMouseEnter={() => setShowLogout(true)}
-              onMouseLeave={() => setShowLogout(false)}
-            >
-              <Link
-                href={session?.user?.role?.toUpperCase() === "ADMIN" ? "/admin" : "/profile"}
-                className="relative w-9 h-9 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center hover:border-[#1B67B2] transition-all overflow-hidden"
-              >
-                {session?.user?.image ? (
-                  <img src={session.user.image} alt="User" className="w-full h-full object-cover" />
-                ) : (
-                  <span className="text-[11px] font-black text-[#1B67B2]">
-                    {session?.user?.name?.[0]?.toUpperCase() || "U"}
-                  </span>
-                )}
-              </Link>
-
-              {/* Logout Dropdown */}
-              <AnimatePresence>
-                {showLogout && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 8, x: "-50%" }}
-                    animate={{ opacity: 1, y: 0, x: "-50%" }}
-                    exit={{ opacity: 0, y: 8, x: "-50%" }}
-                    className="absolute top-full left-1/2 mt-3 z-[120]"
+            {/* Right Nav Tab Shape (68px total height) */}
+            <div className="hidden lg:flex items-center bg-[#0A0A0C] rounded-b-3xl px-2 pt-3 pb-2">
+              <div className="flex items-center">
+                {navLinks.map((l) => (
+                  <span
+                    key={l.name}
+                    className="px-4 py-2 text-sm font-medium invisible select-none flex items-center gap-2"
                   >
-                    <button
-                      onClick={() => signOut()}
-                      className="whitespace-nowrap flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-[10px] font-bold text-red-600 uppercase tracking-widest hover:bg-red-50 transition-all shadow-xl"
-                    >
-                      <LogOut className="w-3.5 h-3.5" />
-                      Sign Out
-                    </button>
-                  </motion.div>
+                    <span>{l.name}</span>
+                    {l.badge && (
+                      <span className="text-[9px] px-1.5 py-0.5">{l.badge}</span>
+                    )}
+                  </span>
+                ))}
+                {status === "authenticated" && (
+                  <span className="w-8 h-8 mx-1 invisible" />
                 )}
-              </AnimatePresence>
+                <span className="ml-2 px-5 py-2 text-sm font-medium invisible select-none">
+                  Get started
+                </span>
+              </div>
             </div>
-          ) : null}
 
-          <Link
-            href="/contact"
-            className="h-9 px-5 bg-[#1B67B2] hover:bg-[#15538e] text-white text-[10px] font-extrabold uppercase tracking-[0.16em] rounded-full hover:shadow-[0_4px_20px_rgba(27,103,178,0.35)] transition-all active:scale-95 flex items-center justify-center ml-1 whitespace-nowrap shadow-sm"
-          >
-            Start a Project
-          </Link>
+            {/* Mobile Right Hamburger Shape */}
+            <div className="lg:hidden w-[56px] h-[52px] bg-[#0A0A0C] rounded-b-3xl" />
+          </div>
         </div>
 
-        {/* Mobile Toggle Button */}
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="lg:hidden text-slate-800 p-2 rounded-lg bg-slate-100 border border-slate-200 hover:bg-slate-200 transition-colors"
-          aria-label="Toggle Navigation Menu"
-        >
-          {isOpen ? <X className="w-5 h-5 text-slate-800" /> : <Menu className="w-5 h-5 text-slate-800" />}
-        </button>
+        {/* Interactive Foreground Layer */}
+        <div className="relative w-full px-6 pt-3 flex items-start justify-between">
+          {/* LEFT TAB: Compact 68x56 Logo-Only Notch */}
+          <Link
+            href="/"
+            aria-label="Verve Nova Home"
+            className="pointer-events-auto w-[68px] h-[56px] py-2.5 px-4 flex items-center justify-center group"
+          >
+            <img
+              src="/vnt-logo.png"
+              alt="Verve Nova"
+              className="w-9 h-9 object-contain group-hover:scale-110 transition-transform duration-300"
+            />
+          </Link>
 
-        {/* Mobile Menu Overlay */}
+          {/* RIGHT TAB: Sentence-Case Links + Text Roll + Flat Matte Violet Get Started Pill */}
+          <nav
+            className="pointer-events-auto hidden lg:flex items-center px-2 pt-3 pb-2 text-white"
+            aria-label="Primary Navigation"
+          >
+            {navLinks.map((link) => {
+              const isActive = pathname === link.href;
+              return (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className={`group px-4 py-2 text-sm font-medium transition-colors flex items-center gap-2 ${
+                    isActive ? "text-[#38BDF8]" : "text-zinc-200 hover:text-white"
+                  }`}
+                >
+                  <span className="nc-roll">
+                    <span className="nc-roll-inner">
+                      <span>{link.name}</span>
+                      <span className="text-[#38BDF8]">{link.name}</span>
+                    </span>
+                  </span>
+                  {link.badge && (
+                    <span className="px-1.5 py-0.5 rounded bg-[#0070F3] text-white font-mono text-[9px] font-bold uppercase tracking-wider leading-none">
+                      {link.badge}
+                    </span>
+                  )}
+                </Link>
+              );
+            })}
+
+            {status === "authenticated" && (
+              <div
+                className="relative flex items-center mx-1"
+                onMouseEnter={() => setShowLogout(true)}
+                onMouseLeave={() => setShowLogout(false)}
+              >
+                <Link
+                  href={
+                    session?.user?.role?.toUpperCase() === "ADMIN"
+                      ? "/admin"
+                      : "/profile"
+                  }
+                  className="w-8 h-8 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:border-[#38BDF8] transition-all overflow-hidden"
+                >
+                  {session?.user?.image ? (
+                    <img
+                      src={session.user.image}
+                      alt="User"
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <span className="text-[11px] font-bold text-[#38BDF8]">
+                      {session?.user?.name?.[0]?.toUpperCase() || "U"}
+                    </span>
+                  )}
+                </Link>
+
+                <AnimatePresence>
+                  {showLogout && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 8, x: "-50%" }}
+                      animate={{ opacity: 1, y: 0, x: "-50%" }}
+                      exit={{ opacity: 0, y: 8, x: "-50%" }}
+                      className="absolute top-full left-1/2 mt-3 z-[120]"
+                    >
+                      <button
+                        onClick={() => signOut()}
+                        className="whitespace-nowrap flex items-center gap-2 px-4 py-2 bg-[#0A0A0C] border border-white/15 rounded-xl text-[11px] font-mono font-bold text-rose-400 uppercase tracking-wider hover:bg-zinc-900 shadow-xl cursor-pointer"
+                      >
+                        <LogOut className="w-3.5 h-3.5" />
+                        Sign Out
+                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            )}
+
+            <Link
+              href="/contact"
+              className="group ml-2 px-5 py-2 rounded-full bg-[#8B5CF6] hover:bg-[#0070F3] text-white text-sm font-medium transition-colors flex items-center justify-center"
+            >
+              <span className="nc-roll">
+                <span className="nc-roll-inner">
+                  <span>Get started</span>
+                  <span>Start project</span>
+                </span>
+              </span>
+            </Link>
+          </nav>
+
+          {/* Mobile Hamburger Button inside Right Notch */}
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="pointer-events-auto lg:hidden w-[56px] h-[52px] flex items-center justify-center text-white cursor-pointer"
+            aria-label="Toggle Navigation Menu"
+          >
+            {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+
+        {/* Mobile Fullscreen Drawer */}
         <AnimatePresence>
           {isOpen && (
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 w-screen h-screen bg-white/98 backdrop-blur-3xl z-[200] lg:hidden flex flex-col items-center justify-between p-8 overflow-y-auto"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="pointer-events-auto fixed inset-0 w-screen h-screen bg-[#0A0A0C]/98 backdrop-blur-3xl z-[200] lg:hidden flex flex-col items-center justify-between p-8 overflow-y-auto text-white"
+              data-surface="dark"
             >
-              {/* Close Button Header */}
-              <div className="w-full flex justify-between items-center pb-4 border-b border-slate-200">
-                <Link href="/" onClick={() => setIsOpen(false)} className="flex items-center gap-3">
-                  <img src="/vnt-logo.png" alt="VNT Logo" className="w-9 h-9 object-contain" />
-                  <span className="text-sm font-black text-[#1B67B2] tracking-widest">VERVE NOVA</span>
+              <div className="w-full flex justify-between items-center pb-4 border-b border-white/10">
+                <Link
+                  href="/"
+                  onClick={() => setIsOpen(false)}
+                  className="flex items-center gap-3"
+                >
+                  <img
+                    src="/vnt-logo.png"
+                    alt="VNT Logo"
+                    className="w-8 h-8 object-contain"
+                  />
+                  <span className="font-display text-base font-bold text-white">
+                    Verve Nova
+                  </span>
                 </Link>
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-800 hover:bg-slate-200"
+                  className="w-10 h-10 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-white"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              {/* Navigation Links */}
               <div className="flex flex-col items-center gap-6 my-auto py-8 w-full">
-                {navLinks.map((link) => (
+                {navLinks.map((link, idx) => (
                   <Link
                     key={link.name}
                     href={link.href}
                     onClick={() => setIsOpen(false)}
-                    className="text-base font-black text-slate-800 uppercase tracking-[0.2em] hover:text-[#1B67B2] transition-colors"
+                    className="flex items-center gap-3 text-2xl font-display font-bold text-white hover:text-[#38BDF8] transition-colors"
                   >
-                    {link.name}
+                    <span className="font-mono text-xs text-[#7C3AED]">
+                      0{idx + 1}
+                    </span>
+                    <span>{link.name}</span>
                   </Link>
                 ))}
-
-                {status === "authenticated" && (
-                  <div className="flex flex-col items-center gap-4 mt-2 pt-4 border-t border-slate-200 w-full max-w-xs">
-                    <Link
-                      href={session?.user?.role?.toUpperCase() === "ADMIN" ? "/admin" : "/profile"}
-                      onClick={() => setIsOpen(false)}
-                      className="text-sm font-bold text-[#1B67B2] uppercase tracking-widest"
-                    >
-                      {session?.user?.role?.toUpperCase() === "ADMIN" ? "Admin Portal" : "My Profile"}
-                    </Link>
-                    <button
-                      onClick={() => {
-                        setIsOpen(false);
-                        signOut();
-                      }}
-                      className="text-sm font-bold text-red-600 uppercase tracking-widest"
-                    >
-                      Sign Out
-                    </button>
-                  </div>
-                )}
 
                 <Link
                   href="/contact"
                   onClick={() => setIsOpen(false)}
-                  className="w-full max-w-xs h-12 bg-[#1B67B2] hover:bg-[#15538e] text-white font-bold text-xs uppercase tracking-widest rounded-full flex items-center justify-center shadow-md mt-4"
+                  className="w-full max-w-xs h-12 bg-[#8B5CF6] hover:bg-[#0070F3] text-white font-medium text-sm rounded-full flex items-center justify-center mt-4"
                 >
-                  Start a Project
+                  Get started
                 </Link>
               </div>
 
-              {/* Bottom Details */}
-              <div className="w-full pt-4 border-t border-slate-200 text-center">
-                <p className="text-[11px] font-semibold text-slate-600">
+              <div className="w-full pt-4 border-t border-white/10 text-center font-mono">
+                <p className="text-[11px] text-zinc-400">
                   contact@vervenovatech.com • +91 7380663685
                 </p>
-                <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-1">
-                  © {new Date().getFullYear()} Verve Nova Technologies
+                <p className="text-[10px] text-zinc-500 uppercase tracking-widest mt-1">
+                  Sector 62, Noida • © {new Date().getFullYear()} Verve Nova
                 </p>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
-      </motion.nav>
-    </div>
+      </header>
+    </>
   );
 }
