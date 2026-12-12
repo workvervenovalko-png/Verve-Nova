@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ShieldCheck, Sparkles, X } from "lucide-react";
+import { ShieldCheck, X } from "lucide-react";
 
 // Active for 1 week from redesign launch (2026-12-12 -> 2026-12-19 23:59:59 IST)
 const LAUNCH_END_MS = new Date("2026-12-19T23:59:59+05:30").getTime();
@@ -57,11 +57,6 @@ export function RedesignNotice() {
       >
         <X className="w-3.5 h-3.5" />
       </button>
-
-      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0070F3]/20 border border-[#0070F3]/40 font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-[#60A5FA] mb-2.5">
-        <Sparkles className="w-3 h-3" />
-        <span>New Look · Verve Nova</span>
-      </div>
 
       <h3 className="font-display text-base font-medium text-white tracking-tight pr-6">
         Yes, you&apos;re on Verve Nova!
