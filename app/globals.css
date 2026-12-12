@@ -211,6 +211,42 @@
   animation: spin-slow 24s linear infinite;
 }
 
+@keyframes spin-slow-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.orbit-ring-cw {
+  animation: spin-slow 72s linear infinite;
+  will-change: transform;
+}
+
+.orbit-ring-cw .orbit-counter {
+  animation: spin-slow-reverse 72s linear infinite;
+  will-change: transform;
+}
+
+.orbit-ring-ccw {
+  animation: spin-slow-reverse 54s linear infinite;
+  will-change: transform;
+}
+
+.orbit-ring-ccw .orbit-counter {
+  animation: spin-slow 54s linear infinite;
+  will-change: transform;
+}
+
+.orbit-pause-zone:hover .orbit-ring-cw,
+.orbit-pause-zone:hover .orbit-ring-cw .orbit-counter,
+.orbit-pause-zone:hover .orbit-ring-ccw,
+.orbit-pause-zone:hover .orbit-ring-ccw .orbit-counter {
+  animation-play-state: paused;
+}
+
 @keyframes marquee {
   0% {
     transform: translateX(0%);
