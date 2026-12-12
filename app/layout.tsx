@@ -174,6 +174,7 @@ import { MaintenanceGuard } from '@/components/maintenance-guard';
 import { AmbientProvider } from '@/components/ambient-context';
 import { NiceCrateChrome } from '@/components/nicecrate-chrome';
 import { RedesignNotice } from '@/components/redesign-notice';
+import { Preloader } from '@/components/preloader';
 
 export default function RootLayout({
   children,
@@ -185,6 +186,7 @@ export default function RootLayout({
       <body className="font-sans antialiased bg-[#EDEDED] text-[#0A0A0C] selection:bg-[#0070F3] selection:text-white">
         <Providers>
           <AmbientProvider>
+            <Preloader />
             <MaintenanceGuard>
               {children}
             </MaintenanceGuard>
