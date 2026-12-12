@@ -17,25 +17,25 @@ export const localSeoPages: LocalSeoPage[] = [
   {
     slug: "software-development-company-noida",
     city: "Noida",
-    region: "Sector 62 & Delhi NCR",
+    region: "Noida & Delhi NCR",
     primaryKeyword: "Software Development Company in Noida",
-    title: "Best Software Development Company in Noida (Sector 62) | Verve Nova",
+    title: "Best Software Development Company in Noida & Delhi NCR | Verve Nova",
     metaDescription:
-      "Looking for a trusted software development company in Noida? Verve Nova Technologies (Sector 62, Noida) builds custom SaaS, web platforms, mobile apps & AI systems with 100% IP ownership.",
+      "Looking for a trusted software development company in Noida? Verve Nova Technologies (Noida, Delhi NCR) builds custom SaaS, web platforms, mobile apps & AI systems with 100% IP ownership.",
     heroHeadline: "Custom Software Development Company in Noida",
     heroSubheadline:
-      "Based in Sector 62, Electronic City, Noida — we partner with startups and enterprises across Noida & Delhi NCR to engineer scalable web apps, SaaS platforms, and AI automation.",
-    corridors: ["Sector 62", "Sector 63", "Noida Expressway", "Sector 18", "Film City", "Greater Noida West"],
+      "Based in Noida, Delhi NCR — we partner with startups and enterprises across India & globally to engineer scalable web apps, SaaS platforms, and AI automation.",
+    corridors: ["Noida", "Greater Noida", "Delhi NCR", "Gurgaon", "Faridabad", "Ghaziabad"],
     deliverables: [
       { title: "Custom SaaS & Web Platforms", desc: "Next.js, React, Node.js, and Python platforms engineered for sub-second speed and enterprise scale." },
       { title: "Enterprise CRM & ERP", desc: "Bespoke internal dashboards, billing POS (VNT Billzer), and automated workflow engines." },
-      { title: "Dedicated Noida Engineering Squads", desc: "In-person & hybrid sprint reviews from our Sector 62 Noida hub with transparent weekly milestones." },
+      { title: "Dedicated Noida Engineering Squads", desc: "Remote & hybrid sprint reviews with our Noida engineering team and transparent weekly milestones." },
       { title: "100% NDA & IP Ownership", desc: "MSME-registered (UDYAM-UP-10-0047070) with complete source code transfer on delivery." }
     ],
     faqs: [
       {
-        q: "Where is Verve Nova Technologies located in Noida?",
-        a: "Our main office and engineering hub is located at Sector 62, Electronic City, Noida, Uttar Pradesh 201301. Clients across Noida, Delhi NCR, and Gurgaon can book in-person or virtual consultations."
+        q: "Where is Verve Nova Technologies based?",
+        a: "Verve Nova Technologies is a Noida-based software engineering studio serving clients across Noida, Greater Noida, Delhi NCR, Gurgaon, pan-India, and international markets via virtual discovery and sprint consultations."
       },
       {
         q: "How much does custom software development cost in Noida?",
@@ -48,7 +48,7 @@ export const localSeoPages: LocalSeoPage[] = [
     ],
     keywords: [
       "Software Development Company in Noida",
-      "Best Software Company in Sector 62 Noida",
+      "Best Software Company in Noida NCR",
       "Custom Software Development Noida",
       "IT Company in Noida",
       "Hire Software Developers Noida"
@@ -64,8 +64,8 @@ export const localSeoPages: LocalSeoPage[] = [
       "Top mobile app development company in Noida & Delhi NCR. We build Play Store & App Store apps using Flutter & React Native—proven by ChotU & ServiceHub.",
     heroHeadline: "Mobile App Development Company in Noida",
     heroSubheadline:
-      "From hyperlocal quick-commerce apps (ChotU) to Play Store-live on-demand marketplaces (ServiceHub), we engineer fast, crash-free Android and iOS apps from Sector 62, Noida.",
-    corridors: ["Sector 62 Noida", "Sector 63", "Noida Expressway", "Indirapuram", "Delhi NCR", "Gurgaon"],
+      "From hyperlocal quick-commerce apps (ChotU) to Play Store-live on-demand marketplaces (ServiceHub), we engineer fast, crash-free Android and iOS apps from Noida.",
+    corridors: ["Noida", "Greater Noida", "Indirapuram", "Ghaziabad", "Delhi NCR", "Gurgaon"],
     deliverables: [
       { title: "Flutter & React Native Apps", desc: "Single-codebase iOS & Android apps with native 60fps performance and 40% faster launch." },
       { title: "Real-Time Tracking & Dispatch", desc: "Geofenced delivery, live socket tracking, OTP verification, and FCM siren push notifications." },
@@ -100,7 +100,7 @@ export const localSeoPages: LocalSeoPage[] = [
     heroHeadline: "Website Development Company in Noida",
     heroSubheadline:
       "We build SEO-engineered Next.js websites, D2C e-commerce boutiques (like COCOON), and 3D corporate portals (like Siora Infra Design) designed to rank and convert.",
-    corridors: ["Sector 62 Noida", "Sector 18", "Noida Expressway", "South Delhi", "Connaught Place", "Faridabad"],
+    corridors: ["Noida", "Greater Noida", "South Delhi", "Connaught Place", "Faridabad", "Gurgaon"],
     deliverables: [
       { title: "SEO-First Next.js Websites", desc: "95+ Core Web Vitals, clean Schema.org JSON-LD, and server-side rendering built for Google Page 1." },
       { title: "D2C E-Commerce Storefronts", desc: "Custom online stores with fast UPI/card checkout, variant management, and automated order flows." },
@@ -119,7 +119,7 @@ export const localSeoPages: LocalSeoPage[] = [
     ],
     keywords: [
       "Website Development Company in Noida",
-      "Web Design Agency Sector 62 Noida",
+      "Web Design Agency Noida NCR",
       "Next.js Development Company Noida",
       "E-commerce Website Development Delhi NCR"
     ]
@@ -135,7 +135,7 @@ export const localSeoPages: LocalSeoPage[] = [
     heroHeadline: "Agentic AI & Automation Agency in Delhi NCR",
     heroSubheadline:
       "Automate customer support, sales qualification, and internal operations with custom LLM agents and RAG pipelines built by our Noida engineering team.",
-    corridors: ["Noida Sector 62", "New Delhi", "Gurgaon Cyber City", "Okhla", "Nehru Place", "Greater Noida"],
+    corridors: ["Noida", "New Delhi", "Gurgaon Cyber City", "Okhla", "Nehru Place", "Greater Noida"],
     deliverables: [
       { title: "Autonomous Multi-Agent Workflows", desc: "AI agents that connect to your CRM, WhatsApp, email, and databases to execute tasks end-to-end." },
       { title: "Custom RAG & Enterprise Chatbots", desc: "Private AI assistants trained securely on your company PDFs, SOPs, and product catalogs." },
@@ -165,7 +165,7 @@ export const localSeoPages: LocalSeoPage[] = [
       "Trusted software, mobile app & ERP development company serving Greater Noida, Knowledge Park, and Noida Extension. MSME registered with full IP ownership.",
     heroHeadline: "Software Development Partner for Greater Noida",
     heroSubheadline:
-      "Serving universities, manufacturing units, real-estate developers, and startups across Greater Noida, Pari Chowk, and Noida Extension from our nearby Sector 62 hub.",
+      "Serving universities, manufacturing units, real-estate developers, and startups across Greater Noida, Pari Chowk, and Noida Extension from our Noida engineering team.",
     corridors: ["Knowledge Park", "Pari Chowk", "Greater Noida West", "Techzone IV", "Yamuna Expressway"],
     deliverables: [
       { title: "EdTech & Campus Portals", desc: "Learning management, attendance, assessment, and automated certificate verification systems." },
@@ -174,8 +174,8 @@ export const localSeoPages: LocalSeoPage[] = [
     ],
     faqs: [
       {
-        q: "Do you provide on-site meetings in Greater Noida?",
-        a: "Yes, our Sector 62 Noida engineering hub is 20–25 minutes from Greater Noida, making on-site discovery and sprint reviews seamless."
+        q: "How do you collaborate with clients in Greater Noida?",
+        a: "We work seamlessly with Greater Noida startups and enterprises through dedicated remote discovery calls, weekly sprint demos, and local consultation when needed."
       }
     ],
     keywords: [

@@ -68,10 +68,8 @@ export default async function LocalSeoPageRoute({
     email: "contact@vervenovatech.com",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Sector 62, Electronic City",
       addressLocality: "Noida",
       addressRegion: "Uttar Pradesh",
-      postalCode: "201301",
       addressCountry: "IN",
     },
     areaServed: [page.city, page.region, "Noida", "Delhi NCR", "India"],
@@ -245,7 +243,7 @@ export default async function LocalSeoPageRoute({
               Ready to Launch Your Project from {page.city}?
             </h2>
             <p className="text-sm text-slate-300">
-              Main Office: Sector 62, Electronic City, Noida, UP 201301 · +91 7380663685
+              Based in Noida, Delhi NCR · +91 7380663685
             </p>
           </div>
           <Link

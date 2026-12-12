@@ -4,7 +4,7 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 export const metadata = buildPageMetadata({
   title: "Contact Verve Nova Technologies | Book a Free Software & AI Consultation",
   description:
-    "Get a custom software, mobile app, or Agentic AI development quote. Reach Verve Nova Technologies in Noida (Sector 62) & Delhi NCR, or schedule a discovery call worldwide.",
+    "Get a custom software, mobile app, or Agentic AI development quote. Reach Verve Nova Technologies in Noida & Delhi NCR, or schedule a discovery call worldwide.",
   path: "/contact",
   keywords: [
     "Contact Verve Nova Technologies",

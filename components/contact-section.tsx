@@ -622,7 +622,7 @@ export function ContactSection() {
                         Roadmap queued for {email}
                       </div>
                       <p className="text-xs text-zinc-400">
-                        Our Sector 62 Noida team will reply within 2–4 hours.
+                        Our Noida engineering team will reply within 2–4 hours.
                       </p>
                     </div>
                   ) : (

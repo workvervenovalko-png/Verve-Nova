@@ -233,10 +233,8 @@ export default function RootLayout({
                 ],
                 "address": {
                   "@type": "PostalAddress",
-                  "streetAddress": "Sector 62, Electronic City",
                   "addressLocality": "Noida",
                   "addressRegion": "Uttar Pradesh",
-                  "postalCode": "201301",
                   "addressCountry": "IN"
                 },
                 "location": [
@@ -245,10 +243,8 @@ export default function RootLayout({
                     "name": "Verve Nova Technologies - Main Office & Engineering Hub",
                     "address": {
                       "@type": "PostalAddress",
-                      "streetAddress": "Sector 62, Electronic City",
                       "addressLocality": "Noida",
                       "addressRegion": "Uttar Pradesh",
-                      "postalCode": "201301",
                       "addressCountry": "IN"
                     },
                     "geo": {
@@ -328,10 +324,8 @@ export default function RootLayout({
                 "priceRange": "$",
                 "address": {
                   "@type": "PostalAddress",
-                  "streetAddress": "Sector 62, Electronic City",
                   "addressLocality": "Noida",
                   "addressRegion": "Uttar Pradesh",
-                  "postalCode": "201301",
                   "addressCountry": "IN"
                 },
                 "geo": {

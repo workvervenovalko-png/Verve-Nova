@@ -1,9 +1,9 @@
 # Verve Nova Technologies
 
-> Verve Nova Technologies (VNT) is an MSME-registered custom software development, mobile app, cloud architecture, and Agentic AI engineering company based in Sector 62, Noida, Delhi NCR, India (UDYAM-UP-10-0047070). We build scalable web platforms, iOS & Android apps, D2C e-commerce storefronts, enterprise CRM/ERP suites, and autonomous AI workflows for startups and global enterprises.
+> Verve Nova Technologies (VNT) is an MSME-registered custom software development, mobile app, cloud architecture, and Agentic AI engineering company based in Noida, Delhi NCR, India (UDYAM-UP-10-0047070). We build scalable web platforms, iOS & Android apps, D2C e-commerce storefronts, enterprise CRM/ERP suites, and autonomous AI workflows for startups and global enterprises.
 
 ## Main Office & Contact
-- Location: Sector 62, Electronic City, Noida, Uttar Pradesh 201301, India (Serving Noida, Greater Noida, Delhi NCR, Gurgaon, Pan-India & Global US/UK/UAE clients)
+- Location: Noida, Delhi NCR, India (Serving Noida, Greater Noida, Delhi NCR, Gurgaon, Pan-India & Global US/UK/UAE clients)
 - Phone / WhatsApp: +91 7380663685
 - Email: contact@vervenovatech.com
 - Website: https://vervenovatech.com

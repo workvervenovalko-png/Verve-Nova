@@ -184,7 +184,7 @@ export default function RegistryPage() {
                       Main Hub
                     </span>
                     <strong className="text-zinc-200 font-medium">
-                      Sector 62, Noida
+                      Noida, India
                     </strong>
                   </div>
                 </div>
@@ -305,7 +305,7 @@ export default function RegistryPage() {
           {[
             { icon: Globe, label: "Global Delivery", val: "12+ Countries" },
             { icon: Award, label: "Client Rating", val: "4.9 / 5.0" },
-            { icon: Users, label: "Engineering Hub", val: "Sector 62 Noida" },
+            { icon: Users, label: "Base Location", val: "Noida, Delhi NCR" },
             { icon: Target, label: "IP Guarantee", val: "100% Transfer" },
           ].map((item) => (
             <div

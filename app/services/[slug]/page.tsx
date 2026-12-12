@@ -259,10 +259,8 @@ export default async function ServicePage({ params }: ServicePageProps) {
       "telephone": "+91-7380663685",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Sector 62",
         "addressLocality": "Noida",
         "addressRegion": "Uttar Pradesh",
-        "postalCode": "201301",
         "addressCountry": "IN"
       }
     },

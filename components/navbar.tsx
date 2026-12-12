@@ -278,7 +278,7 @@ export function Navbar() {
                   contact@vervenovatech.com • +91 7380663685
                 </p>
                 <p className="text-[10px] text-zinc-500 uppercase tracking-widest mt-1">
-                  Sector 62, Noida • © {new Date().getFullYear()} Verve Nova
+                  Noida, India • © {new Date().getFullYear()} Verve Nova
                 </p>
               </div>
             </motion.div>

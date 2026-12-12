@@ -354,7 +354,7 @@ export function Footer() {
           {/* Utility Row (Exact NiceCrate Alignment: Left Copyright | Right: Purple Moon FOCUS ON + Legal Links) */}
           <div className="py-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400">
             <span>
-              © {currentYear} VERVE NOVA TECHNOLOGIES · SECTOR 62, NOIDA · ALL
+              © {currentYear} VERVE NOVA TECHNOLOGIES · NOIDA, INDIA · ALL
               RIGHTS RESERVED.
             </span>
 

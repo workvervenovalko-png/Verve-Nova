@@ -43,7 +43,7 @@ const chapters: Chapter[] = [
     id: "04",
     tag: "CHAPTER 04 · ENGINEERING",
     headline: "Fast code. Zero bloat.",
-    desc: "Our Sector 62 Noida engineering squad builds full-stack Next.js platforms, Flutter mobile apps, and custom CRMs/ERPs in weekly shippable sprints.",
+    desc: "Our Noida engineering squad builds full-stack Next.js platforms, Flutter mobile apps, and custom CRMs/ERPs in weekly shippable sprints.",
     chips: ["Next.js & React", "Flutter & iOS", "Clean TypeScript"],
     angle: 0,
   },

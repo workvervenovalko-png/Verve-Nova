@@ -98,7 +98,7 @@ export default function AboutPage() {
       <section className="pt-36 sm:pt-44 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-10">
         <div className="max-w-[1392px] mx-auto">
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-500 mb-5">
-            THE STUDIO PROFILE · SECTOR 62 NOIDA
+            THE STUDIO PROFILE · NOIDA, INDIA
           </p>
 
           <h1 className="font-display text-5xl sm:text-7xl lg:text-[5.25rem] font-normal text-[#0A0A0C] leading-[0.96] tracking-[-0.04em] max-w-5xl mb-8">
@@ -254,7 +254,7 @@ export default function AboutPage() {
                     Next.js, Node.js, distributed databases, and containerized
                     pipelines
                   </strong>
-                  , our Sector 62 Noida squad oversees architecture and delivery
+                  , our Noida engineering squad oversees architecture and delivery
                   end-to-end—ensuring zero hidden debt, mutual NDA compliance,
                   and 100% client IP ownership.
                 </p>

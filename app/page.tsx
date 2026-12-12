@@ -113,7 +113,7 @@ export default function Home() {
                 "name": "Do you provide software development services across Noida, Delhi NCR, and globally?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes, Verve Nova Technologies operates from its main engineering hub in Sector 62, Noida, serving clients across Noida, Greater Noida, Delhi NCR, Gurgaon, pan-India, and international clients across the US, UK, and UAE."
+                  "text": "Yes, Verve Nova Technologies operates from Noida (Delhi NCR), serving clients across Noida, Greater Noida, Delhi NCR, Gurgaon, pan-India, and international clients across the US, UK, and UAE."
                 }
               }
             ]

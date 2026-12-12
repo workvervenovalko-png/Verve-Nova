@@ -55,7 +55,7 @@ export function FAQSection() {
       num: "08",
       question: "Where is Verve Nova located and do you work globally?",
       answer:
-        "Our main engineering hub is in Sector 62, Noida (Delhi NCR), serving startups and enterprises across India, the US, UK, and UAE.",
+        "We are based in Noida (Delhi NCR), serving startups and enterprises across India, the US, UK, and UAE.",
     },
     {
       num: "09",

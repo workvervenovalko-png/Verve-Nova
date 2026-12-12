@@ -62,7 +62,7 @@ function ContactScopingForm() {
           Project Brief Received
         </h3>
         <p className="text-sm text-zinc-400 max-w-md leading-relaxed mb-6">
-          Thank you, {formData.name}. Our engineering team in Sector 62, Noida
+          Thank you, {formData.name}. Our engineering team in Noida, Delhi NCR
           will respond to <strong className="text-white">{formData.email}</strong>{" "}
           within 2–4 business hours.
         </p>
@@ -217,11 +217,11 @@ export default function ContactPage() {
       link: "https://wa.me/917380663685?text=Hi%20Verve%20Nova%20Team%2C%20I%20would%20like%20to%20discuss%20a%20new%20software%20project.",
     },
     {
-      label: "Main Engineering Hub",
-      val: "Sector 62, Electronic City, Noida",
-      subtext: "Delhi NCR, UP 201301 · MSME: UDYAM-UP-10-0047070",
+      label: "Base Location",
+      val: "Noida, Delhi NCR",
+      subtext: "Remote-First India · MSME: UDYAM-UP-10-0047070",
       icon: MapPin,
-      link: "https://maps.google.com/?q=Sector+62+Electronic+City+Noida+201301",
+      link: "https://maps.google.com/?q=Noida+Uttar+Pradesh+India",
     },
   ];
 
