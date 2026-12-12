@@ -157,11 +157,11 @@ export function FAQSection() {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                        transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
                         className="relative z-10"
                       >
                         <div className="px-5 pb-6 pl-[76px] pr-12 sm:pr-20">
-                          <div className="max-w-[44ch] rounded-[18px] bg-[#EDEDED] text-[#0A0A0C] px-5 py-4 text-sm leading-relaxed">
+                          <div className="max-w-[44ch] rounded-[18px] bg-[#F5F5F4] text-[#0A0A0C] px-5 py-4 text-sm leading-relaxed shadow-xs">
                             {faq.answer}
                           </div>
                         </div>

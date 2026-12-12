@@ -183,6 +183,7 @@ import { AmbientProvider } from '@/components/ambient-context';
 import { NiceCrateChrome } from '@/components/nicecrate-chrome';
 import { RedesignNotice } from '@/components/redesign-notice';
 import { Preloader } from '@/components/preloader';
+import { SmoothScroll } from '@/components/smooth-scroll';
 
 export default function RootLayout({
   children,
@@ -191,9 +192,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${poppins.variable} ${interTight.variable} ${geistMono.variable} light`}>
-      <body className="font-sans antialiased bg-[#EDEDED] text-[#0A0A0C] selection:bg-[#0070F3] selection:text-white">
+      <body className="font-sans antialiased bg-[#F5F5F4] text-[#0A0A0C] selection:bg-[#0070F3] selection:text-white">
         <Providers>
           <AmbientProvider>
+            <SmoothScroll />
             <Preloader />
             <MaintenanceGuard>
               {children}

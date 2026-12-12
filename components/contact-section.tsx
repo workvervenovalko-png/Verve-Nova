@@ -387,12 +387,12 @@ export function ContactSection() {
           <defs>
             <pattern
               id="keyhole-halftone"
-              width="6"
-              height="6"
+              width="14"
+              height="14"
               patternUnits="userSpaceOnUse"
             >
-              <rect width="6" height="6" fill="#EDEDED" />
-              <circle cx="1.5" cy="1.5" r="0.85" fill="#DCDCDC" />
+              <rect width="14" height="14" fill="#F5F5F4" />
+              <circle cx="3" cy="3" r="0.85" fill="#E6E6E4" />
             </pattern>
           </defs>
           <path

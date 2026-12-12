@@ -105,7 +105,13 @@ export function ReadyProjects() {
       className="py-24 sm:py-32 halftone-canvas relative overflow-hidden"
     >
       {/* Centered NiceCrate Display Headline */}
-      <div className="max-w-4xl mx-auto px-4 text-center mb-14">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.35 }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        className="max-w-4xl mx-auto px-4 text-center mb-14"
+      >
         <h2 className="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-normal text-[#0A0A0C] leading-[1.03] tracking-[-0.035em] mb-5">
           Every story starts
           <br />
@@ -115,7 +121,7 @@ export function ReadyProjects() {
           Production web platforms, D2C boutiques, SaaS suites, and mobile apps
           shipped by Verve Nova Technologies (VNT).
         </p>
-      </div>
+      </motion.div>
 
       {/* Infinite Auto-Looping Sliding Stage: 1 Centered Active Card + Peeking Edge Cards */}
       <div
