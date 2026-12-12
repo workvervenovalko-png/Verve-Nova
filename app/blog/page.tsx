@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     "VAPT Security Audit Checklist",
     "Enterprise ERP Development",
     "Custom CRM Architecture",
-    "Core Web Vitals Optimization"
+    "Core Web Vitals Optimization",
   ],
   alternates: {
     canonical: "https://vervenovatech.com/blog",
@@ -74,20 +74,21 @@ export default async function BlogArchivePage() {
   };
 
   return (
-    <main className="min-h-screen bg-white text-slate-900 selection:bg-blue-500/20 font-sans">
+    <main className="min-h-screen halftone-canvas text-[#0A0A0C] selection:bg-[#0070F3] selection:text-white font-sans">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Navbar />
 
-      <section className="pt-36 pb-20 px-6 relative overflow-hidden bg-gradient-to-b from-blue-50/70 via-slate-50/40 to-white border-b border-slate-200">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[500px] bg-blue-500/[0.05] blur-[140px] rounded-full pointer-events-none" />
-        
+      <section className="pt-36 sm:pt-44 pb-24 px-4 sm:px-6 lg:px-10">
         <BlogArchiveClient initialBlogs={blogs} />
       </section>
 
-      <Footer />
+      {/* Seamless dark lip before sculpted Footer */}
+      <div data-surface="dark" className="bg-[#070709] pt-8 rounded-t-[40px] sm:rounded-t-[56px]">
+        <Footer />
+      </div>
     </main>
   );
 }

@@ -4,35 +4,24 @@ import { useState } from "react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import {
+  ArrowRight,
   ArrowUpRight,
   CheckCircle2,
-  Headphones,
   Building2,
-  LayoutDashboard,
-  Users,
-  ShoppingBag,
-  Wrench,
-  Sparkles,
   Clock,
-  ShoppingCart,
 } from "lucide-react";
 import Link from "next/link";
 import { projectsData } from "@/lib/projects-data";
 
-const slugIcons: Record<string, React.ElementType> = {
-  cocoon: ShoppingCart,
-  chotu: ShoppingBag,
-  servicehub: Wrench,
-  "vnt-billzer": LayoutDashboard,
-  "verve-crm": Users,
-  "advance-transcription": Headphones,
-  "siora-infra-design": Building2,
-};
-
 export default function ProjectsPage() {
   const [activeCategory, setActiveCategory] = useState("All");
 
-  const categories = ["All", "Mobile Apps", "SaaS Products", "Enterprise & Portals"];
+  const categories = [
+    "All",
+    "Mobile Apps",
+    "SaaS Products",
+    "Enterprise & Portals",
+  ];
 
   const filteredProjects =
     activeCategory === "All"
@@ -40,36 +29,40 @@ export default function ProjectsPage() {
       : projectsData.filter((p) => p.category === activeCategory);
 
   return (
-    <main className="min-h-screen bg-white text-slate-900 selection:bg-blue-500/20 font-sans">
+    <main className="min-h-screen halftone-canvas text-[#0A0A0C] selection:bg-[#0070F3] selection:text-white font-sans">
       <Navbar />
 
-      {/* Hero Header */}
-      <section className="pt-36 pb-16 px-6 relative overflow-hidden bg-gradient-to-b from-blue-50/70 via-slate-50/40 to-white border-b border-slate-200">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[550px] bg-blue-500/[0.05] blur-[140px] rounded-full pointer-events-none" />
+      {/* Editorial Halftone Hero */}
+      <section className="pt-36 sm:pt-44 pb-12 px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[1392px] mx-auto">
+          <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#0070F3] text-white font-mono text-[10px] font-bold uppercase tracking-[0.2em] mb-7">
+            PORTFOLIO · VERIFIED PRODUCTION BUILDS
+          </span>
 
-        <div className="max-w-7xl mx-auto relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#1b67b2] text-xs font-bold uppercase tracking-widest mb-6">
-            <Sparkles className="w-3.5 h-3.5" /> Portfolio of Excellence
-          </div>
-
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight uppercase leading-tight mb-6 text-slate-950">
-            Our <span className="text-[#1b67b2]">Projects</span>
+          <h1 className="font-display text-5xl sm:text-7xl lg:text-[5.25rem] font-normal text-[#0A0A0C] leading-[0.96] tracking-[-0.04em] max-w-5xl mb-7">
+            Every build has a{" "}
+            <span className="inline-flex items-center justify-center px-6 sm:px-8 py-1 rounded-full bg-[#7C3AED] text-white font-medium align-middle">
+              story
+            </span>{" "}
+            behind it.
           </h1>
 
-          <p className="text-slate-600 text-base sm:text-lg md:text-xl max-w-2xl mx-auto font-normal leading-relaxed mb-12">
-            Explore custom mobile applications, e-commerce boutiques, enterprise SaaS suites, and digital platforms—click any project for its full case study, challenges, timeline, and founder review.
+          <p className="text-base sm:text-lg text-zinc-600 max-w-2xl leading-relaxed mb-10">
+            Explore D2C e-commerce studios, Google Play mobile apps, AI SaaS
+            platforms, and enterprise POS/CRM systems shipped by Verve Nova
+            Technologies.
           </p>
 
-          {/* Interactive Category Filter Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          {/* Interactive Category Pills */}
+          <div className="flex flex-wrap items-center gap-2.5">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 border cursor-pointer ${
+                className={`px-5 py-2.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
                   activeCategory === cat
-                    ? "bg-[#1b67b2] text-white border-[#1b67b2] shadow-md shadow-blue-500/20 scale-105"
-                    : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50 hover:border-slate-300"
+                    ? "bg-[#0A0A0C] text-white shadow-sm"
+                    : "bg-white text-zinc-700 border border-black/[0.08] hover:border-black/30"
                 }`}
               >
                 {cat}
@@ -79,146 +72,112 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      {/* Projects Grid */}
-      <section className="py-16 px-6 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {/* Full-Bleed Studio Projects Grid */}
+      <section className="py-12 pb-24 px-4 sm:px-6 lg:px-10 max-w-[1392px] mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           {filteredProjects.map((project) => {
-            const Icon = slugIcons[project.slug] || Building2;
             const isExternalLive = project.liveUrl.startsWith("http");
 
             return (
               <div
                 key={project.slug}
-                className="group rounded-3xl overflow-hidden transition-all duration-300 flex flex-col h-full border border-slate-200 bg-white shadow-sm hover:border-[#1b67b2] hover:shadow-xl relative"
+                className="group rounded-[32px] overflow-hidden bg-white border border-black/[0.08] hover:shadow-[0_28px_70px_-20px_rgba(10,10,12,0.16)] hover:border-[#0070F3]/40 transition-all duration-300 flex flex-col"
               >
-                {/* Visual Media Header (Clickable to Case Study) */}
+                {/* Crisp Full-Bleed Preview Frame */}
                 <Link
                   href={`/projects/${project.slug}`}
-                  className={`aspect-[16/9] relative overflow-hidden bg-gradient-to-br ${project.bgGradient} flex items-center justify-center p-8 border-b border-slate-200`}
+                  className="aspect-[16/10] relative overflow-hidden bg-[#0F1115] block"
                 >
-                  <div
-                    className="absolute inset-0 opacity-40 group-hover:opacity-75 transition-opacity duration-500 blur-2xl"
-                    style={{
-                      background: `radial-gradient(circle at center, ${project.glowColor} 0%, transparent 70%)`,
-                    }}
-                  />
-
-                  {/* Top Badge Overlay */}
-                  <div className="absolute top-4 right-4 z-20">
-                    <span
-                      className={`text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full border shadow-xs ${project.badgeColor}`}
-                    >
-                      {project.badge}
-                    </span>
-                  </div>
-
-                  <div className="absolute top-4 left-4 z-20 flex items-center gap-2">
-                    <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-xl flex items-center justify-center border border-white/20 shadow-sm">
-                      <Icon className="w-5 h-5 text-white" />
-                    </div>
-                  </div>
-
-                  {/* Main Graphic Presentation */}
-                  {project.logo ? (
-                    <div className="w-full h-full relative flex flex-col items-center justify-center p-4 group-hover:scale-105 transition-transform duration-500">
-                      <div
-                        className={`relative flex items-center justify-center ${
-                          project.logoBg ||
-                          "bg-black/40 backdrop-blur-xl p-4 rounded-3xl border border-white/10 shadow-2xl"
-                        }`}
-                      >
-                        <img
-                          src={project.logo}
-                          alt={project.title}
-                          className="h-16 md:h-20 max-w-[200px] object-contain drop-shadow-2xl rounded-2xl"
-                        />
-                      </div>
-                      <span className="text-xs font-bold text-white/70 uppercase tracking-widest font-mono mt-3">
-                        {project.subtitle}
-                      </span>
-                    </div>
-                  ) : project.image ? (
-                    <div
-                      className={`w-full h-full relative overflow-hidden rounded-xl border border-white/20 shadow-md ${
-                        project.imageContain ? "bg-[#F7F1EA] flex items-center justify-center p-2" : ""
-                      }`}
-                    >
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        className={`w-full h-full transition-transform duration-700 group-hover:scale-105 ${
-                          project.imageContain ? "object-contain" : "object-cover object-top"
-                        }`}
-                      />
-                      {!project.imageContain && (
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-                      )}
-                    </div>
+                  {project.image ? (
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                    />
                   ) : (
-                    <div className="relative z-10 flex flex-col items-center text-center group-hover:scale-105 transition-transform duration-500">
-                      <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-amber-200/80 mb-2">
-                        Handcrafted Boutique
+                    <div
+                      className={`w-full h-full bg-gradient-to-br ${project.bgGradient} relative p-6 flex flex-col justify-between text-white`}
+                    >
+                      <div
+                        className="absolute -top-12 -right-12 w-48 h-48 rounded-full blur-3xl opacity-45 pointer-events-none"
+                        style={{ background: project.glowColor }}
+                      />
+                      <span className="relative z-10 self-start px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 font-mono text-[9px] uppercase tracking-[0.18em]">
+                        {project.badge}
                       </span>
-                      <span className="text-3xl font-black tracking-[0.18em] text-white uppercase">
-                        {project.title}
-                      </span>
-                      <span className="text-[11px] font-mono text-white/70 mt-2">
-                        gococoon.store
-                      </span>
+                      <div className="relative z-10 flex items-center gap-4 my-auto">
+                        {project.logo && (
+                          <div className="bg-white/10 backdrop-blur-xl p-3 rounded-2xl border border-white/20 shrink-0">
+                            <img
+                              src={project.logo}
+                              alt={project.title}
+                              className="h-12 w-12 object-contain rounded-xl"
+                            />
+                          </div>
+                        )}
+                        <div className="min-w-0">
+                          <div className="font-display text-xl font-medium truncate">
+                            {project.title}
+                          </div>
+                          <div className="text-xs text-white/75 truncate">
+                            {project.subtitle}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="relative z-10 font-mono text-[10px] text-white/75 flex justify-between">
+                        <span>{project.year}</span>
+                        <span>{project.timeline}</span>
+                      </div>
                     </div>
                   )}
                 </Link>
 
                 {/* Card Body */}
                 <div className="p-7 flex flex-col flex-grow">
-                  <div className="mb-3">
-                    <Link href={`/projects/${project.slug}`}>
-                      <h3 className="text-2xl font-black text-slate-900 uppercase tracking-tight group-hover:text-[#1b67b2] transition-colors">
-                        {project.title}
-                      </h3>
-                    </Link>
-                    <p className="text-xs font-bold text-[#1b67b2] uppercase tracking-wider mt-1">
-                      {project.subtitle}
-                    </p>
-                  </div>
-
-                  {/* Client & Timeline Pill Row */}
-                  <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-500 mb-3">
-                    <span className="inline-flex items-center gap-1">
-                      <Building2 className="w-3.5 h-3.5 text-[#1b67b2]" />
-                      {project.client.split("(")[0].trim()}
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#0070F3] font-bold">
+                      {project.category}
                     </span>
-                    <span className="inline-flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5 text-[#1b67b2]" />
+                    <span className="font-mono text-[10px] text-zinc-500 flex items-center gap-1">
+                      <Clock className="w-3 h-3" />
                       {project.timeline}
                     </span>
                   </div>
 
-                  <p className="text-sm text-slate-600 font-normal leading-relaxed mb-6 line-clamp-3">
+                  <Link href={`/projects/${project.slug}`}>
+                    <h2 className="font-display text-2xl font-medium text-[#0A0A0C] group-hover:text-[#0070F3] transition-colors tracking-tight">
+                      {project.title}
+                    </h2>
+                  </Link>
+                  <p className="text-xs font-medium text-zinc-500 mt-1 mb-3 flex items-center gap-1.5">
+                    <Building2 className="w-3.5 h-3.5 text-[#7C3AED]" />
+                    <span>{project.client.split("(")[0].trim()}</span>
+                  </p>
+
+                  <p className="text-sm text-zinc-600 leading-relaxed mb-6 line-clamp-3">
                     {project.desc}
                   </p>
 
-                  {/* Feature Chips */}
-                  <div className="flex flex-wrap gap-2 mb-6 mt-auto">
+                  {/* Feature Pills */}
+                  <div className="flex flex-wrap gap-1.5 mb-6 mt-auto">
                     {project.features.map((feat) => (
-                      <div
+                      <span
                         key={feat}
-                        className="flex items-center gap-1.5 text-[10px] font-bold text-slate-700 uppercase tracking-wider bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200"
+                        className="inline-flex items-center gap-1 font-mono text-[10px] text-zinc-700 border border-zinc-300 px-2.5 py-0.5 rounded-full"
                       >
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#1b67b2]" />
+                        <CheckCircle2 className="w-3 h-3 text-[#0070F3]" />
                         {feat}
-                      </div>
+                      </span>
                     ))}
                   </div>
 
-                  {/* Action Buttons: Case Study + Direct Live Link */}
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-2.5 pt-4 border-t border-black/[0.06]">
                     <Link
                       href={`/projects/${project.slug}`}
-                      className="inline-flex h-11 px-5 items-center bg-[#1b67b2] hover:bg-[#15538e] text-white text-[11px] font-extrabold uppercase tracking-widest transition-all rounded-xl flex-1 justify-center group/btn shadow-md shadow-blue-500/20 active:scale-95"
+                      className="flex-1 h-11 px-5 rounded-full bg-[#0A0A0C] hover:bg-[#0070F3] text-white text-xs font-medium inline-flex items-center justify-center gap-2 transition-colors"
                     >
                       <span>View Case Study</span>
-                      <ArrowUpRight className="ml-1.5 w-4 h-4 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
 
                     {isExternalLive && (
@@ -227,10 +186,10 @@ export default function ProjectsPage() {
                         target="_blank"
                         rel="noopener noreferrer"
                         title={project.ctaText}
-                        className="inline-flex h-11 px-4 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-[11px] font-bold uppercase tracking-wider transition-colors shrink-0"
+                        className="h-11 px-4 rounded-full border border-zinc-300 hover:border-[#0A0A0C] text-xs font-medium text-[#0A0A0C] inline-flex items-center gap-1 transition-colors"
                       >
                         <span>Live</span>
-                        <ArrowUpRight className="ml-1 w-3.5 h-3.5" />
+                        <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
                     )}
                   </div>
@@ -241,23 +200,38 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-24 px-6 bg-slate-50 border-t border-slate-200">
-        <div className="max-w-5xl mx-auto rounded-3xl p-10 md:p-16 text-center border border-slate-200 bg-white relative overflow-hidden shadow-lg">
-          <div className="absolute -top-24 -right-24 w-96 h-96 bg-blue-500/10 blur-[120px] rounded-full pointer-events-none" />
-
-          <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight mb-6 text-slate-950">
-            Ready to Build Your <br /> <span className="text-[#1b67b2]">Next Vision?</span>
-          </h2>
-          <p className="text-slate-600 text-base md:text-lg mb-8 max-w-xl mx-auto font-normal">
-            Let&apos;s architect a solution that defines your industry. From concept to global deployment.
-          </p>
+      {/* Dark CTA Band -> Seamless into Footer */}
+      <section
+        data-surface="dark"
+        className="bg-[#070709] text-white pt-24 pb-16 px-4 sm:px-6 lg:px-10 rounded-t-[40px] sm:rounded-t-[56px]"
+      >
+        <div className="max-w-[1392px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div>
+            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#7C3AED] text-white font-mono text-[10px] font-bold uppercase tracking-[0.2em] mb-4">
+              NEXT LAUNCH
+            </span>
+            <h2 className="font-display text-4xl sm:text-5xl font-normal tracking-[-0.03em]">
+              Ready to build your{" "}
+              <span className="text-[#0070F3]">next vision?</span>
+            </h2>
+            <p className="text-zinc-400 text-sm sm:text-base mt-3 max-w-xl">
+              From D2C boutiques in 3 weeks to custom SaaS platforms and Play
+              Store apps—let&apos;s scope your build today.
+            </p>
+          </div>
           <Link
-            href="/#contact"
-            className="inline-flex h-14 px-10 items-center bg-[#1b67b2] hover:bg-[#15538e] text-white text-xs font-black uppercase tracking-widest shadow-lg shadow-blue-500/25 transition-all rounded-xl active:scale-95"
+            href="/contact"
+            className="group inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full bg-white hover:bg-[#0070F3] text-[#0A0A0C] hover:text-white text-sm font-medium transition-colors self-start lg:self-auto shrink-0"
           >
-            <span>Start Your Project</span>
-            <ArrowUpRight className="ml-2 w-4 h-4" />
+            <span className="nc-roll">
+              <span className="nc-roll-inner">
+                <span>Start a project</span>
+                <span>Get roadmap</span>
+              </span>
+            </span>
+            <span className="w-8 h-8 rounded-full bg-[#0A0A0C] group-hover:bg-white text-white group-hover:text-[#0070F3] flex items-center justify-center transition-colors">
+              <ArrowRight className="w-4 h-4" />
+            </span>
           </Link>
         </div>
       </section>

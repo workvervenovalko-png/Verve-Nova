@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Calendar, Search, Sparkles, BookOpen, Clock, Tag } from "lucide-react";
-import { Input } from "@/components/ui/input";
+import { ArrowRight, Calendar, Search, BookOpen } from "lucide-react";
 
 interface BlogArchiveClientProps {
   initialBlogs: any[];
@@ -21,14 +20,16 @@ export function BlogArchiveClient({ initialBlogs }: BlogArchiveClientProps) {
     "Enterprise Systems",
     "AI & Automation",
     "Cybersecurity & VAPT",
-    "CX & Tech Support"
+    "CX & Tech Support",
   ];
 
   const filteredBlogs = initialBlogs.filter((blog) => {
     const matchesSearch =
       blog.title?.toLowerCase().includes(searchQuery.toLowerCase()) ||
       blog.excerpt?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      blog.tags?.some((t: string) => t.toLowerCase().includes(searchQuery.toLowerCase()));
+      blog.tags?.some((t: string) =>
+        t.toLowerCase().includes(searchQuery.toLowerCase())
+      );
 
     const matchesCategory =
       selectedCategory === "All" || blog.category === selectedCategory;
@@ -37,40 +38,49 @@ export function BlogArchiveClient({ initialBlogs }: BlogArchiveClientProps) {
   });
 
   return (
-    <div className="max-w-7xl mx-auto relative z-10 text-center md:text-left">
-      {/* Search & Category Filter Bar */}
-      <div className="max-w-4xl mb-12">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#1b67b2] text-xs font-bold uppercase tracking-widest mb-4">
-          <Sparkles className="w-3.5 h-3.5" /> Newsroom & Engineering Insights
-        </div>
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-slate-950 tracking-tight uppercase leading-tight mb-6">
-          Engineering <span className="text-[#1b67b2]">Insights & Blog</span>
+    <div className="max-w-[1392px] mx-auto">
+      {/* Header & Search Filter */}
+      <div className="mb-14">
+        <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#0070F3] text-white font-mono text-[10px] font-bold uppercase tracking-[0.2em] mb-7">
+          NEWSROOM &amp; ENGINEERING INSIGHTS
+        </span>
+
+        <h1 className="font-display text-5xl sm:text-7xl lg:text-[5.25rem] font-normal text-[#0A0A0C] leading-[0.96] tracking-[-0.04em] max-w-5xl mb-7">
+          Engineering{" "}
+          <span className="inline-flex items-center justify-center px-6 sm:px-8 py-1 rounded-full bg-[#7C3AED] text-white font-medium align-middle">
+            insights
+          </span>{" "}
+          &amp; tech essays.
         </h1>
-        <p className="text-slate-600 text-base md:text-xl font-normal leading-relaxed mb-8 max-w-2xl">
-          Technical case studies, cloud architectures, FinOps playbooks, and system design viewpoints curated by the engineering team at Verve Nova.
+
+        <p className="text-base sm:text-lg text-zinc-600 leading-relaxed mb-9 max-w-2xl">
+          Technical case studies, cloud architectures, FinOps playbooks, and
+          system design notes written by engineers at Verve Nova Technologies.
         </p>
 
-        {/* Search Input */}
+        {/* Pill Search Bar */}
         <div className="relative max-w-xl mb-6">
-          <Input 
-            placeholder="Search articles by title, keywords or tech stack..." 
-            className="h-14 rounded-2xl border-slate-300 bg-white px-6 text-xs sm:text-sm font-semibold pl-12 text-slate-900 placeholder:text-slate-400 focus:border-[#1b67b2] shadow-sm"
+          <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+          <input
+            type="text"
+            placeholder="Search articles by title, keywords, or tech stack..."
+            className="w-full h-13 rounded-full border border-black/[0.1] bg-white pl-12 pr-6 text-sm text-[#0A0A0C] placeholder:text-zinc-400 focus:outline-none focus:border-[#0070F3] shadow-xs transition-colors"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
         </div>
 
-        {/* Category Pills */}
+        {/* Category Filter Pills */}
         <div className="flex flex-wrap items-center gap-2">
           {categories.map((cat) => (
             <button
               key={cat}
+              type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+              className={`px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
                 selectedCategory === cat
-                  ? "bg-[#1b67b2] text-white shadow-sm"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  ? "bg-[#0A0A0C] text-white shadow-xs"
+                  : "bg-white text-zinc-700 border border-black/[0.08] hover:border-black/30"
               }`}
             >
               {cat}
@@ -81,59 +91,88 @@ export function BlogArchiveClient({ initialBlogs }: BlogArchiveClientProps) {
 
       {/* Articles Grid */}
       {filteredBlogs.length === 0 ? (
-        <div className="py-16 text-center bg-slate-50 rounded-3xl border border-slate-200 p-8 max-w-xl mx-auto">
-          <BookOpen className="w-10 h-10 text-slate-400 mx-auto mb-3" />
-          <h3 className="text-base font-bold text-slate-900 mb-1">No matching articles found</h3>
-          <p className="text-xs text-slate-500">Try adjusting your search query or switching categories.</p>
+        <div className="py-16 text-center bg-white rounded-[32px] border border-black/[0.08] p-8 max-w-xl mx-auto">
+          <BookOpen className="w-10 h-10 text-zinc-400 mx-auto mb-3" />
+          <h3 className="font-display text-lg font-medium text-[#0A0A0C] mb-1">
+            No matching articles found
+          </h3>
+          <p className="text-xs text-zinc-500">
+            Try adjusting your search query or switching categories.
+          </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredBlogs.map((post) => (
-            <article
-              key={post._id || post.slug}
-              className="group rounded-3xl overflow-hidden bg-white border border-slate-200 hover:border-[#1b67b2] hover:shadow-xl transition-all duration-300 shadow-sm flex flex-col"
-            >
-              <Link href={`/blog/${post.slug}`} className="flex flex-col h-full">
-                
-                {/* Header Banner */}
-                <div className="p-6 pb-2 flex-grow flex flex-col">
-                  <div className="flex items-center justify-between gap-3 mb-4">
-                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#1b67b2] bg-blue-50 px-3 py-1 rounded-md border border-blue-200">
-                      {post.category || "Engineering"}
-                    </span>
-                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
-                      <Calendar className="w-3.5 h-3.5 text-[#1b67b2]" />
-                      <span>{new Date(post.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
-                    </div>
-                  </div>
-
-                  <h3 className="text-lg sm:text-xl font-black text-slate-900 mb-3 group-hover:text-[#1b67b2] transition-colors tracking-tight leading-snug">
-                    {post.title}
-                  </h3>
-
-                  <p className="text-xs sm:text-sm text-slate-600 font-normal line-clamp-3 leading-relaxed mb-6">
-                    {post.excerpt}
-                  </p>
-
-                  {/* Tags */}
-                  {post.tags && post.tags.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 mb-6 mt-auto">
-                      {post.tags.slice(0, 3).map((tag: string, i: number) => (
-                        <span key={i} className="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">
-                          #{tag}
-                        </span>
-                      ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          {filteredBlogs.map((post) => {
+            const thumb = post.coverImage || post.thumbnailUrl;
+            return (
+              <article
+                key={post._id || post.slug}
+                className="group rounded-[28px] overflow-hidden bg-white border border-black/[0.08] hover:border-[#0070F3]/40 hover:shadow-[0_24px_60px_-20px_rgba(10,10,12,0.14)] transition-all duration-300 flex flex-col"
+              >
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="flex flex-col h-full"
+                >
+                  {thumb && (
+                    <div className="aspect-[16/9] bg-zinc-900 overflow-hidden">
+                      <img
+                        src={thumb}
+                        alt={post.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
                     </div>
                   )}
 
-                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#1b67b2] uppercase tracking-wider group-hover:translate-x-0.5 transition-transform">
-                    <span>Read Full Article</span>
-                    <ArrowRight className="w-4 h-4" />
+                  <div className="p-7 flex-grow flex flex-col">
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0070F3] bg-[#0070F3]/10 px-3 py-1 rounded-full">
+                        {post.category || "Engineering"}
+                      </span>
+                      <div className="flex items-center gap-1.5 font-mono text-[10px] text-zinc-500">
+                        <Calendar className="w-3 h-3 text-[#0070F3]" />
+                        <span>
+                          {new Date(post.createdAt).toLocaleDateString(
+                            "en-US",
+                            {
+                              month: "short",
+                              day: "numeric",
+                              year: "numeric",
+                            }
+                          )}
+                        </span>
+                      </div>
+                    </div>
+
+                    <h2 className="font-display text-xl font-medium text-[#0A0A0C] mb-3 group-hover:text-[#0070F3] transition-colors tracking-tight leading-snug">
+                      {post.title}
+                    </h2>
+
+                    <p className="text-sm text-zinc-600 line-clamp-3 leading-relaxed mb-6">
+                      {post.excerpt}
+                    </p>
+
+                    {post.tags && post.tags.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 mb-6 mt-auto">
+                        {post.tags.slice(0, 3).map((tag: string, i: number) => (
+                          <span
+                            key={i}
+                            className="font-mono text-[10px] uppercase tracking-wider text-zinc-600 border border-zinc-300 px-2.5 py-0.5 rounded-full"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="pt-4 border-t border-black/[0.06] flex items-center justify-between text-xs font-medium text-[#0A0A0C] group-hover:text-[#0070F3] transition-colors">
+                      <span>Read article</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </div>
                   </div>
-                </div>
-              </Link>
-            </article>
-          ))}
+                </Link>
+              </article>
+            );
+          })}
         </div>
       )}
     </div>
