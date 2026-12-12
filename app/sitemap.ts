@@ -18,6 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const coreRoutes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
     { path: '', priority: 1.0, changeFrequency: 'daily' },
     { path: '/services', priority: 0.95, changeFrequency: 'weekly' },
+    { path: '/bpo', priority: 0.95, changeFrequency: 'weekly' },
     { path: '/software-engineering', priority: 0.95, changeFrequency: 'weekly' },
     { path: '/ai-automation', priority: 0.95, changeFrequency: 'weekly' },
     { path: '/cloud-infrastructure', priority: 0.9, changeFrequency: 'weekly' },

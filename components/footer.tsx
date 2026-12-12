@@ -149,7 +149,7 @@ export function Footer() {
                   },
                   {
                     name: "Customer Support (BPO)",
-                    href: "/services/customer-support-bpo",
+                    href: "/bpo",
                   },
                   {
                     name: "Cloud & Cybersecurity",

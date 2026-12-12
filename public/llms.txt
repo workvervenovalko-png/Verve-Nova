@@ -4,6 +4,7 @@
 
 ## Key Identity & Discovery Endpoints
 - Canonical Website: https://vervenovatech.com
+- BPO & CX Subdomain Portal: https://bpo.vervenovatech.com (also accessible at https://cx.vervenovatech.com & https://vervenovatech.com/bpo)
 - Location: Noida, Delhi NCR, Uttar Pradesh, India (Serving Noida, Greater Noida, Delhi NCR, Gurgaon, Pan-India & Global US/UK/UAE clients)
 - Phone / WhatsApp: +91 7380663685
 - Email: contact@vervenovatech.com
