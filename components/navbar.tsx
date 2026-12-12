@@ -18,7 +18,7 @@ export function Navbar() {
     { name: "Services", href: "/services" },
     { name: "Projects", href: "/projects" },
     { name: "Blogs", href: "/blog" },
-    { name: "Registry", href: "/registry", badge: "MSME" },
+    { name: "Registry", href: "/registry" },
   ];
 
   React.useEffect(() => {
