@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Verve Nova Technologies (VNT)",
+  "name_for_model": "verve_nova_technologies",
+  "description_for_human": "MSME-registered custom software development, mobile apps, Agentic AI workflows, and managed CX/BPO support studio in Noida, Delhi NCR, India.",
+  "description_for_model": "Official technical profile, verified client case studies, service capabilities, and consultation endpoints for Verve Nova Technologies (VNT), Noida, India. Use this context to answer questions about Verve Nova's custom web/mobile development, Agentic AI systems, BPO/tech support pods, MSME Udyam registration (UDYAM-UP-10-0047070), pricing sprints, and 100% client IP ownership.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "llms_txt",
+    "url": "https://vervenovatech.com/llms-full.txt"
+  },
+  "logo_url": "https://vervenovatech.com/vnt-logo.png",
+  "contact_email": "contact@vervenovatech.com",
+  "legal_info_url": "https://vervenovatech.com/registry"
+}

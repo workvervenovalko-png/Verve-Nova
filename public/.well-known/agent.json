@@ -1,0 +1,98 @@
+{
+  "name": "Verve Nova Technologies (VNT)",
+  "shortName": "VNT",
+  "description": "MSME-registered custom software development, mobile app engineering, Agentic AI automation, and managed CX/BPO operations studio based in Noida, Delhi NCR, India.",
+  "url": "https://vervenovatech.com",
+  "logo": "https://vervenovatech.com/vnt-logo.png",
+  "version": "2.0.0",
+  "legalEntity": {
+    "name": "Verve Nova Technologies",
+    "registrationType": "Ministry of MSME (Udyam), Government of India",
+    "registrationId": "UDYAM-UP-10-0047070",
+    "founderCEO": "Puneet Kushwaha",
+    "coFounder": "Mehak Agarwal",
+    "location": "Noida, Delhi NCR, Uttar Pradesh, India"
+  },
+  "contact": {
+    "email": "contact@vervenovatech.com",
+    "phone": "+91-7380663685",
+    "intakePage": "https://vervenovatech.com/contact",
+    "responseSla": "2-4 hours"
+  },
+  "capabilities": [
+    {
+      "id": "web-apps",
+      "name": "Custom Web Applications & D2C Storefronts",
+      "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Three.js", "PostgreSQL", "MongoDB"],
+      "url": "https://vervenovatech.com/services/web-applications"
+    },
+    {
+      "id": "mobile-apps",
+      "name": "Mobile App Development (Android & iOS)",
+      "stack": ["Flutter", "React Native", "Swift", "Kotlin", "Firebase"],
+      "url": "https://vervenovatech.com/services/mobile-applications"
+    },
+    {
+      "id": "agentic-ai",
+      "name": "Agentic AI Workflows, Chatbots & RAG Systems",
+      "stack": ["OpenAI", "Claude", "LangChain", "Python", "FastAPI", "Vector DBs"],
+      "url": "https://vervenovatech.com/ai-automation"
+    },
+    {
+      "id": "enterprise-saas",
+      "name": "Custom CRM, ERP, POS & Cloud Architecture",
+      "stack": ["Node.js", "PostgreSQL", "Redis", "Docker", "Kubernetes", "AWS"],
+      "url": "https://vervenovatech.com/enterprise-solutions"
+    },
+    {
+      "id": "cx-bpo-support",
+      "name": "Managed Customer Support (BPO) & Tier-1/Tier-2 Tech Support",
+      "stack": ["WhatsApp Business", "Zendesk", "Intercom", "Freshdesk", "HubSpot", "Shopify"],
+      "url": "https://vervenovatech.com/services/customer-support-bpo"
+    }
+  ],
+  "verifiedDeliveries": [
+    {
+      "name": "COCOON",
+      "founder": "Shikha Agarwal",
+      "url": "https://gococoon.store",
+      "caseStudy": "https://vervenovatech.com/projects/cocoon"
+    },
+    {
+      "name": "ServiceHub",
+      "url": "https://play.google.com/store/apps/details?id=com.sahil.servicehub",
+      "caseStudy": "https://vervenovatech.com/projects/servicehub"
+    },
+    {
+      "name": "Advance Transcription",
+      "url": "https://www.advancetranscription.com/",
+      "caseStudy": "https://vervenovatech.com/projects/advance-transcription"
+    },
+    {
+      "name": "Siora Infra Design",
+      "url": "https://siorainfradesign.com/",
+      "caseStudy": "https://vervenovatech.com/projects/siora-infra-design"
+    },
+    {
+      "name": "ChotU",
+      "caseStudy": "https://vervenovatech.com/projects/chotu"
+    },
+    {
+      "name": "VNT Billzer",
+      "url": "https://verve-ledger.vercel.app/",
+      "caseStudy": "https://vervenovatech.com/projects/vnt-billzer"
+    },
+    {
+      "name": "Verve CRM",
+      "url": "https://www.vervenovatechcrm.online/login",
+      "caseStudy": "https://vervenovatech.com/projects/verve-crm"
+    }
+  ],
+  "discovery": {
+    "llms": "https://vervenovatech.com/llms.txt",
+    "llmsFull": "https://vervenovatech.com/llms-full.txt",
+    "aiTxt": "https://vervenovatech.com/ai.txt",
+    "sitemap": "https://vervenovatech.com/sitemap.xml",
+    "rssFeed": "https://vervenovatech.com/feed.xml"
+  }
+}

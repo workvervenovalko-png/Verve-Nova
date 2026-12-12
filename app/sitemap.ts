@@ -29,6 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/projects', priority: 0.85, changeFrequency: 'weekly' },
     { path: '/case-studies', priority: 0.85, changeFrequency: 'weekly' },
     { path: '/testimonials', priority: 0.85, changeFrequency: 'weekly' },
+    { path: '/reviews', priority: 0.85, changeFrequency: 'weekly' },
     { path: '/about', priority: 0.85, changeFrequency: 'monthly' },
     { path: '/careers', priority: 0.85, changeFrequency: 'weekly' },
     { path: '/blog', priority: 0.9, changeFrequency: 'daily' },

@@ -1,0 +1,13 @@
+/* TEAM & STUDIO */
+Organization: Verve Nova Technologies (VNT)
+Founder & CEO: Puneet Kushwaha
+Location: Noida, Delhi NCR, India
+Registration: MSME Government of India (UDYAM-UP-10-0047070)
+Website: https://vervenovatech.com
+Contact: contact@vervenovatech.com | +91 7380663685
+
+/* STACK */
+Frontend: Next.js 16, React 19, TypeScript, Tailwind CSS, Three.js, Framer Motion
+Mobile: Flutter, React Native, Swift, Kotlin
+Backend & DB: Node.js, Python, FastAPI, PostgreSQL, MongoDB, Redis
+AI & Cloud: OpenAI, Claude, RAG Pipelines, AWS, Docker, Kubernetes, Cloudflare

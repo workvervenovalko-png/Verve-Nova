@@ -123,9 +123,17 @@ export const metadata: Metadata = {
     shortcut: '/vnt-logo.png',
     apple: '/vnt-logo.png',
   },
-  manifest: '/manifest.json',
+  manifest: '/manifest.webmanifest',
   alternates: {
     canonical: 'https://vervenovatech.com',
+    types: {
+      'application/rss+xml': [
+        { url: 'https://vervenovatech.com/feed.xml', title: 'Verve Nova Technologies Engineering RSS' },
+      ],
+      'text/plain': [
+        { url: 'https://vervenovatech.com/llms.txt', title: 'Verve Nova LLMs Context' },
+      ],
+    },
   },
   openGraph: {
     title: 'Verve Nova Technologies | Best Software Development Company in Noida & Delhi NCR',
@@ -204,6 +212,7 @@ export default function RootLayout({
               {
                 "@context": "https://schema.org",
                 "@type": "Organization",
+                "@id": "https://vervenovatech.com/#organization",
                 "name": "Verve Nova Technologies",
                 "alternateName": ["VNT", "VNT Global", "Verve Nova Tech"],
                 "legalName": "Verve Nova Technologies Private Limited",
@@ -242,7 +251,7 @@ export default function RootLayout({
                 "location": [
                   {
                     "@type": "Place",
-                    "name": "Verve Nova Technologies - Main Office & Engineering Hub",
+                    "name": "Verve Nova Technologies - Noida, Delhi NCR",
                     "address": {
                       "@type": "PostalAddress",
                       "addressLocality": "Noida",
@@ -400,6 +409,30 @@ export default function RootLayout({
                         "@type": "Service",
                         "name": "Cloud Infrastructure & DevOps",
                         "description": "AWS, GCP, Kubernetes orchestration, CI/CD pipelines, and high-availability architecture."
+                      }
+                    },
+                    {
+                      "@type": "Offer",
+                      "itemOffered": {
+                        "@type": "Service",
+                        "name": "Customer Support & CX Operations (BPO)",
+                        "description": "Omnichannel WhatsApp Business, Email, Live Chat, Voice & D2C order/returns support pods across 7 days."
+                      }
+                    },
+                    {
+                      "@type": "Offer",
+                      "itemOffered": {
+                        "@type": "Service",
+                        "name": "Tier-1 & Tier-2 Technical Support",
+                        "description": "Engineering-backed SaaS onboarding, Zendesk/Intercom helpdesk ops, API/webhook & theme debugging."
+                      }
+                    },
+                    {
+                      "@type": "Offer",
+                      "itemOffered": {
+                        "@type": "Service",
+                        "name": "Zero-Trust Cybersecurity & VAPT",
+                        "description": "OWASP Top 10 hardening, vulnerability assessments, penetration testing, and RBAC security audits."
                       }
                     }
                   ]

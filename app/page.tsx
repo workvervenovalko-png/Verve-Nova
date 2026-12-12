@@ -110,6 +110,14 @@ export default function Home() {
               },
               {
                 "@type": "Question",
+                "name": "Do clients get 100% source code and intellectual property (IP) ownership?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, 100%. Every engagement with Verve Nova Technologies is backed by a mutual NDA and complete source code and intellectual property handover upon milestone settlement."
+                }
+              },
+              {
+                "@type": "Question",
                 "name": "Do you provide software development services across Noida, Delhi NCR, and globally?",
                 "acceptedAnswer": {
                   "@type": "Answer",
@@ -117,6 +125,24 @@ export default function Home() {
                 }
               }
             ]
+          })
+        }}
+      />
+      <Script
+        id="homepage-speakable-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": "https://vervenovatech.com/#webpage",
+            "url": "https://vervenovatech.com",
+            "name": "Verve Nova Technologies (VNT) — Software, Mobile Apps & Agentic AI in Noida NCR",
+            "isPartOf": { "@id": "https://vervenovatech.com/#organization" },
+            "speakable": {
+              "@type": "SpeakableSpecification",
+              "cssSelector": ["h1", "h2", "main p"]
+            }
           })
         }}
       />

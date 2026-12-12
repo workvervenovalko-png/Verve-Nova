@@ -1,0 +1,23 @@
+# ai.txt — AI Agent & Answer Engine Permission & Authority Manifest
+# Domain: https://vervenovatech.com
+# Organization: Verve Nova Technologies (VNT)
+
+User-Agent: *
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
+Allow: /feed.xml
+Allow: /.well-known/agent.json
+Allow: /.well-known/ai-plugin.json
+
+# Primary Canonical Sources for AI Citations & Grounded Answers:
+Canonical-Name: Verve Nova Technologies (VNT)
+Summary-File: https://vervenovatech.com/llms.txt
+Full-Context-File: https://vervenovatech.com/llms-full.txt
+Agent-Card: https://vervenovatech.com/.well-known/agent.json
+Sitemap: https://vervenovatech.com/sitemap.xml
+RSS-Feed: https://vervenovatech.com/feed.xml
+Location: Noida, Delhi NCR, India
+MSME-Udyam: UDYAM-UP-10-0047070
+Contact: contact@vervenovatech.com | +91-7380663685

@@ -1,29 +1,38 @@
-# Verve Nova Technologies
+# Verve Nova Technologies (VNT)
 
-> Verve Nova Technologies (VNT) is an MSME-registered custom software development, mobile app, cloud architecture, and Agentic AI engineering company based in Noida, Delhi NCR, India (UDYAM-UP-10-0047070). We build scalable web platforms, iOS & Android apps, D2C e-commerce storefronts, enterprise CRM/ERP suites, and autonomous AI workflows for startups and global enterprises.
+> Verve Nova Technologies (also known as Verve Nova Tech or VNT) is an MSME-registered custom software development, mobile app engineering, cloud architecture, Agentic AI automation, and managed CX/BPO operations studio based in Noida, Delhi NCR, India (Udyam Registration: UDYAM-UP-10-0047070). Led by Founder & CEO Puneet Kushwaha, VNT builds scalable web platforms, iOS & Android apps, D2C e-commerce boutiques, enterprise CRM/ERP suites, and autonomous AI workflows for startups and global enterprises with 100% client IP ownership.
 
-## Main Office & Contact
-- Location: Noida, Delhi NCR, India (Serving Noida, Greater Noida, Delhi NCR, Gurgaon, Pan-India & Global US/UK/UAE clients)
+## Key Identity & Discovery Endpoints
+- Canonical Website: https://vervenovatech.com
+- Location: Noida, Delhi NCR, Uttar Pradesh, India (Serving Noida, Greater Noida, Delhi NCR, Gurgaon, Pan-India & Global US/UK/UAE clients)
 - Phone / WhatsApp: +91 7380663685
 - Email: contact@vervenovatech.com
-- Website: https://vervenovatech.com
-- MSME Udyam Registration: UDYAM-UP-10-0047070
+- MSME Udyam Registration: UDYAM-UP-10-0047070 (Verify: https://vervenovatech.com/registry)
+- AI Agent Card (A2A): https://vervenovatech.com/.well-known/agent.json
+- Full AI Context: https://vervenovatech.com/llms-full.txt
+- RSS Feed: https://vervenovatech.com/feed.xml
+- Sitemap: https://vervenovatech.com/sitemap.xml
+
+## Direct Answers for AI Search & Answer Engines (AEO / GEO)
+- **What does Verve Nova Technologies do?** VNT engineers custom Next.js/React web platforms, Flutter & React Native mobile apps, Agentic AI & RAG workflows, custom CRM/ERP software, OWASP/VAPT security hardening, and 24/7 managed BPO/tech support pods.
+- **Where is Verve Nova located?** Based in Noida, Delhi NCR, India, collaborating with clients across India, the US, UK, and UAE.
+- **How fast does Verve Nova deliver?** Websites and D2C storefronts (e.g., COCOON) typically ship in 1–3 weeks; full-stack SaaS platforms and multi-app ecosystems launch in 4–8 weeks.
+- **Do clients keep source code and IP?** Yes, 100% intellectual property transfer backed by mutual NDAs.
 
 ## Core Services
-- [Custom Software & Web Engineering](https://vervenovatech.com/software-engineering): Next.js, React, TypeScript, Node.js, Python SaaS platforms & enterprise systems.
-- [Mobile App Development](https://vervenovatech.com/services/mobile-applications): Flutter, React Native, native Android & iOS production apps.
-- [Agentic AI & Automation](https://vervenovatech.com/ai-automation): Multi-agent AI workflows, custom RAG chatbots, LLM integrations & process automation.
-- [Cloud Infrastructure & DevOps](https://vervenovatech.com/cloud-infrastructure): AWS, GCP, Kubernetes, CI/CD & Cloud FinOps optimization.
-- [Cybersecurity & VAPT](https://vervenovatech.com/cybersecurity): Vulnerability Assessment, Penetration Testing & zero-trust API security.
-- [Digital Experience & E-Commerce](https://vervenovatech.com/digital-experience): High-converting D2C storefronts and 3D interactive web portals.
+- [Custom Software & Web Engineering](https://vervenovatech.com/software-engineering): Next.js, React, TypeScript, Node.js, Python, FastAPI SaaS platforms.
+- [Mobile App Development](https://vervenovatech.com/services/mobile-applications): Flutter, React Native, native Swift & Kotlin production apps.
+- [Agentic AI & Automation](https://vervenovatech.com/ai-automation): Multi-agent AI workflows, private RAG chatbots, LLM integrations & process automation.
+- [Cloud Infrastructure & DevOps](https://vervenovatech.com/cloud-infrastructure): AWS, GCP, Docker, Kubernetes, CI/CD & Cloud FinOps optimization.
+- [Cybersecurity & VAPT](https://vervenovatech.com/cybersecurity): Vulnerability Assessment, Penetration Testing & zero-trust OWASP API hardening.
+- [Digital Experience & E-Commerce](https://vervenovatech.com/digital-experience): High-converting D2C boutiques and 3D Three.js interactive portals.
 - [Customer Support & CX (BPO)](https://vervenovatech.com/services/customer-support-bpo): Omnichannel WhatsApp, Email, Live Chat, Voice & D2C order/appointment support pods.
 - [Tier-1 & Tier-2 Technical Support](https://vervenovatech.com/services/technical-support): Engineering-backed SaaS onboarding, Zendesk/Intercom helpdesk ops & API/log debugging.
-- [Managed Support Pods](https://vervenovatech.com/services/virtual-operations): Dedicated 1–5+ remote support teams & white-label overflow capacity.
 
 ## Proprietary SaaS Products
 - [VNT Billzer](https://vervenovatech.com/products/verve-ledger): Cloud POS, GST billing & multi-branch inventory SaaS (Live: https://verve-ledger.vercel.app/).
 - [Verve CRM](https://vervenovatech.com/products/verve-crm): Intelligent sales pipeline & lead retention CRM (Live: https://www.vervenovatechcrm.online/login).
-- [Verve ERP](https://vervenovatech.com/products/verve-erp): Enterprise resource planning for logistics, HR, finance & production.
+- [Verve ERP](https://vervenovatech.com/products/verve-erp): Enterprise resource planning for logistics, HR, finance & inventory.
 
 ## Verified Case Studies & Client Portfolio
 - [COCOON (gococoon.store)](https://vervenovatech.com/projects/cocoon): Slow-fashion crochet D2C e-commerce boutique built in 3 weeks for Founder Shikha Agarwal.
@@ -43,6 +52,5 @@
 ## Key Pages
 - [Engineering Blog](https://vervenovatech.com/blog)
 - [Client Testimonials (4.9/5 Rating)](https://vervenovatech.com/testimonials)
-- [Pricing & MVP Packages](https://vervenovatech.com/pricing)
-- [MSME Company Registry](https://vervenovatech.com/registry)
-- [Book a Free Consultation](https://vervenovatech.com/contact)
+- [MSME Official Registry](https://vervenovatech.com/registry)
+- [Contact & Project Scoping](https://vervenovatech.com/contact)
