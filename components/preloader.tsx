@@ -4,34 +4,41 @@ import React, { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 
-const DAY_LINES: Record<number, string[]> = {
+const DAY_QUOTES: Record<number, string[]> = {
   0: [
-    "Sunday. Crafting digital craft in silence.",
-    "Calm before Monday's deployment...",
+    "Sunday. Crafting quietly for Monday’s launch.",
+    "Calm before a bold product week...",
+    "Software engineered with zero compromises.",
   ],
   1: [
-    "Monday. Let's ship something unforgettable.",
-    "New week, clean code, zero bloat.",
+    "Monday. Let’s build something remarkable.",
+    "New week. Clean architecture. Zero bloat.",
+    "From a raw idea to shipped production...",
   ],
   2: [
-    "Tuesday. Systems engineered for scale.",
-    "Building web, mobile & Agentic AI...",
+    "Tuesday. Every endpoint fast & verified.",
+    "Shipping web, mobile & Agentic AI...",
+    "Engineered in Noida for global teams.",
   ],
   3: [
-    "Wednesday. Midweek sprint in motion.",
-    "Fast APIs. Crisp motion. 100% IP.",
+    "Wednesday. Midweek sprints in motion.",
+    "High-concurrency SaaS, zero latency...",
+    "Built to scale from day one.",
   ],
   4: [
-    "Thursday. Architecture locked tight.",
-    "Almost weekend—production stays fast.",
+    "Thursday. Almost weekend, code stays fast.",
+    "Clean APIs. Sharp motion. 100% IP.",
+    "Systems hardened, sprints on track.",
   ],
   5: [
-    "Friday. Deploy clean, ship with confidence.",
-    "Sprint review ready. Zero compromises.",
+    "Friday. Deploy cleanly, ship with speed.",
+    "Another week, another live launch...",
+    "Crafted for users who notice details.",
   ],
   6: [
-    "Saturday. 24/7 engineering craft stays on.",
-    "Building what comes next from Noida...",
+    "Saturday. Building what comes next.",
+    "Quiet studio hours. Pure engineering craft.",
+    "Verve Nova Technologies — live & shipping.",
   ],
 };
 
@@ -39,9 +46,8 @@ export function Preloader() {
   const pathname = usePathname();
   const [visible, setVisible] = useState(true);
   const [filled, setFilled] = useState(false);
-  const [exiting, setExiting] = useState(false);
-  const [percent, setPercent] = useState(0);
-  const [tagline, setTagline] = useState("Building what comes next.");
+  const [fadingOut, setFadingOut] = useState(false);
+  const [line, setLine] = useState(() => DAY_QUOTES[new Date().getDay()][0]);
   const hasPlayedRef = useRef(false);
 
   useEffect(() => {
@@ -52,32 +58,25 @@ export function Preloader() {
     hasPlayedRef.current = true;
 
     const day = new Date().getDay();
-    const list = DAY_LINES[day] ?? DAY_LINES[1];
-    setTagline(list[Math.floor(Math.random() * list.length)]);
+    const options = DAY_QUOTES[day] ?? DAY_QUOTES[1];
+    setLine(options[Math.floor(Math.random() * options.length)]);
 
-    const raf = requestAnimationFrame(() => setFilled(true));
+    const raf = requestAnimationFrame(() => {
+      setFilled(true);
+    });
 
-    // Smooth numeric counter 0 -> 100 over ~1.25s
-    const start = performance.now();
-    const duration = 1250;
-    let countRaf = 0;
-    const tick = (now: number) => {
-      const progress = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setPercent(Math.round(eased * 100));
-      if (progress < 1) countRaf = requestAnimationFrame(tick);
-    };
-    countRaf = requestAnimationFrame(tick);
+    const fadeTimer = setTimeout(() => {
+      setFadingOut(true);
+    }, 1550);
 
-    // Begin sculpted curtain exit
-    const exitTimer = setTimeout(() => setExiting(true), 1550);
-    const unmountTimer = setTimeout(() => setVisible(false), 2200);
+    const hideTimer = setTimeout(() => {
+      setVisible(false);
+    }, 2050);
 
     return () => {
       cancelAnimationFrame(raf);
-      cancelAnimationFrame(countRaf);
-      clearTimeout(exitTimer);
-      clearTimeout(unmountTimer);
+      clearTimeout(fadeTimer);
+      clearTimeout(hideTimer);
     };
   }, [pathname]);
 
@@ -87,111 +86,34 @@ export function Preloader() {
     <motion.div
       data-preloader
       aria-hidden="true"
-      initial={{ y: "0%" }}
-      animate={exiting ? { y: "-100%" } : { y: "0%" }}
-      transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
-      className="fixed inset-0 z-[9998] bg-[#070709] text-white flex flex-col items-center justify-center px-6 overflow-hidden pointer-events-none select-none"
+      initial={{ opacity: 1 }}
+      animate={{ opacity: fadingOut ? 0 : 1 }}
+      transition={{ duration: 0.48, ease: "easeOut" }}
+      className="pointer-events-none fixed inset-0 z-[9998] flex flex-col items-center justify-center overflow-hidden halftone-canvas px-6 select-none"
     >
-      {/* Ambient Verve Blue + Violet Core Glow */}
-      <div
-        className="absolute w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(0,112,243,0.22)_0%,rgba(124,58,237,0.12)_45%,transparent_72%)] blur-2xl"
-        aria-hidden="true"
-      />
-
-      {/* Animated Geometric Logo Centerpiece */}
+      {/* Pure Fluid Verve Nova Ribbon Wipe Reveal (No Boxes, No Spinners) */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.72, filter: "blur(8px)" }}
-        animate={
-          exiting
-            ? { opacity: 0, scale: 0.88, y: -24 }
-            : { opacity: 1, scale: 1, filter: "blur(0px)" }
-        }
-        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-        className="relative w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center mb-8"
+        initial={{ clipPath: "inset(0 100% 0 0)", scale: 0.92, opacity: 0.4 }}
+        animate={{ clipPath: "inset(0 0% 0 0)", scale: 1, opacity: 1 }}
+        transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+        className="mb-8"
       >
-        {/* Outer SVG Stroke-Draw Orbital Ring */}
-        <svg
-          viewBox="0 0 140 140"
-          fill="none"
-          className="absolute inset-0 w-full h-full -rotate-90"
-        >
-          <defs>
-            <linearGradient id="vntLoaderRing" x1="0" y1="0" x2="140" y2="140">
-              <stop offset="0%" stopColor="#0070F3" />
-              <stop offset="100%" stopColor="#7C3AED" />
-            </linearGradient>
-          </defs>
-          <circle
-            cx="70"
-            cy="70"
-            r="64"
-            stroke="rgba(255,255,255,0.08)"
-            strokeWidth="1.5"
-          />
-          <motion.circle
-            cx="70"
-            cy="70"
-            r="64"
-            stroke="url(#vntLoaderRing)"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
-          />
-        </svg>
-
-        {/* Inner Counter-Rotating Dashed Precision Ring */}
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-          className="absolute inset-3.5 rounded-full border border-dashed border-white/20"
+        <img
+          src="/vnt-logo.png"
+          alt="Verve Nova Technologies"
+          className="w-20 h-20 sm:w-24 sm:h-24 object-contain"
         />
-
-        {/* Animated VNT Ribbon Mark + Vector Accent */}
-        <motion.div
-          initial={{ scale: 0.8, rotate: -8 }}
-          animate={{ scale: [0.8, 1.06, 1], rotate: 0 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-10 w-20 h-20 rounded-[22px] bg-[#111116] border border-white/15 shadow-[0_0_40px_rgba(0,112,243,0.3)] flex items-center justify-center"
-        >
-          <img
-            src="/vnt-logo.png"
-            alt="Verve Nova Technologies"
-            className="w-11 h-11 object-contain"
-          />
-        </motion.div>
       </motion.div>
 
-      {/* SecureNode-Style Ink-Sweep Headline Reveal */}
-      <div className="relative z-10 text-center max-w-2xl">
-        <div
-          suppressHydrationWarning
-          className={`vn-preloader-wipe font-display text-3xl sm:text-5xl font-medium tracking-[-0.035em] leading-[1.06] ${
-            filled ? "is-filled" : ""
-          }`}
-        >
-          Verve Nova Technologies
-        </div>
-
-        <motion.p
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35, duration: 0.5 }}
-          suppressHydrationWarning
-          className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-400 mt-4"
-        >
-          {tagline}
-        </motion.p>
-      </div>
-
-      {/* Bottom Corner Telemetry & Counter */}
-      <div className="absolute bottom-7 inset-x-7 sm:inset-x-10 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">
-        <span>NOIDA · DELHI NCR · VNT</span>
-        <span className="text-white font-bold tabular-nums">
-          {String(percent).padStart(2, "0")}%
-        </span>
-      </div>
+      {/* Exact SecureNode Ink-Sweep Massive Editorial Typography */}
+      <h2
+        suppressHydrationWarning
+        className={`vn-preloader-wipe font-display max-w-5xl text-center text-[34px] font-medium leading-[0.98] tracking-[-0.035em] sm:text-[54px] lg:text-[68px] ${
+          filled ? "is-filled" : ""
+        }`}
+      >
+        {line}
+      </h2>
     </motion.div>
   );
 }

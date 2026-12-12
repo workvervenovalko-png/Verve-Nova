@@ -267,16 +267,16 @@
   animation-play-state: paused;
 }
 
-/* Verve Nova Ink-Sweep Preloader Wipe (inspired by SecureNode) */
+/* Verve Nova Ink-Sweep Preloader Wipe (exact SecureNode studio feel on #EDEDED) */
 .vn-preloader-wipe {
   -webkit-text-fill-color: transparent;
-  background: linear-gradient(90deg, #3f3f46, #3f3f46 50%, #ffffff 0);
+  background: linear-gradient(90deg, #c6c6c4, #c6c6c4 50%, #0a0a0c 0);
   background-clip: text;
   -webkit-background-clip: text;
   background-size: 200% 100%;
   background-position: 0% 100%;
-  color: #3f3f46;
-  transition: background-position 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+  color: #c6c6c4;
+  transition: background-position 1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .vn-preloader-wipe.is-filled {
