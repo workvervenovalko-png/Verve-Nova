@@ -370,37 +370,49 @@ export function ContactSection() {
     <section
       id="contact"
       data-surface="dark"
-      className="relative bg-[#070709] text-white overflow-hidden pt-48 sm:pt-52 pb-32 sm:pb-44"
+      className="relative bg-[#070709] text-white"
     >
-      {/* Subtle Ambient Blue/Violet Core Glow */}
-      <div
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[720px] rounded-full bg-[radial-gradient(circle,rgba(0,112,243,0.12)_0%,rgba(124,58,237,0.06)_45%,transparent_72%)] pointer-events-none"
-        aria-hidden="true"
-      />
-
-      {/* Top-Center Tight Deep Keyhole Cutout + Circular Black Medallion (Exact NiceCrate) */}
-      <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[200px] h-[145px] pointer-events-none select-none z-30 flex items-start justify-center"
+      {/* Left & Right Sculpted Bottom-Rounded Fillets curving cleanly out of light section above */}
+      <svg
+        viewBox="0 0 48 48"
+        fill="none"
+        className="hidden sm:block absolute -top-12 left-0 w-12 h-12 pointer-events-none z-30"
         aria-hidden="true"
       >
-        <svg viewBox="0 0 200 145" fill="none" className="w-full h-full">
+        <path d="M0,0 C0,26.51 21.49,48 48,48 H0 V0 Z" fill="#070709" />
+      </svg>
+      <svg
+        viewBox="0 0 48 48"
+        fill="none"
+        className="hidden sm:block absolute -top-12 right-0 w-12 h-12 pointer-events-none z-30"
+        aria-hidden="true"
+      >
+        <path d="M48,0 C48,26.51 26.51,48 0,48 H48 V0 Z" fill="#070709" />
+      </svg>
+
+      {/* Top-Center Hanging Halftone Keyhole Cutout + Circular Black Medallion (Exact NiceCrate) */}
+      <div
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[236px] h-[116px] pointer-events-none select-none z-30 flex items-start justify-center"
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 236 116" fill="none" className="w-full h-full">
           <defs>
             <pattern
               id="keyhole-halftone"
-              width="14"
-              height="14"
+              width="8"
+              height="8"
               patternUnits="userSpaceOnUse"
             >
-              <rect width="14" height="14" fill="#F5F5F4" />
-              <circle cx="3" cy="3" r="0.85" fill="#E6E6E4" />
+              <rect width="8" height="8" fill="#EDEDEB" />
+              <circle cx="2" cy="2" r="0.85" fill="#DCDCD9" />
             </pattern>
           </defs>
           <path
-            d="M0,0 H200 C166,0 156,28 152,66 C148,104 128,136 100,136 C72,136 52,104 48,66 C44,28 34,0 0,0 Z"
+            d="M0,0 H236 C202,0 184,18 176,48 C168,78 148,108 118,108 C88,108 68,78 60,48 C52,18 34,0 0,0 Z"
             fill="url(#keyhole-halftone)"
           />
         </svg>
-        <div className="absolute top-[42px] w-[84px] h-[84px] rounded-full bg-[#0A0A0C] flex items-center justify-center shadow-[0_8px_30px_rgba(0,0,0,0.45)] border border-white/10">
+        <div className="absolute top-[14px] w-[84px] h-[84px] rounded-full bg-[#0A0A0C] flex items-center justify-center shadow-[0_10px_30px_rgba(0,0,0,0.45)] border border-white/10">
           <img
             src="/vnt-logo.png"
             alt="Verve Nova Technologies"
@@ -408,6 +420,14 @@ export function ContactSection() {
           />
         </div>
       </div>
+
+      {/* Inner Orbital Wrapper */}
+      <div className="relative overflow-hidden pt-44 sm:pt-48 pb-32 sm:pb-44">
+      {/* Subtle Ambient Blue/Violet Core Glow */}
+      <div
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[720px] rounded-full bg-[radial-gradient(circle,rgba(0,112,243,0.12)_0%,rgba(124,58,237,0.06)_45%,transparent_72%)] pointer-events-none"
+        aria-hidden="true"
+      />
 
       {/* Main Orbital Canvas */}
       <div className="relative max-w-[1440px] mx-auto px-4 sm:px-8">
@@ -665,7 +685,7 @@ export function ContactSection() {
                       Aa
                     </span>
                     <div className="text-right font-mono text-[9px] text-zinc-400 leading-tight">
-                      <div className="text-zinc-200">Inter Tight</div>
+                      <div className="text-zinc-200">Geist Sans</div>
                       <div>medium · 64 / 72</div>
                     </div>
                   </div>
@@ -727,6 +747,7 @@ export function ContactSection() {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

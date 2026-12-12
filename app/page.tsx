@@ -62,7 +62,7 @@ import { Footer } from "@/components/footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#F5F5F4] text-[#0A0A0C] relative font-sans selection:bg-[#0070F3]/20">
+    <main className="min-h-screen bg-[#E5E5E3] text-[#0A0A0C] relative font-sans selection:bg-[#0070F3]/20">
       <Navbar />
       <HeroDialStage />
       <ReadyProjects />

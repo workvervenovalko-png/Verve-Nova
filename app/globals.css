@@ -7,7 +7,7 @@
    ═══════════════════════════════════════════════════════════ */
 
 :root {
-  --background: #F5F5F4;
+  --background: #E8E8E6;
   --foreground: #0A0A0C;
   --card: #FFFFFF;
   --card-foreground: #0A0A0C;
@@ -33,8 +33,8 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-inter-tight), var(--font-inter), 'Inter Tight', 'Inter', sans-serif;
-  --font-display: var(--font-inter-tight), var(--font-poppins), 'Inter Tight', sans-serif;
+  --font-sans: var(--font-geist-sans), var(--font-inter), 'Geist', sans-serif;
+  --font-display: var(--font-geist-sans), var(--font-poppins), 'Geist', sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -71,8 +71,9 @@
   }
 
   body {
-    background-color: #F5F5F4;
+    background-color: #E8E8E6;
     color: #0A0A0C;
+    font-family: var(--font-geist-sans), var(--font-inter), sans-serif;
     overflow-x: clip;
     position: relative;
     width: 100%;
@@ -90,19 +91,20 @@
 }
 
 @layer utilities {
-  /* NiceCrate Airy Halftone Micro-Dot Canvas */
+  /* NiceCrate Luminous Silver Studio Halftone Surface */
   .halftone-canvas {
-    background-color: #F5F5F4;
+    background-color: #E5E5E3;
     background-image:
-      radial-gradient(rgba(10, 10, 12, 0.055) 0.85px, transparent 0.85px),
-      radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.7) 0%, transparent 65%),
-      radial-gradient(ellipse at 85% 90%, rgba(124, 58, 237, 0.03) 0%, transparent 55%);
-    background-size: 14px 14px, 100% 100%, 100% 100%;
+      radial-gradient(rgba(10, 10, 12, 0.085) 0.9px, transparent 0.9px),
+      radial-gradient(ellipse 65% 45% at 50% 18%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 75%),
+      radial-gradient(ellipse 45% 40% at 15% 65%, rgba(255, 255, 255, 0.65) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 45% at 88% 78%, rgba(255, 255, 255, 0.72) 0%, transparent 70%);
+    background-size: 8px 8px, 100% 100%, 100% 100%, 100% 100%;
   }
 
   .dot-grid {
-    background-image: radial-gradient(rgba(10, 10, 12, 0.06) 0.85px, transparent 0.85px);
-    background-size: 14px 14px;
+    background-image: radial-gradient(rgba(10, 10, 12, 0.085) 0.9px, transparent 0.9px);
+    background-size: 8px 8px;
   }
 
   /* NiceCrate Vertical Dual-Span Text Roll on Hover */

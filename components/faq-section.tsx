@@ -72,7 +72,7 @@ export function FAQSection() {
   ];
 
   return (
-    <section className="py-24 sm:py-32 halftone-canvas">
+    <section className="pt-20 sm:pt-28 pb-28 sm:pb-36 halftone-canvas">
       <div className="max-w-[1392px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
           {/* LEFT STICKY COLUMN: Flush-Left "GOOD QUESTIONS" (~5.25rem) */}
@@ -81,7 +81,7 @@ export function FAQSection() {
               FAQ
             </p>
 
-            <h2 className="font-display text-5xl sm:text-6xl lg:text-[5.25rem] font-normal text-[#0A0A0C] uppercase leading-[0.92] tracking-[-0.045em] mb-6">
+            <h2 className="font-display text-5xl sm:text-6xl lg:text-[5.25rem] font-normal text-[#0A0A0C] uppercase leading-[0.9] tracking-[-0.045em] mb-6">
               GOOD
               <br />
               QUESTIONS
@@ -95,7 +95,7 @@ export function FAQSection() {
             {/* Black Pill with Inner White Circle Arrow */}
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full bg-[#0A0A0C] hover:bg-[#7C3AED] text-white text-sm font-medium transition-colors"
+              className="group inline-flex items-center gap-4 pl-7 pr-2 py-2 rounded-full bg-[#0A0A0C] hover:bg-[#7C3AED] text-white text-sm font-medium transition-colors"
             >
               <span className="nc-roll">
                 <span className="nc-roll-inner">
@@ -103,7 +103,7 @@ export function FAQSection() {
                   <span>Contact team</span>
                 </span>
               </span>
-              <span className="w-8 h-8 rounded-full bg-white text-[#0A0A0C] flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+              <span className="w-9 h-9 rounded-full bg-white text-[#0A0A0C] flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
                 <ArrowRight className="w-4 h-4" />
               </span>
             </Link>
@@ -161,7 +161,7 @@ export function FAQSection() {
                         className="relative z-10"
                       >
                         <div className="px-5 pb-6 pl-[76px] pr-12 sm:pr-20">
-                          <div className="max-w-[44ch] rounded-[18px] bg-[#F5F5F4] text-[#0A0A0C] px-5 py-4 text-sm leading-relaxed shadow-xs">
+                          <div className="max-w-[44ch] rounded-[18px] bg-[#EAEAEC] text-[#0A0A0C] px-5 py-4 text-sm leading-relaxed">
                             {faq.answer}
                           </div>
                         </div>

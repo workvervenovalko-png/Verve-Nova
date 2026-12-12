@@ -38,7 +38,10 @@ export function Footer() {
       data-surface="dark"
       className="bg-[#070709] text-white px-4 sm:px-6 pb-6 pt-2"
     >
-      <footer className="relative max-w-[1392px] mx-auto bg-[#131316] rounded-[40px] sm:rounded-[48px] overflow-hidden min-h-[700px] flex flex-col justify-between">
+      <footer
+        id="site-footer"
+        className="relative max-w-[1392px] mx-auto bg-[#161619] rounded-[40px] sm:rounded-[48px] overflow-hidden min-h-[700px] flex flex-col justify-between"
+      >
         {/* Top-Right Concave Notched Cutout + 64px White Circle "↑" Nested Inside */}
         <div
           className="hidden sm:block absolute top-0 right-0 z-20 w-[104px] h-[96px]"
@@ -399,12 +402,12 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Dead-Level Horizontal Pure-White Edge-to-Edge Wordmark Cropped Cleanly at Bottom */}
+        {/* Slightly Tilted Pure-White Edge-to-Edge Wordmark Cropped Cleanly at Bottom */}
         <div
-          className="w-full overflow-hidden select-none pointer-events-none -mb-3 sm:-mb-6 flex justify-center"
+          className="w-full overflow-hidden select-none pointer-events-none pt-3 -mb-5 sm:-mb-9 flex justify-center"
           aria-hidden="true"
         >
-          <span className="font-display font-black uppercase text-[15.2vw] leading-[0.76] tracking-[-0.05em] text-white block whitespace-nowrap rotate-0">
+          <span className="font-display font-extrabold uppercase text-[14.8vw] leading-[0.76] tracking-[-0.045em] text-white block whitespace-nowrap -rotate-[1.5deg] origin-center">
             VERVE NOVA
           </span>
         </div>

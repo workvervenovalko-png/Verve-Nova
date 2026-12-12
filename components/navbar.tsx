@@ -10,8 +10,24 @@ import { useSession, signOut } from "next-auth/react";
 export function Navbar() {
   const [isOpen, setIsOpen] = React.useState(false);
   const [showLogout, setShowLogout] = React.useState(false);
+  const [hideOverFooter, setHideOverFooter] = React.useState(false);
   const { data: session, status } = useSession();
   const pathname = usePathname();
+
+  React.useEffect(() => {
+    const checkFooter = () => {
+      const footer = document.getElementById("site-footer");
+      if (!footer) {
+        setHideOverFooter(false);
+        return;
+      }
+      const rect = footer.getBoundingClientRect();
+      setHideOverFooter(rect.top < 110);
+    };
+    checkFooter();
+    window.addEventListener("scroll", checkFooter, { passive: true });
+    return () => window.removeEventListener("scroll", checkFooter);
+  }, [pathname]);
 
   const navLinks: { name: string; href: string; badge?: string }[] = [
     { name: "About", href: "/about" },
@@ -58,7 +74,11 @@ export function Navbar() {
         </defs>
       </svg>
 
-      <header className="fixed top-0 left-0 w-full z-[100] pointer-events-none">
+      <header
+        className={`fixed top-0 left-0 w-full z-[100] pointer-events-none transition-all duration-300 ease-out ${
+          hideOverFooter ? "-translate-y-full opacity-0" : "translate-y-0 opacity-100"
+        }`}
+      >
         {/* Consistent Solid Black Gooey Chrome Layer (exact 68px NiceCrate geometry) */}
         <div
           className="fixed top-0 left-0 w-full pointer-events-none"
@@ -117,7 +137,9 @@ export function Navbar() {
 
           {/* RIGHT TAB: Sentence-Case Links + Text Roll + Flat Matte Violet Get Started Pill */}
           <nav
-            className="pointer-events-auto hidden lg:flex items-center px-2 pt-3 pb-2 text-white"
+            className={`${
+              hideOverFooter ? "pointer-events-none" : "pointer-events-auto"
+            } hidden lg:flex items-center px-2 pt-3 pb-2 text-white`}
             aria-label="Primary Navigation"
           >
             {navLinks.map((link) => {

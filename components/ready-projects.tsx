@@ -3,12 +3,11 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { projectsData } from "@/lib/projects-data";
 
 export function ReadyProjects() {
   const count = projectsData.length;
-  // Monotonic step index enables seamless infinite sliding in both directions
   const [step, setStep] = useState(count * 100);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -18,12 +17,11 @@ export function ReadyProjects() {
   const prev = () => setStep((s) => s - 1);
   const next = () => setStep((s) => s + 1);
 
-  // Auto-advance continuously in an infinite loop (pauses on hover)
   useEffect(() => {
     if (isPaused) return;
     const timer = setInterval(() => {
       setStep((s) => s + 1);
-    }, 3000);
+    }, 3200);
     return () => clearInterval(timer);
   }, [isPaused]);
 
@@ -37,6 +35,20 @@ export function ReadyProjects() {
             className="w-full h-full object-cover object-top"
             draggable={false}
           />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent pointer-events-none" />
+          <div className="absolute bottom-5 left-6 right-6 flex items-end justify-between text-white pointer-events-none">
+            <div className="text-left">
+              <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/75">
+                {project.badge}
+              </div>
+              <div className="font-display text-2xl sm:text-3xl font-medium tracking-tight mt-0.5">
+                {project.title}
+              </div>
+            </div>
+            <span className="font-mono text-[10px] uppercase tracking-wider px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20">
+              {project.timeline}
+            </span>
+          </div>
         </div>
       );
     }
@@ -44,14 +56,19 @@ export function ReadyProjects() {
     if (project.logo) {
       return (
         <div
-          className={`w-full h-full bg-gradient-to-br ${project.bgGradient} relative overflow-hidden flex flex-col justify-between p-6 sm:p-8 text-white`}
+          className={`w-full h-full bg-gradient-to-br ${project.bgGradient} relative overflow-hidden flex flex-col justify-between p-7 sm:p-9 text-white`}
         >
           <div
-            className="absolute -top-16 -right-16 w-64 h-64 rounded-full blur-3xl opacity-45 pointer-events-none"
+            className="absolute -top-20 -right-20 w-72 h-72 rounded-full blur-3xl opacity-50 pointer-events-none"
             style={{ background: project.glowColor }}
           />
+          <div
+            className="absolute -bottom-24 -left-16 w-64 h-64 rounded-full blur-3xl opacity-30 pointer-events-none"
+            style={{ background: project.glowColor }}
+          />
+
           <div className="relative z-10 flex items-center justify-between">
-            <span className="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 font-mono text-[10px] uppercase tracking-[0.18em]">
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/80">
               {project.badge}
             </span>
             <span className="font-mono text-[10px] text-white/75 uppercase tracking-wider">
@@ -63,7 +80,7 @@ export function ReadyProjects() {
             <div
               className={
                 project.logoBg ||
-                "bg-white/10 backdrop-blur-xl p-4 rounded-2xl border border-white/20 shadow-2xl shrink-0"
+                "bg-white/12 backdrop-blur-xl p-4 rounded-2xl border border-white/20 shadow-2xl shrink-0"
               }
             >
               <img
@@ -74,7 +91,7 @@ export function ReadyProjects() {
               />
             </div>
             <div className="text-left min-w-0">
-              <div className="font-display text-2xl sm:text-3xl font-semibold tracking-tight truncate">
+              <div className="font-display text-3xl sm:text-4xl font-medium tracking-[-0.03em] truncate">
                 {project.title}
               </div>
               <div className="text-xs sm:text-sm text-white/80 line-clamp-2 mt-1">
@@ -83,7 +100,7 @@ export function ReadyProjects() {
             </div>
           </div>
 
-          <div className="relative z-10 flex items-center justify-between pt-3 border-t border-white/15 font-mono text-[10px] text-white/80">
+          <div className="relative z-10 flex items-center justify-between pt-4 border-t border-white/15 font-mono text-[10px] text-white/80">
             <span className="truncate">{project.clientLocation}</span>
             <span className="shrink-0 font-semibold text-white">
               {project.caseStudyMetrics[0]?.value}
@@ -106,30 +123,30 @@ export function ReadyProjects() {
     >
       {/* Centered NiceCrate Display Headline */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.35 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="max-w-4xl mx-auto px-4 text-center mb-14"
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        className="max-w-4xl mx-auto px-4 text-center mb-12"
       >
-        <h2 className="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-normal text-[#0A0A0C] leading-[1.03] tracking-[-0.035em] mb-5">
+        <h2 className="font-display text-4xl sm:text-6xl lg:text-[4.5rem] font-normal text-[#0A0A0C] leading-[0.96] tracking-[-0.045em] mb-5">
           Every story starts
           <br />
           somewhere.
         </h2>
-        <p className="text-base sm:text-lg text-zinc-600 max-w-xl mx-auto leading-relaxed">
+        <p className="text-sm sm:text-base text-zinc-600 max-w-lg mx-auto leading-relaxed">
           Production web platforms, D2C boutiques, SaaS suites, and mobile apps
           shipped by Verve Nova Technologies (VNT).
         </p>
       </motion.div>
 
-      {/* Infinite Auto-Looping Sliding Stage: 1 Centered Active Card + Peeking Edge Cards */}
+      {/* Infinite Auto-Looping Sliding Stage matching NiceCrate's wide card cadence */}
       <div
-        className="relative w-full overflow-hidden py-6 select-none"
+        className="relative w-full overflow-hidden py-4 select-none"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
-        <div className="relative w-full h-[240px] sm:h-[360px] md:h-[430px] flex items-center justify-center">
+        <div className="relative w-full h-[250px] sm:h-[380px] md:h-[460px] flex items-center justify-center">
           <AnimatePresence initial={false}>
             {offsets.map((offset) => {
               const virtualIdx = step + offset;
@@ -142,22 +159,22 @@ export function ReadyProjects() {
                 offset === 0
                   ? "0%"
                   : offset === 1
-                  ? "96%"
+                  ? "92%"
                   : offset === -1
-                  ? "-96%"
+                  ? "-92%"
                   : offset > 1
-                  ? "185%"
-                  : "-185%";
+                  ? "180%"
+                  : "-180%";
 
-              const targetScale = isCenter ? 1 : isAdjacent ? 0.78 : 0.65;
-              const targetOpacity = isCenter ? 1 : isAdjacent ? 0.45 : 0;
+              const targetScale = isCenter ? 1 : isAdjacent ? 0.86 : 0.72;
+              const targetOpacity = isCenter ? 1 : isAdjacent ? 0.52 : 0;
 
               return (
                 <motion.div
                   key={virtualIdx}
                   initial={{
-                    x: offset >= 0 ? "185%" : "-185%",
-                    scale: 0.65,
+                    x: offset >= 0 ? "180%" : "-180%",
+                    scale: 0.72,
                     opacity: 0,
                   }}
                   animate={{
@@ -166,8 +183,8 @@ export function ReadyProjects() {
                     opacity: targetOpacity,
                   }}
                   exit={{
-                    x: offset <= 0 ? "-185%" : "185%",
-                    scale: 0.65,
+                    x: offset <= 0 ? "-180%" : "180%",
+                    scale: 0.72,
                     opacity: 0,
                   }}
                   transition={{
@@ -182,11 +199,11 @@ export function ReadyProjects() {
                     else if (info.offset.x > 50) prev();
                   }}
                   style={{ zIndex: isCenter ? 20 : isAdjacent ? 10 : 1 }}
-                  className={`absolute w-[88vw] sm:w-[74vw] md:w-[50vw] max-w-[680px] aspect-[16/10] rounded-[2rem] overflow-hidden ${
+                  className={`absolute w-[90vw] sm:w-[78vw] md:w-[54vw] max-w-[740px] aspect-[16/10] rounded-[2rem] overflow-hidden ${
                     isCenter
-                      ? "shadow-[0_30px_70px_-20px_rgba(10,10,12,0.28)] cursor-grab active:cursor-grabbing group"
+                      ? "shadow-[0_32px_80px_-22px_rgba(10,10,12,0.28)] cursor-grab active:cursor-grabbing group"
                       : isAdjacent
-                      ? "shadow-lg hover:opacity-75 transition-opacity cursor-pointer"
+                      ? "shadow-lg hover:opacity-80 transition-opacity cursor-pointer"
                       : "pointer-events-none"
                   }`}
                 >
@@ -196,8 +213,9 @@ export function ReadyProjects() {
                       className="block w-full h-full relative"
                     >
                       {renderPreview(project)}
-                      <div className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity px-4 py-2 rounded-full bg-[#0A0A0C]/85 backdrop-blur-md text-white font-mono text-[10px] font-bold uppercase tracking-wider">
-                        Open Case Study
+                      <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity px-3.5 py-1.5 rounded-full bg-white text-[#0A0A0C] font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-md">
+                        <span>Case study</span>
+                        <ArrowUpRight className="w-3 h-3" />
                       </div>
                     </Link>
                   ) : (
@@ -214,65 +232,22 @@ export function ReadyProjects() {
               );
             })}
           </AnimatePresence>
-          {/* Centered Overlay Frame for Flanking Prev / Next Arrow Buttons */}
-          <div className="hidden md:block absolute w-[88vw] sm:w-[74vw] md:w-[50vw] max-w-[680px] aspect-[16/10] pointer-events-none z-30">
-            <button
-              type="button"
-              onClick={prev}
-              aria-label="Previous project"
-              className="pointer-events-auto absolute -left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/95 backdrop-blur-md border border-zinc-300/80 shadow-[0_10px_30px_rgba(0,0,0,0.16)] text-[#0A0A0C] hover:bg-[#0070F3] hover:text-white hover:border-[#0070F3] flex items-center justify-center transition-all hover:scale-105 cursor-pointer"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              type="button"
-              onClick={next}
-              aria-label="Next project"
-              className="pointer-events-auto absolute -right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/95 backdrop-blur-md border border-zinc-300/80 shadow-[0_10px_30px_rgba(0,0,0,0.16)] text-[#0A0A0C] hover:bg-[#0070F3] hover:text-white hover:border-[#0070F3] flex items-center justify-center transition-all hover:scale-105 cursor-pointer"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
-        </div>
-
-        {/* Visible Prev / Counter / Next Bar (Mobile + Desktop) */}
-        <div className="flex items-center justify-center gap-3 mt-4">
-          <button
-            type="button"
-            onClick={prev}
-            aria-label="Previous project"
-            className="w-10 h-10 rounded-full bg-white border border-zinc-300 hover:bg-[#0070F3] hover:text-white hover:border-[#0070F3] flex items-center justify-center text-[#0A0A0C] shadow-sm transition-colors cursor-pointer"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-          <span className="px-3.5 py-1.5 rounded-full bg-white/90 border border-zinc-300 font-mono text-[11px] font-semibold tracking-wider text-[#0A0A0C]">
-            {String(activeIdx + 1).padStart(2, "0")} /{" "}
-            {String(count).padStart(2, "0")}
-          </span>
-          <button
-            type="button"
-            onClick={next}
-            aria-label="Next project"
-            className="w-10 h-10 rounded-full bg-white border border-zinc-300 hover:bg-[#0070F3] hover:text-white hover:border-[#0070F3] flex items-center justify-center text-[#0A0A0C] shadow-sm transition-colors cursor-pointer"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
         </div>
       </div>
 
-      {/* Minimal Centered Active Title (~18px, no arrow) + 6 Compact 10px Mono Stack Pills */}
-      <div className="max-w-3xl mx-auto px-4 text-center mt-6">
+      {/* Minimal Centered Active Title (~18px) + Stack Pills + Sleek Bottom Prev/Next Switcher */}
+      <div className="max-w-3xl mx-auto px-4 text-center mt-5">
         <AnimatePresence mode="wait">
           <motion.div
             key={active.slug}
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.28 }}
           >
             <Link
               href={`/projects/${active.slug}`}
-              className="inline-block font-display text-[18px] font-medium text-[#0A0A0C] hover:text-[#0070F3] transition-colors mb-3.5"
+              className="inline-block font-display text-[18px] font-medium text-[#0A0A0C] hover:text-[#0070F3] transition-colors mb-3"
             >
               {active.title}
             </Link>
@@ -289,6 +264,30 @@ export function ReadyProjects() {
             </div>
           </motion.div>
         </AnimatePresence>
+
+        {/* Clean Minimal Prev / Index / Next Row (no clutter on the cards!) */}
+        <div className="flex items-center justify-center gap-2.5 mt-6">
+          <button
+            type="button"
+            onClick={prev}
+            aria-label="Previous project"
+            className="w-9 h-9 rounded-full bg-white/85 border border-black/[0.1] hover:bg-[#0A0A0C] hover:text-white flex items-center justify-center text-[#0A0A0C] transition-colors cursor-pointer"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <span className="px-3 py-1 rounded-full bg-white/85 border border-black/[0.08] font-mono text-[10px] font-semibold tracking-wider text-zinc-700 tabular-nums">
+            {String(activeIdx + 1).padStart(2, "0")} /{" "}
+            {String(count).padStart(2, "0")}
+          </span>
+          <button
+            type="button"
+            onClick={next}
+            aria-label="Next project"
+            className="w-9 h-9 rounded-full bg-white/85 border border-black/[0.1] hover:bg-[#0A0A0C] hover:text-white flex items-center justify-center text-[#0A0A0C] transition-colors cursor-pointer"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
       </div>
     </section>
   );

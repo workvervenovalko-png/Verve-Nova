@@ -103,7 +103,7 @@ export function HeroDialStage() {
   );
 
   const dialLeft = useTransform(smoothProgress, [0.02, 0.16], ["50vw", "-2.75vw"]);
-  const dialTop = useTransform(smoothProgress, [0.02, 0.16], ["130vh", "50vh"]);
+  const dialTop = useTransform(smoothProgress, [0.02, 0.16], ["136vh", "50vh"]);
   const dialRotate = useTransform(
     smoothProgress,
     [0.02, 0.16, 0.96],
@@ -344,7 +344,7 @@ export function HeroDialStage() {
 
             <h1 className="font-display text-5xl sm:text-7xl lg:text-[5.5rem] font-normal text-[#0A0A0C] leading-[1.02] tracking-[-0.035em] max-w-4xl">
               From an{" "}
-              <span className="inline-flex items-center justify-center px-6 sm:px-9 py-1 sm:py-1.5 rounded-full bg-[#7C3AED] text-white font-medium align-middle shadow-[0_12px_30px_rgba(124,58,237,0.22)]">
+              <span className="inline-flex items-center justify-center px-6 sm:px-8 py-0.5 sm:py-1 rounded-full bg-[#956AF8] text-white font-normal align-middle">
                 idea
               </span>
               <br />
@@ -384,7 +384,7 @@ export function HeroDialStage() {
           }}
         >
           <motion.div
-            className="w-full h-full relative rounded-full border border-[#0A0A0C]/10 bg-white/75 backdrop-blur-md shadow-[0_32px_100px_rgba(10,10,12,0.05)] will-change-transform"
+            className="w-full h-full relative rounded-full border border-[#0A0A0C]/20 bg-white/[0.08] will-change-transform"
             style={{ rotate: dialRotate }}
           >
             {/* Inner Dashed Ring */}
@@ -448,10 +448,10 @@ export function HeroDialStage() {
                     opacity: badgeOpacity,
                     transform: `translate(-50%, -50%) rotate(${angleDeg - 90}deg)`,
                   }}
-                  className={`pointer-events-auto absolute px-2.5 py-1 rounded-lg font-mono text-xs font-bold transition-all duration-300 cursor-pointer ${
+                  className={`pointer-events-auto absolute px-4 py-2 rounded-xl font-mono text-lg sm:text-xl font-medium transition-all duration-300 cursor-pointer ${
                     isActive
                       ? "bg-[#0070F3] text-white scale-110 shadow-md"
-                      : "bg-[#0A0A0C]/80 text-white/90 hover:bg-[#7C3AED]"
+                      : "bg-[#0070F3]/85 text-white hover:bg-[#7C3AED]"
                   }`}
                 >
                   {ch.id}
@@ -528,9 +528,9 @@ export function HeroDialStage() {
                   <button
                     type="button"
                     onClick={() => scrollToChapter(idx)}
-                    className={`w-8 h-8 rounded-lg font-mono text-[11px] font-bold transition-all duration-300 cursor-pointer flex items-center justify-center ${
+                    className={`w-9 h-8 rounded-lg font-mono text-[11px] font-bold transition-all duration-300 cursor-pointer flex items-center justify-center ${
                       isActive
-                        ? "bg-[#0070F3] text-white scale-105 shadow-sm"
+                        ? "bg-[#0070F3] text-white"
                         : isDone
                         ? "bg-[#0A0A0C] text-white"
                         : "bg-transparent border border-zinc-400/70 text-zinc-600 hover:border-[#0070F3] hover:text-[#0070F3]"

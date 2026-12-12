@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
-import { Inter, Poppins, Inter_Tight, Geist_Mono } from 'next/font/google'
+import { Inter, Poppins, Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
@@ -15,10 +15,10 @@ const poppins = Poppins({
   variable: '--font-poppins',
 });
 
-const interTight = Inter_Tight({
+const geistSans = Geist({
   weight: ['400', '500', '600', '700', '800', '900'],
   subsets: ['latin'],
-  variable: '--font-inter-tight',
+  variable: '--font-geist-sans',
 });
 
 const geistMono = Geist_Mono({
@@ -191,8 +191,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${poppins.variable} ${interTight.variable} ${geistMono.variable} light`}>
-      <body className="font-sans antialiased bg-[#F5F5F4] text-[#0A0A0C] selection:bg-[#0070F3] selection:text-white">
+    <html lang="en" className={`${inter.variable} ${poppins.variable} ${geistSans.variable} ${geistMono.variable} light`}>
+      <body className="font-sans antialiased bg-[#E5E5E3] text-[#0A0A0C] selection:bg-[#0070F3] selection:text-white">
         <Providers>
           <AmbientProvider>
             <SmoothScroll />
