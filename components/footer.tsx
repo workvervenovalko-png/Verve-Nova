@@ -305,6 +305,32 @@ export function Footer() {
                 </span>
               </Link>
 
+              {/* Dedicated Department Email Desks */}
+              <div className="space-y-1.5 border-t border-white/10 pt-3">
+                {[
+                  { dept: "Sales", mail: "sales@vervenovatech.com" },
+                  { dept: "CX & BPO", mail: "cx@vervenovatech.com" },
+                  { dept: "Support", mail: "support@vervenovatech.com" },
+                  { dept: "Careers", mail: "careers@vervenovatech.com" },
+                  { dept: "Founder", mail: "founder@vervenovatech.com" },
+                ].map((desk) => (
+                  <div
+                    key={desk.mail}
+                    className="flex items-center justify-between gap-2 text-[11.5px]"
+                  >
+                    <span className="font-mono text-[9px] uppercase tracking-wider text-zinc-500 shrink-0">
+                      {desk.dept}
+                    </span>
+                    <a
+                      href={`mailto:${desk.mail}`}
+                      className="text-zinc-300 hover:text-white transition-colors truncate"
+                    >
+                      {desk.mail}
+                    </a>
+                  </div>
+                ))}
+              </div>
+
               {/* Social Circle Buttons */}
               <div className="flex items-center gap-2 pt-0.5">
                 <a

@@ -202,7 +202,7 @@ export default function MaintenancePage() {
           </a>
 
           <a
-            href="mailto:contact@vervenovatech.com"
+            href="mailto:support@vervenovatech.com"
             className="flex items-center justify-center gap-2 p-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-900 text-xs font-bold uppercase tracking-wider shadow-xs transition-all active:scale-95"
           >
             <Mail className="w-4 h-4 text-[#1b67b2]" />

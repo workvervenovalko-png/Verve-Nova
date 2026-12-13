@@ -88,8 +88,19 @@ export function CareersHero() {
                 </div>
               ))}
 
-              <div className="pt-2">
-                <div className="p-4 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 uppercase tracking-wider inline-block shadow-xs">
+              <div className="pt-2 space-y-2.5">
+                <a
+                  href="mailto:careers@vervenovatech.com"
+                  className="p-4 rounded-xl bg-white border border-slate-200 hover:border-[#1b67b2] transition-colors text-xs font-bold text-slate-700 tracking-wide block shadow-xs"
+                >
+                  <span className="block text-[10px] uppercase tracking-widest text-slate-400 mb-1">
+                    Hiring &amp; Internship Desk
+                  </span>
+                  <span className="text-[#1b67b2] font-semibold">
+                    careers@vervenovatech.com
+                  </span>
+                </a>
+                <div className="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 uppercase tracking-wider inline-block shadow-xs">
                   Recruitment System: Active
                 </div>
               </div>

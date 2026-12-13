@@ -111,16 +111,17 @@ export async function submitAssessment(appId: string, userAnswers: Record<string
       const targetEmail = (app.userId as any).email;
       
       await resend.emails.send({
-        from: 'Verve Nova Tech <careers@vervenovatech.com>',
+        from: 'Verve Nova Careers <contact@vervenovatech.com>',
         to: targetEmail,
+        replyTo: 'careers@vervenovatech.com',
         subject: `ASSESSMENT SUBMITTED // VERVE NOVA`,
         html: getAssessmentSubmittedTemplate((app.userId as any).name),
       });
       
-      // Admin notification
+      // Admin notification (Careers folder)
       await resend.emails.send({
-        from: 'Verve Nova Tech <contact@vervenovatech.com>',
-        to: process.env.SMTP_TO || process.env.SMTP_USER || 'contact@vervenovatech.com',
+        from: 'Verve Nova Careers <contact@vervenovatech.com>',
+        to: 'careers@vervenovatech.com',
         subject: `ASSESSMENT COMPLETED: ${(app.userId as any).name} // SCORE: ${score}/${questions.length}`,
         html: `<p>Candidate ${(app.userId as any).name} has completed the assessment for ${app.roleSlug}.<br/>Score: <strong>${score}/${questions.length}</strong>.</p>`
       });

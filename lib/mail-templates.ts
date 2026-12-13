@@ -211,7 +211,7 @@ export const getAssessmentExpiredTemplate = (name: string) => `
 
   <div style="background: #f8d7da; border: 1px solid #f5c6cb; padding: 20px; border-radius: 8px; margin: 20px 0;">
     <p style="margin: 0; color: #721c24;">If you believe this is an error, or if you faced technical difficulties and would like to request a deadline extension, please contact our Talent Acquisition team immediately at:</p>
-    <p style="margin: 10px 0 0 0; font-weight: bold;"><a href="mailto:contact@vervenovatech.com" style="color: #721c24;">contact@vervenovatech.com</a></p>
+    <p style="margin: 10px 0 0 0; font-weight: bold;"><a href="mailto:careers@vervenovatech.com" style="color: #721c24;">careers@vervenovatech.com</a></p>
   </div>
   
   <p>We wish you the best in your career endeavors.</p>

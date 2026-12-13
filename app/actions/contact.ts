@@ -20,8 +20,10 @@ export async function submitContact(formData: {
     try {
       const { resend } = await import("@/lib/resend");
       const { getContactTemplate } = await import("@/lib/mail-templates");
+      const isCxInquiry = /bpo|cx|support/i.test(formData.service || "");
       const adminRecipient =
-        process.env.SMTP_TO || process.env.SMTP_USER || "contact@vervenovatech.com";
+        process.env.SMTP_TO ||
+        (isCxInquiry ? "cx@vervenovatech.com" : "sales@vervenovatech.com");
 
       await resend.emails.send({
         from: "Verve Nova Technologies <contact@vervenovatech.com>",

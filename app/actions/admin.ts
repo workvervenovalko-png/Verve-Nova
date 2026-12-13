@@ -227,7 +227,7 @@ export async function requestCandidateDocuments(appId: string) {
       to: targetEmail,
       subject: "ACTION REQUIRED: SUBMIT ID & PHOTO // VERVE NOVA",
       html: html,
-      replyTo: process.env.SMTP_TO || process.env.SMTP_USER || 'contact@vervenovatech.com'
+      replyTo: 'careers@vervenovatech.com'
     });
 
     return { success: true };
@@ -495,7 +495,7 @@ export async function issueDocument(formData: FormData) {
       to: email,
       subject: subject,
       html: htmlContent,
-      replyTo: process.env.SMTP_TO || process.env.SMTP_USER || 'contact@vervenovatech.com',
+      replyTo: 'careers@vervenovatech.com',
       attachments: [
         {
           filename: file.name,
@@ -568,7 +568,7 @@ export async function generateDocument(appId: string, docType: string, metadata:
         to: targetEmail,
         subject: `Internship ${newDoc.type} // Verve Nova`,
         html: emailHtml,
-        replyTo: process.env.SMTP_TO || process.env.SMTP_USER || 'contact@vervenovatech.com'
+        replyTo: 'careers@vervenovatech.com'
       });
 
       if (candidateMailRes.error) {
@@ -576,10 +576,10 @@ export async function generateDocument(appId: string, docType: string, metadata:
         return { success: false, error: candidateMailRes.error.message };
       }
 
-      // Admin CC Notification
+      // Admin CC Notification (Careers folder)
       await resend.emails.send({
-        from: 'Verve Nova Tech <contact@vervenovatech.com>',
-        to: process.env.SMTP_TO || process.env.SMTP_USER || 'contact@vervenovatech.com',
+        from: 'Verve Nova Careers <contact@vervenovatech.com>',
+        to: 'careers@vervenovatech.com',
         subject: `DOC ISSUED: ${docName} // ${targetName}`,
         html: `
           <div style="font-family: sans-serif; padding: 20px; color: #333;">

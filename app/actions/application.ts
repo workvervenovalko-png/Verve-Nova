@@ -50,16 +50,17 @@ export async function submitApplication(data: any) {
       if (user) {
         // Mail to Candidate
         await resend.emails.send({
-          from: 'Verve Nova Tech <careers@vervenovatech.com>',
+          from: 'Verve Nova Careers <contact@vervenovatech.com>',
           to: user.email,
+          replyTo: 'careers@vervenovatech.com',
           subject: 'APPLICATION STAGED // VERVE NOVA',
           html: getApplicationTemplate(user.name, data.roleSlug),
         });
 
-        // Notification to Admin
+        // Notification to Admin (Careers folder)
         await resend.emails.send({
-          from: 'Verve Nova Tech <contact@vervenovatech.com>',
-          to: process.env.SMTP_TO || process.env.SMTP_USER || 'contact@vervenovatech.com',
+          from: 'Verve Nova Careers <contact@vervenovatech.com>',
+          to: 'careers@vervenovatech.com',
           subject: `NEW APPLICATION: ${user.name} // ${data.roleSlug.toUpperCase()}`,
           html: `
             <div style="font-family: sans-serif; padding: 20px; background: #09090b; color: white;">

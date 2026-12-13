@@ -275,6 +275,33 @@ export default function ContactPage() {
                 </a>
               ))}
 
+              {/* Direct Department Desks */}
+              <div className="p-6 rounded-[28px] bg-white border border-black/[0.08] space-y-3">
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400 block">
+                  Direct Department Desks
+                </span>
+                <div className="divide-y divide-black/[0.06]">
+                  {[
+                    { role: "Project Sales", email: "sales@vervenovatech.com" },
+                    { role: "CX & BPO Pods", email: "cx@vervenovatech.com" },
+                    { role: "Client Support", email: "support@vervenovatech.com" },
+                    { role: "Careers & Hiring", email: "careers@vervenovatech.com" },
+                    { role: "Founder Office", email: "founder@vervenovatech.com" },
+                  ].map((item) => (
+                    <a
+                      key={item.email}
+                      href={`mailto:${item.email}`}
+                      className="flex items-center justify-between gap-2 py-2.5 text-xs hover:text-[#0070F3] transition-colors"
+                    >
+                      <span className="text-zinc-500">{item.role}</span>
+                      <span className="font-medium text-[#0A0A0C]">
+                        {item.email}
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+
               {/* SLA Badges */}
               <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3 pt-2">
                 <div className="flex items-center gap-3 p-4 rounded-2xl bg-white/80 border border-black/[0.06]">
