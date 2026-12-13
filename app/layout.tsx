@@ -16,13 +16,11 @@ const poppins = Poppins({
 });
 
 const geistSans = Geist({
-  weight: ['400', '500', '600', '700', '800', '900'],
   subsets: ['latin'],
   variable: '--font-geist-sans',
 });
 
 const geistMono = Geist_Mono({
-  weight: ['400', '500', '600', '700'],
   subsets: ['latin'],
   variable: '--font-geist-mono',
 });
