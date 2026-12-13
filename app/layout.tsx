@@ -215,7 +215,7 @@ export default function RootLayout({
                 "@id": "https://vervenovatech.com/#organization",
                 "name": "Verve Nova Technologies",
                 "alternateName": ["VNT", "VNT Global", "Verve Nova Tech"],
-                "legalName": "Verve Nova Technologies Private Limited",
+                "legalName": "Verve Nova Technologies",
                 "identifier": "UDYAM-UP-10-0047070",
                 "taxID": "UDYAM-UP-10-0047070",
                 "url": "https://vervenovatech.com",
@@ -227,15 +227,12 @@ export default function RootLayout({
                     "name": "Puneet Kushwaha",
                     "jobTitle": "Founder & CEO / Principal Systems Architect",
                     "sameAs": "https://vervenovatech.com/about"
-                  },
-                  {
-                    "@type": "Person",
-                    "name": "Mehak Agarwal",
-                    "jobTitle": "Co-Founder & Director of Operations"
                   }
                 ],
                 "sameAs": [
+                  "https://cx.vervenovatech.com",
                   "https://www.linkedin.com/company/verve-nova/",
+                  "https://www.linkedin.com/company/verve-nova-cx/",
                   "https://x.com/vervenova",
                   "https://www.instagram.com/vntech_global",
                   "https://www.instagram.com/vntech_india",

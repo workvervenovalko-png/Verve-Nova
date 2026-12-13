@@ -4,7 +4,7 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 export const metadata = buildPageMetadata({
   title: "MSME Govt. Registration & Company Registry (UDYAM-UP-10-0047070)",
   description:
-    "Official MSME Udyam Registration details, corporate credentials, and compliance verification for Verve Nova Technologies Private Limited (UDYAM-UP-10-0047070).",
+    "Official MSME Udyam Registration details, corporate credentials, and compliance verification for Verve Nova Technologies (UDYAM-UP-10-0047070).",
   path: "/registry",
   keywords: [
     "Verve Nova Technologies MSME Registration",

@@ -10,8 +10,7 @@
     "registrationType": "Ministry of MSME (Udyam), Government of India",
     "registrationId": "UDYAM-UP-10-0047070",
     "founderCEO": "Puneet Kushwaha",
-    "coFounder": "Mehak Agarwal",
-    "location": "Noida, Delhi NCR, Uttar Pradesh, India"
+    "location": "Noida, Uttar Pradesh, India"
   },
   "contact": {
     "email": "contact@vervenovatech.com",
@@ -48,7 +47,7 @@
       "id": "cx-bpo-support",
       "name": "Managed Customer Support (BPO) & Tier-1/Tier-2 Tech Support",
       "stack": ["WhatsApp Business", "Zendesk", "Intercom", "Freshdesk", "HubSpot", "Shopify"],
-      "url": "https://bpo.vervenovatech.com"
+      "url": "https://cx.vervenovatech.com"
     }
   ],
   "verifiedDeliveries": [
