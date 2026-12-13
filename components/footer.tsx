@@ -18,10 +18,17 @@ import {
 } from "lucide-react";
 import { useAmbient } from "./ambient-context";
 
+const INSTAGRAM_HANDLES = [
+  { label: "Global", handle: "@vntech_global", href: "https://www.instagram.com/vntech_global" },
+  { label: "India", handle: "@vntech_india", href: "https://www.instagram.com/vntech_india" },
+  { label: "Lucknow", handle: "@vntech_lucknow", href: "https://www.instagram.com/vntech_lucknow" },
+];
+
 export function Footer() {
   const currentYear = new Date().getFullYear();
   const { focusMode, toggleFocusMode } = useAmbient();
   const [copied, setCopied] = useState(false);
+  const [instaOpen, setInstaOpen] = useState(false);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -351,15 +358,56 @@ export function Footer() {
                 >
                   <Twitter className="w-4 h-4" />
                 </a>
-                <a
-                  href="https://www.instagram.com/vervenovatech"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  className="w-9 h-9 rounded-full bg-white/[0.07] border border-white/10 hover:bg-[#7C3AED] hover:border-[#7C3AED] text-white flex items-center justify-center transition-colors"
+                <div
+                  className="relative"
+                  onMouseEnter={() => setInstaOpen(true)}
+                  onMouseLeave={() => setInstaOpen(false)}
                 >
-                  <Instagram className="w-4 h-4" />
-                </a>
+                  <button
+                    type="button"
+                    aria-label="Instagram accounts"
+                    aria-expanded={instaOpen}
+                    onClick={() => setInstaOpen((prev) => !prev)}
+                    className={`w-9 h-9 rounded-full border text-white flex items-center justify-center transition-colors cursor-pointer ${
+                      instaOpen
+                        ? "bg-[#7C3AED] border-[#7C3AED]"
+                        : "bg-white/[0.07] border-white/10 hover:bg-[#7C3AED] hover:border-[#7C3AED]"
+                    }`}
+                  >
+                    <Instagram className="w-4 h-4" />
+                  </button>
+
+                  {instaOpen && (
+                    <div className="absolute bottom-full left-0 sm:left-1/2 sm:-translate-x-1/2 pb-2.5 z-50 w-52">
+                      <div className="rounded-2xl border border-white/15 bg-[#121216]/95 p-1.5 shadow-2xl backdrop-blur-xl">
+                        <p className="px-2.5 pt-1 pb-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
+                          Instagram Accounts
+                        </p>
+                        <div className="flex flex-col gap-0.5">
+                          {INSTAGRAM_HANDLES.map((item) => (
+                            <a
+                              key={item.href}
+                              href={item.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-xs text-zinc-200 transition-colors hover:bg-white/10 hover:text-white"
+                            >
+                              <span className="flex flex-col">
+                                <span className="font-medium text-white">
+                                  {item.label}
+                                </span>
+                                <span className="font-mono text-[10px] text-zinc-400">
+                                  {item.handle}
+                                </span>
+                              </span>
+                              <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
                 <a
                   href="tel:+917380663685"
                   aria-label="Call Verve Nova"

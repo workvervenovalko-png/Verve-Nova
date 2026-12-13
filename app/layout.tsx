@@ -238,7 +238,8 @@ export default function RootLayout({
                   "https://www.linkedin.com/company/verve-nova/",
                   "https://x.com/vervenova",
                   "https://www.instagram.com/vntech_global",
-                  "https://www.instagram.com/vervenovatech",
+                  "https://www.instagram.com/vntech_india",
+                  "https://www.instagram.com/vntech_lucknow",
                   "https://www.facebook.com/share/1CboBbz1bF/",
                   "https://play.google.com/store/apps/details?id=com.sahil.servicehub"
                 ],
