@@ -183,18 +183,20 @@ export default function BpoPortalPage() {
               <strong className="text-[#0A0A0C]">
                 Verve Nova Technologies (VNT)
               </strong>
-              —onboarded in 48 hours with zero rigid call-center lock-ins.
+              —with scoped 1-week paid pilots and zero rigid call-center lock-ins.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <a
-                href="#bpo-pilot"
+                href="https://cx.vervenovatech.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full bg-[#0A0A0C] hover:bg-[#0070F3] text-white text-sm font-medium transition-colors"
               >
                 <span className="nc-roll">
                   <span className="nc-roll-inner">
-                    <span>Launch 1-Week Pilot</span>
-                    <span>Book CX Scoping</span>
+                    <span>Open CX Portal (vervenova.cx)</span>
+                    <span>cx.vervenovatech.com</span>
                   </span>
                 </span>
                 <span className="w-8 h-8 rounded-full bg-white text-[#0A0A0C] flex items-center justify-center">
@@ -202,12 +204,12 @@ export default function BpoPortalPage() {
                 </span>
               </a>
 
-              <Link
-                href="/registry"
+              <a
+                href="#bpo-pilot"
                 className="px-5 py-2.5 rounded-full bg-white border border-black/[0.1] hover:border-black/30 text-sm font-medium text-[#0A0A0C] transition-colors"
               >
-                MSME Verified
-              </Link>
+                Scope Pilot Here
+              </a>
             </div>
           </div>
 
@@ -215,9 +217,9 @@ export default function BpoPortalPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
               { val: "1–5+ Seats", label: "Start Lean, Scale Anytime" },
-              { val: "48 Hours", label: "SOP Training & Go-Live" },
-              { val: "25–40% ↓", label: "D2C RTO Loss Reduction" },
-              { val: "100% NDA", label: "MSME Verified Security" },
+              { val: "1-Week Pilot", label: "Scoped Trial Before Retainer" },
+              { val: "Voice + Chat", label: "WhatsApp, Email & Tech L1/L2" },
+              { val: "100% NDA", label: "MSME Verified (UDYAM)" },
             ].map((stat) => (
               <div
                 key={stat.val}

@@ -520,13 +520,24 @@ export default function ServicesPage() {
               {filteredServices.length === 1 ? "CAPABILITY" : "CAPABILITIES"}
             </p>
           </div>
-          <Link
-            href="/contact"
-            className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-[#0070F3] hover:text-[#7C3AED] transition-colors"
-          >
-            <span>Need custom scope?</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+          <div className="hidden sm:flex items-center gap-5">
+            <a
+              href="https://cx.vervenovatech.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#0A0A0C] hover:bg-[#7C3AED] text-white text-xs font-medium transition-colors"
+            >
+              <span>CX &amp; BPO Portal (vervenova.cx)</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0070F3] hover:text-[#7C3AED] transition-colors"
+            >
+              <span>Need custom scope?</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
 
         {filteredServices.length === 0 ? (

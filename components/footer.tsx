@@ -156,20 +156,33 @@ export function Footer() {
                   },
                   {
                     name: "Customer Support (BPO)",
-                    href: "/bpo",
+                    href: "https://cx.vervenovatech.com",
+                    external: true,
                   },
                   {
                     name: "Cloud & Cybersecurity",
                     href: "/cloud-infrastructure",
                   },
-                ].map((item) => (
+                ].map((item: { name: string; href: string; external?: boolean }) => (
                   <li key={item.name}>
-                    <Link
-                      href={item.href}
-                      className="hover:text-white transition-colors"
-                    >
-                      {item.name}
-                    </Link>
+                    {item.external ? (
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                      >
+                        <span>{item.name}</span>
+                        <ArrowUpRight className="w-3 h-3 text-zinc-500" />
+                      </a>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        className="hover:text-white transition-colors"
+                      >
+                        {item.name}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -204,9 +217,22 @@ export function Footer() {
             {/* Column 4: Products & NCR Hubs */}
             <div>
               <h3 className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-zinc-500 mb-4">
-                Products &amp; NCR
+                Products &amp; Divisions
               </h3>
               <ul className="space-y-2.5 text-[13px] text-zinc-300">
+                <li>
+                  <a
+                    href="https://cx.vervenovatech.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                  >
+                    <span>Verve Nova CX</span>
+                    <span className="px-1.5 py-0.5 rounded bg-[#7C3AED] text-white font-mono text-[9px] font-bold uppercase tracking-wider leading-none">
+                      LIVE
+                    </span>
+                  </a>
+                </li>
                 <li>
                   <Link
                     href="/products/verve-ledger"

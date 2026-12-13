@@ -29,12 +29,18 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", checkFooter);
   }, [pathname]);
 
-  const navLinks: { name: string; href: string; badge?: string }[] = [
+  const navLinks: { name: string; href: string; badge?: string; external?: boolean }[] = [
     { name: "About", href: "/about" },
     { name: "Services", href: "/services" },
     { name: "Projects", href: "/projects" },
     { name: "Blogs", href: "/blog" },
     { name: "Registry", href: "/registry" },
+    {
+      name: "CX & BPO",
+      href: "https://cx.vervenovatech.com",
+      badge: "NEW",
+      external: true,
+    },
   ];
 
   React.useEffect(() => {
@@ -143,15 +149,9 @@ export function Navbar() {
             aria-label="Primary Navigation"
           >
             {navLinks.map((link) => {
-              const isActive = pathname === link.href;
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={`group px-4 py-2 text-sm font-medium transition-colors flex items-center gap-2 ${
-                    isActive ? "text-[#38BDF8]" : "text-zinc-200 hover:text-white"
-                  }`}
-                >
+              const isActive = !link.external && pathname === link.href;
+              const inner = (
+                <>
                   <span className="nc-roll">
                     <span className="nc-roll-inner">
                       <span>{link.name}</span>
@@ -163,6 +163,25 @@ export function Navbar() {
                       {link.badge}
                     </span>
                   )}
+                </>
+              );
+              const classes = `group px-4 py-2 text-sm font-medium transition-colors flex items-center gap-2 ${
+                isActive ? "text-[#38BDF8]" : "text-zinc-200 hover:text-white"
+              }`;
+
+              return link.external ? (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={classes}
+                >
+                  {inner}
+                </a>
+              ) : (
+                <Link key={link.name} href={link.href} className={classes}>
+                  {inner}
                 </Link>
               );
             })}
@@ -272,19 +291,40 @@ export function Navbar() {
               </div>
 
               <div className="flex flex-col items-center gap-6 my-auto py-8 w-full">
-                {navLinks.map((link, idx) => (
-                  <Link
-                    key={link.name}
-                    href={link.href}
-                    onClick={() => setIsOpen(false)}
-                    className="flex items-center gap-3 text-2xl font-display font-bold text-white hover:text-[#38BDF8] transition-colors"
-                  >
-                    <span className="font-mono text-xs text-[#7C3AED]">
-                      0{idx + 1}
-                    </span>
-                    <span>{link.name}</span>
-                  </Link>
-                ))}
+                {navLinks.map((link, idx) =>
+                  link.external ? (
+                    <a
+                      key={link.name}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setIsOpen(false)}
+                      className="flex items-center gap-3 text-2xl font-display font-bold text-white hover:text-[#38BDF8] transition-colors"
+                    >
+                      <span className="font-mono text-xs text-[#7C3AED]">
+                        0{idx + 1}
+                      </span>
+                      <span>{link.name}</span>
+                      {link.badge && (
+                        <span className="px-2 py-0.5 rounded bg-[#0070F3] text-white font-mono text-[10px] font-bold uppercase tracking-wider leading-none">
+                          {link.badge}
+                        </span>
+                      )}
+                    </a>
+                  ) : (
+                    <Link
+                      key={link.name}
+                      href={link.href}
+                      onClick={() => setIsOpen(false)}
+                      className="flex items-center gap-3 text-2xl font-display font-bold text-white hover:text-[#38BDF8] transition-colors"
+                    >
+                      <span className="font-mono text-xs text-[#7C3AED]">
+                        0{idx + 1}
+                      </span>
+                      <span>{link.name}</span>
+                    </Link>
+                  )
+                )}
 
                 <Link
                   href="/contact"
