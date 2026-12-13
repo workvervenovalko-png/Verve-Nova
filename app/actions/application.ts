@@ -58,8 +58,8 @@ export async function submitApplication(data: any) {
 
         // Notification to Admin
         await resend.emails.send({
-          from: 'Verve Nova Tech <system@vervenovatech.com>',
-          to: 'work.vervenova.lko@gmail.com',
+          from: 'Verve Nova Tech <contact@vervenovatech.com>',
+          to: process.env.SMTP_TO || process.env.SMTP_USER || 'contact@vervenovatech.com',
           subject: `NEW APPLICATION: ${user.name} // ${data.roleSlug.toUpperCase()}`,
           html: `
             <div style="font-family: sans-serif; padding: 20px; background: #09090b; color: white;">

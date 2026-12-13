@@ -1,54 +1,78 @@
-import { Resend } from 'resend';
+import nodemailer from "nodemailer";
 
-// Allow multiple keys separated by commas in .env:
-// RESEND_API_KEY=re_1234,re_5678
-const apiKeys = (process.env.RESEND_API_KEY || '').split(',').map(k => k.trim()).filter(Boolean);
-
-if (apiKeys.length === 0) {
-  throw new Error('Missing RESEND_API_KEY environment variable');
+export interface SendEmailOptions {
+  from?: string;
+  to: string | string[];
+  subject: string;
+  html?: string;
+  text?: string;
+  replyTo?: string;
+  attachments?: Array<{
+    filename: string;
+    content: Buffer | string;
+    contentType?: string;
+  }>;
 }
 
-const clients = apiKeys.map(key => new Resend(key));
+function formatFromHeader(rawFrom: string | undefined, smtpUser: string): string {
+  if (!rawFrom) {
+    return `"Verve Nova Technologies" <${smtpUser}>`;
+  }
+  // Keep display name from caller while forcing authenticated Hostinger mailbox address
+  const match = rawFrom.match(/^([^<]+)</);
+  const displayName = match ? match[1].trim().replace(/^["']|["']$/g, "") : "Verve Nova Technologies";
+  return `"${displayName}" <${smtpUser}>`;
+}
+
+function getTransporter() {
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASS;
+
+  if (!user || !pass) {
+    throw new Error("Missing SMTP_USER or SMTP_PASS environment variable");
+  }
+
+  const host = process.env.SMTP_HOST || "smtp.hostinger.com";
+  const port = Number(process.env.SMTP_PORT || 465);
+
+  return {
+    user,
+    transporter: nodemailer.createTransport({
+      host,
+      port,
+      secure: port === 465,
+      auth: { user, pass },
+    }),
+  };
+}
 
 export const resend = {
   emails: {
-    send: async (options: any) => {
-      let lastError: any = null;
-      
-      for (let i = 0; i < clients.length; i++) {
-        try {
-          const currentOptions = { ...options };
-          
-          // Fallback to secondary domain for secondary keys
-          if (i > 0 && currentOptions.from) {
-             currentOptions.from = currentOptions.from.replace('@vervenovatech.com', '@vervenovatechcrm.online');
-          }
+    send: async (options: SendEmailOptions) => {
+      try {
+        const { user, transporter } = getTransporter();
+        const fromHeader = formatFromHeader(options.from, user);
 
-          console.log(`>>> [MAIL_SYSTEM] Sending email from: ${currentOptions.from || 'default'} (Using API Key #${i + 1})`);
-          const result = await clients[i].emails.send(currentOptions);
-          
-          // Resend sometimes returns the error in the result object
-          if (result.error && (result.error.message.toLowerCase().includes('quota') || result.error.message.toLowerCase().includes('rate limit'))) {
-             console.log(`Resend Key ${i+1} exhausted, falling back to next key...`);
-             lastError = result.error;
-             continue; // try next key
-          }
-          
-          return result; // Success or non-quota error!
-        } catch (error: any) {
-           if (error.message && (error.message.toLowerCase().includes('quota') || error.message.toLowerCase().includes('rate limit'))) {
-             console.log(`Resend Key ${i+1} threw quota error, falling back to next key...`);
-             lastError = error;
-             continue;
-           }
-           // Not a quota error, just throw/return it
-           throw error;
-        }
+        console.log(`>>> [MAIL_SYSTEM] Sending Hostinger SMTP email via: ${user} -> ${options.to}`);
+
+        const info = await transporter.sendMail({
+          from: fromHeader,
+          to: options.to,
+          replyTo: options.replyTo || user,
+          subject: options.subject,
+          html: options.html,
+          text: options.text,
+          attachments: options.attachments,
+        });
+
+        return { data: { id: info.messageId }, error: null };
+      } catch (error: any) {
+        console.error(">>> [MAIL_SYSTEM] Hostinger SMTP Send Error:", error);
+        return {
+          data: null,
+          error: { message: error?.message || "Hostinger SMTP send failed" },
+        };
       }
-      
-      // If we exhausted all keys
-      console.error("ALL RESEND KEYS EXHAUSTED THEIR QUOTA!");
-      return { error: lastError || new Error("All Resend keys exhausted their daily quota.") };
-    }
-  }
-} as unknown as Resend;
+    },
+  },
+};

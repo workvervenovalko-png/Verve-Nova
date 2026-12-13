@@ -119,8 +119,8 @@ export async function submitAssessment(appId: string, userAnswers: Record<string
       
       // Admin notification
       await resend.emails.send({
-        from: 'Verve Nova Tech <system@vervenovatech.com>',
-        to: 'work.vervenova.lko@gmail.com',
+        from: 'Verve Nova Tech <contact@vervenovatech.com>',
+        to: process.env.SMTP_TO || process.env.SMTP_USER || 'contact@vervenovatech.com',
         subject: `ASSESSMENT COMPLETED: ${(app.userId as any).name} // SCORE: ${score}/${questions.length}`,
         html: `<p>Candidate ${(app.userId as any).name} has completed the assessment for ${app.roleSlug}.<br/>Score: <strong>${score}/${questions.length}</strong>.</p>`
       });

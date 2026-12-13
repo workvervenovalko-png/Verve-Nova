@@ -16,15 +16,38 @@ export async function submitContact(formData: {
     await dbConnect();
     const contact = await Contact.create(formData);
 
-    // Send Professional Confirmation Email
+    // Send Admin Alert + Client Confirmation via Hostinger SMTP
     try {
       const { resend } = await import("@/lib/resend");
       const { getContactTemplate } = await import("@/lib/mail-templates");
-      
+      const adminRecipient =
+        process.env.SMTP_TO || process.env.SMTP_USER || "contact@vervenovatech.com";
+
       await resend.emails.send({
-        from: 'Verve Nova Technologies <hello@vervenovatech.com>',
+        from: "Verve Nova Technologies <contact@vervenovatech.com>",
+        to: adminRecipient,
+        replyTo: formData.email,
+        subject: `NEW PROJECT INQUIRY: ${formData.service} — ${formData.name}`,
+        text: [
+          `New Project Inquiry via vervenovatech.com`,
+          `----------------------------------------`,
+          `Name: ${formData.name}`,
+          `Email: ${formData.email}`,
+          `Phone: ${formData.phone}`,
+          `Service: ${formData.service}`,
+          `Budget: ${formData.budget || "Not specified"}`,
+          `Timeline: ${formData.timeline || "Not specified"}`,
+          ``,
+          `Message:`,
+          formData.message,
+        ].join("\n"),
+      });
+
+      await resend.emails.send({
+        from: "Verve Nova Technologies <contact@vervenovatech.com>",
         to: formData.email,
-        subject: 'Project Inquiry Received // Verve Nova Technologies',
+        replyTo: adminRecipient,
+        subject: "Project Inquiry Received // Verve Nova Technologies",
         html: getContactTemplate(formData.name),
       });
     } catch (mailError) {
