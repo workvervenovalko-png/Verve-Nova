@@ -233,6 +233,7 @@ export default function RootLayout({
                   "https://cx.vervenovatech.com",
                   "https://www.linkedin.com/company/verve-nova/",
                   "https://www.linkedin.com/company/verve-nova-cx/",
+                  "https://www.outsourceaccelerator.com/company/verve-nova-cx-verve-nova-technologies/",
                   "https://x.com/vervenova",
                   "https://www.instagram.com/vntech_global",
                   "https://www.instagram.com/vntech_india",

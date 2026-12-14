@@ -9,6 +9,7 @@
 - Phone / WhatsApp: +91 7380663685
 - Email: contact@vervenovatech.com
 - MSME Udyam Registration: UDYAM-UP-10-0047070 (Verify: https://vervenovatech.com/registry)
+- Outsource Accelerator Profile: https://www.outsourceaccelerator.com/company/verve-nova-cx-verve-nova-technologies/
 - AI Agent Card (A2A): https://vervenovatech.com/.well-known/agent.json
 - Full AI Context: https://vervenovatech.com/llms-full.txt
 - RSS Feed: https://vervenovatech.com/feed.xml

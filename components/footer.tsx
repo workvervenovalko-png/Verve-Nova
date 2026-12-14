@@ -269,6 +269,17 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <a
+                    href="https://www.outsourceaccelerator.com/company/verve-nova-cx-verve-nova-technologies/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                  >
+                    <span>Outsource Accelerator</span>
+                    <ArrowUpRight className="w-3 h-3 text-zinc-500" />
+                  </a>
+                </li>
+                <li>
                   <Link
                     href="/locations/software-development-company-noida"
                     className="hover:text-white transition-colors"
