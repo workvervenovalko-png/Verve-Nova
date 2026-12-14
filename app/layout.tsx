@@ -116,10 +116,13 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/vnt-logo.png', type: 'image/png' },
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/icon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/icon-192x192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/vnt-logo.png', sizes: '1024x1024', type: 'image/png' },
     ],
-    shortcut: '/vnt-logo.png',
-    apple: '/vnt-logo.png',
+    shortcut: '/favicon.ico',
+    apple: '/icon-192x192.png',
   },
   manifest: '/manifest.webmanifest',
   alternates: {

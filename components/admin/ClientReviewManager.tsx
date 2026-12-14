@@ -451,7 +451,7 @@ export function ClientReviewManager() {
               </label>
               <Input
                 type="email"
-                placeholder="client@company.com"
+                placeholder="name@vervenovatech.com"
                 value={clientEmail}
                 onChange={(e) => setClientEmail(e.target.value)}
                 className="h-12 bg-white/[0.05] border-white/15 text-white placeholder:text-white/20 text-xs font-medium rounded-xl"

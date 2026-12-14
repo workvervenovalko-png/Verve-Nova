@@ -52,7 +52,7 @@ export function Contact() {
                   <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">Email</label>
                   <Input
                     type="email"
-                    placeholder="john@example.com"
+                    placeholder="name@vervenovatech.com"
                     value={formData.email}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({ ...formData, email: e.target.value })}
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-6 py-4 text-slate-900 outline-none focus:border-indigo-600 transition-colors"

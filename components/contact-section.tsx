@@ -660,7 +660,7 @@ export function ContactSection() {
                         <input
                           type="email"
                           required
-                          placeholder="name@studio.com"
+                          placeholder="name@vervenovatech.com"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           className="flex-1 bg-transparent text-sm text-white placeholder:text-zinc-400 outline-none min-w-0"

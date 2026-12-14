@@ -117,7 +117,7 @@ function ContactScopingForm() {
           <input
             type="email"
             required
-            placeholder="name@company.com"
+            placeholder="name@vervenovatech.com"
             value={formData.email}
             onChange={(e) =>
               setFormData({ ...formData, email: e.target.value })

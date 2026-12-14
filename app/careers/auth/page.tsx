@@ -322,7 +322,7 @@ export default function CareersAuthPage() {
                                 <Input 
                                   required
                                   type="email"
-                                  placeholder="name@domain.com"
+                                  placeholder="name@vervenovatech.com"
                                   className="h-12 pl-12 bg-white/[0.04] border-white/15 rounded-xl text-white placeholder:text-slate-400 text-xs font-medium focus:bg-white/[0.08] focus:border-indigo-400 transition-all"
                                   value={formData.email}
                                   onChange={(e) => setFormData({...formData, email: e.target.value})}

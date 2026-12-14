@@ -98,7 +98,7 @@ export function CareersForm() {
                 <Input 
                   required
                   type="email"
-                  placeholder="john@example.com"
+                  placeholder="name@vervenovatech.com"
                   className="h-16 bg-slate-50 border-slate-200 focus:border-indigo-600 focus:bg-white text-slate-900 rounded-2xl px-6 transition-all"
                   value={formData.email}
                   onChange={(e) => setFormData({...formData, email: e.target.value})}

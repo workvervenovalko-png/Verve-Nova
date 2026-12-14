@@ -516,7 +516,7 @@ export default function BpoPortalPage() {
                       <input
                         type="email"
                         required
-                        placeholder="founder@brand.com"
+                        placeholder="name@vervenovatech.com"
                         value={formData.email}
                         onChange={(e) =>
                           setFormData({ ...formData, email: e.target.value })
