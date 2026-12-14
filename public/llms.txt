@@ -32,7 +32,7 @@
 - [Tier-1 & Tier-2 Technical Support](https://vervenovatech.com/services/technical-support): Engineering-backed SaaS onboarding, Zendesk/Intercom helpdesk ops & API/log debugging.
 
 ## Proprietary SaaS Products
-- [VNT Billzer](https://vervenovatech.com/products/verve-ledger): Cloud POS, GST billing & multi-branch inventory SaaS (Live: https://verve-ledger.vercel.app/).
+- [VNT Billzer](https://vervenovatech.com/products/verve-ledger): Cloud POS, GST billing & multi-branch inventory SaaS (Live: https://ledger.vervenovatech.com/).
 - [Verve CRM](https://vervenovatech.com/products/verve-crm): Intelligent sales pipeline & lead retention CRM (Live: https://www.vervenovatechcrm.online/login).
 - [Verve ERP](https://vervenovatech.com/products/verve-erp): Enterprise resource planning for logistics, HR, finance & inventory.
 

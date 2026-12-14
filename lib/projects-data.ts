@@ -187,7 +187,7 @@ export const projectsData: ProjectCaseStudy[] = [
     bgGradient: "from-[#0B1528] via-[#152B52] to-[#080E1C]",
     glowColor: "rgba(99, 102, 241, 0.35)",
     badgeColor: "bg-indigo-50 text-indigo-700 border-indigo-200 font-bold",
-    liveUrl: "https://verve-ledger.vercel.app/",
+    liveUrl: "https://ledger.vervenovatech.com/",
     ctaText: "Visit Live Project",
     isApp: false,
     features: ["Neural Analytics", "Unified POS", "Stock Management"],

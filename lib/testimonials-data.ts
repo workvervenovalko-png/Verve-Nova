@@ -112,7 +112,7 @@ export const testimonials: Testimonial[] = [
     stars: 5,
     highlights: ["< 2s POS Invoicing", "Multi-Branch Sync", "Automated GST Reports"],
     verificationBadge: "Verified SaaS Client",
-    websiteUrl: "https://verve-ledger.vercel.app/",
+    websiteUrl: "https://ledger.vervenovatech.com/",
     submittedAt: "2026-10-25T16:20:00.000Z"
   }
 ];

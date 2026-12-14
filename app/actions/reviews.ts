@@ -96,13 +96,13 @@ const PROJECT_PRESETS: Record<string, {
     slug: "billzer",
     projectName: "VNT Billzer",
     projectGoal: "Flagship Retail POS, Inventory & SaaS Billing Suite",
-    websiteUrl: "https://verve-ledger.vercel.app/",
+    websiteUrl: "https://ledger.vervenovatech.com/",
   },
   "vnt-billzer": {
     slug: "billzer",
     projectName: "VNT Billzer",
     projectGoal: "Flagship Retail POS, Inventory & SaaS Billing Suite",
-    websiteUrl: "https://verve-ledger.vercel.app/",
+    websiteUrl: "https://ledger.vervenovatech.com/",
   },
   "crm": {
     slug: "crm",

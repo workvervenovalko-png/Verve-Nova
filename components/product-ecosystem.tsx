@@ -12,7 +12,7 @@ export function ProductEcosystem() {
       slug: "verve-ledger",
       type: "Billing & Inventory",
       desc: "Institutional-grade SaaS platform for retail leaders. High-performance POS with neural analytics.",
-      link: "https://verve-ledger.vercel.app/",
+      link: "https://ledger.vervenovatech.com/",
       icon: LayoutDashboard,
       status: "Live Now",
       isExternal: true,

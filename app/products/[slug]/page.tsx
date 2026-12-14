@@ -29,7 +29,7 @@ const productData: Record<string, any> = {
     desc: "VNT Billzer is an institutional-grade SaaS billing and inventory management platform designed for modern shop owners and large-scale retail businesses. It's not just a billing tool; it's a neural center for your entire business operation.",
     color: "from-blue-500 to-indigo-600",
     icon: LayoutDashboard,
-    liveLink: "https://verve-ledger.vercel.app/",
+    liveLink: "https://ledger.vervenovatech.com/",
     why: "Traditional billing systems are slow, disconnected, and prone to errors. VNT Billzer synchronizes your inventory, sales, and analytics in real-time, giving you total control from anywhere in the world.",
     for: "Retail chains, wholesalers, pharmaceutical stores, and growing businesses that need robust multi-tenant inventory management.",
     usefulness: "Reduces operational overhead by 40%, eliminates stock leakage, and provides AI-driven insights to predict future sales trends.",
