@@ -135,6 +135,23 @@ export function Footer() {
                   <span>MSME UDYAM-UP-10-0047070</span>
                 </Link>
               </div>
+
+              {/* TechBehemoths Verified Agency Badge */}
+              <div className="pt-1">
+                <a
+                  href="https://techbehemoths.com/company/verve-nova-technologies-vnt"
+                  target="_blank"
+                  rel="noopener"
+                  data-techbehemoths-verification=""
+                  className="inline-flex items-center rounded-lg bg-white/95 px-2.5 py-1.5 opacity-90 transition-opacity hover:opacity-100"
+                >
+                  <img
+                    src="https://cdn.techbehemoths.com/public/static/validation/tb-verified-logo.svg"
+                    alt="TechBehemoths Verification"
+                    className="h-5 w-auto"
+                  />
+                </a>
+              </div>
             </div>
 
             {/* Column 2: Services */}
