@@ -136,22 +136,13 @@ export function Footer() {
                 </Link>
               </div>
 
-              {/* TechBehemoths Verified Agency Badge */}
-              <div className="pt-1">
-                <a
-                  href="https://techbehemoths.com/company/verve-nova-technologies-vnt"
-                  target="_blank"
-                  rel="noopener"
-                  data-techbehemoths-verification=""
-                  className="inline-flex items-center rounded-lg bg-white/95 px-2.5 py-1.5 opacity-90 transition-opacity hover:opacity-100"
-                >
-                  <img
-                    src="https://cdn.techbehemoths.com/public/static/validation/tb-verified-logo.svg"
-                    alt="TechBehemoths Verification"
-                    className="h-5 w-auto"
-                  />
-                </a>
-              </div>
+              {/* TechBehemoths Verified Agency Badge (exact verbatim HTML required by TechBehemoths bot) */}
+              <div
+                className="pt-1 [&_a]:inline-flex [&_a]:items-center [&_a]:rounded-lg [&_a]:bg-white/95 [&_a]:px-2.5 [&_a]:py-1.5 [&_a]:opacity-90 [&_a]:transition-opacity [&_a:hover]:opacity-100 [&_img]:h-5 [&_img]:w-auto"
+                dangerouslySetInnerHTML={{
+                  __html: `<a href="https://techbehemoths.com/company/verve-nova-technologies-vnt" target="_blank" rel="noopener" data-techbehemoths-verification><img src="https://cdn.techbehemoths.com/public/static/validation/tb-verified-logo.svg" alt="TechBehemoths Verification" /></a>`,
+                }}
+              />
             </div>
 
             {/* Column 2: Services */}
