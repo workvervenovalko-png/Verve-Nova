@@ -46,7 +46,8 @@ import {
      FileText,
      MessageCircle,
      RotateCcw,
-     IdCard
+     IdCard,
+     Phone
 } from "lucide-react";
 
 import { toast } from "sonner";
@@ -76,6 +77,7 @@ export default function AdminDashboardPage() {
      const [domainFilter, setDomainFilter] = useState("all");
      const [applications, setApplications] = useState<any[]>([]);
      const [leads, setLeads] = useState<any[]>([]);
+     const [selectedLead, setSelectedLead] = useState<any>(null);
      const [blogs, setBlogs] = useState<any[]>([]);
 
      // Issuance State
@@ -867,33 +869,108 @@ export default function AdminDashboardPage() {
                                     </div>
                                </div>
                               ) : activeTab === "leads" ? (
+                                   <>
                                    <div className="overflow-x-auto">
                                         <table className="w-full text-left border-collapse">
                                              <thead>
                                                   <tr className="bg-white/[0.02] border-b border-white/[0.04]">
-                                                       <th className="px-8 py-6 text-[10px] font-bold text-white/20 uppercase tracking-[0.3em]">Client</th>
-                                                       <th className="px-8 py-6 text-[10px] font-bold text-white/20 uppercase tracking-[0.3em]">Email</th>
-                                                       <th className="px-8 py-6 text-[10px] font-bold text-white/20 uppercase tracking-[0.3em]">Message</th>
-                                                       <th className="px-8 py-6 text-[10px] font-bold text-white/20 uppercase tracking-[0.3em] text-right">Date</th>
+                                                       <th className="px-6 py-6 text-[10px] font-bold text-white/20 uppercase tracking-[0.3em]">Client</th>
+                                                       <th className="px-6 py-6 text-[10px] font-bold text-white/20 uppercase tracking-[0.3em]">Contact</th>
+                                                       <th className="px-6 py-6 text-[10px] font-bold text-white/20 uppercase tracking-[0.3em]">Service & Budget</th>
+                                                       <th className="px-6 py-6 text-[10px] font-bold text-white/20 uppercase tracking-[0.3em]">Message</th>
+                                                       <th className="px-6 py-6 text-[10px] font-bold text-white/20 uppercase tracking-[0.3em] text-right">Date</th>
                                                   </tr>
                                              </thead>
                                              <tbody className="divide-y divide-white/[0.02]">
                                                   {leads.map((lead) => (
-                                                       <tr key={lead._id} className="hover:bg-white/[0.02] transition-colors">
-                                                            <td className="px-8 py-8 font-black text-white uppercase text-sm leading-none">{lead.name}</td>
-                                                            <td className="px-8 py-8 text-[10px] font-bold text-indigo-400 leading-none">{lead.email}</td>
-                                                            <td className="px-8 py-8">
-                                                                 <p className="text-xs text-white/30 font-light max-w-md line-clamp-2">{lead.message}</p>
+                                                       <tr
+                                                            key={lead._id}
+                                                            onClick={() => setSelectedLead(lead)}
+                                                            className="hover:bg-white/[0.04] transition-colors cursor-pointer"
+                                                       >
+                                                            <td className="px-6 py-6 font-black text-white uppercase text-sm leading-snug">{lead.name}</td>
+                                                            <td className="px-6 py-6 space-y-1">
+                                                                 <div className="text-[11px] font-bold text-indigo-400">{lead.email}</div>
+                                                                 <div className="text-[11px] font-bold text-emerald-400 flex items-center gap-1.5">
+                                                                      <Phone className="w-3 h-3" />
+                                                                      {lead.phone || "N/A"}
+                                                                 </div>
                                                             </td>
-                                                            <td className="px-8 py-8 text-right text-[10px] font-bold text-white/10 uppercase tracking-widest leading-none">
-                                                                 {new Date(lead.createdAt).toLocaleDateString()}
+                                                            <td className="px-6 py-6 space-y-1">
+                                                                 <div className="text-xs font-semibold text-white/80">{lead.service || "N/A"}</div>
+                                                                 <div className="text-[10px] text-white/40">{lead.budget || "Budget N/A"} {lead.timeline ? `• ${lead.timeline}` : ""}</div>
+                                                            </td>
+                                                            <td className="px-6 py-6">
+                                                                 <p className="text-xs text-white/40 font-light max-w-sm line-clamp-2">{lead.message}</p>
+                                                            </td>
+                                                            <td className="px-6 py-6 text-right space-y-2">
+                                                                 <div className="text-[10px] font-bold text-white/30 uppercase tracking-widest leading-none">
+                                                                      {new Date(lead.createdAt).toLocaleDateString()}
+                                                                 </div>
+                                                                 <span className="inline-block text-[9px] font-bold uppercase tracking-widest text-indigo-400">View Full →</span>
                                                             </td>
                                                        </tr>
                                                   ))}
                                              </tbody>
                                         </table>
                                    </div>
-                              
+
+                                   <Dialog open={!!selectedLead} onOpenChange={(open) => !open && setSelectedLead(null)}>
+                                        <DialogContent className="bg-[#0B0E14] border-white/10 text-white max-w-xl">
+                                             <DialogHeader>
+                                                  <DialogTitle className="text-lg font-black uppercase tracking-wider text-white">
+                                                       Lead Details — {selectedLead?.name}
+                                                  </DialogTitle>
+                                             </DialogHeader>
+                                             {selectedLead && (
+                                                  <div className="space-y-4 text-xs">
+                                                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-white/[0.03] p-4 rounded-xl border border-white/10">
+                                                            <div>
+                                                                 <p className="text-[10px] uppercase tracking-widest text-white/40 mb-1">Email</p>
+                                                                 <a href={`mailto:${selectedLead.email}`} className="text-indigo-400 font-bold break-all hover:underline">
+                                                                      {selectedLead.email}
+                                                                 </a>
+                                                            </div>
+                                                            <div>
+                                                                 <p className="text-[10px] uppercase tracking-widest text-white/40 mb-1">Phone / WhatsApp</p>
+                                                                 <div className="flex items-center gap-3">
+                                                                      <a href={`tel:${selectedLead.phone}`} className="text-emerald-400 font-bold hover:underline">
+                                                                           {selectedLead.phone || "N/A"}
+                                                                      </a>
+                                                                      {selectedLead.phone && (
+                                                                           <a
+                                                                                href={`https://wa.me/${String(selectedLead.phone).replace(/[^0-9]/g, "").replace(/^([6-9]\d{9})$/, "91$1")}`}
+                                                                                target="_blank"
+                                                                                rel="noopener noreferrer"
+                                                                                className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold hover:bg-emerald-500/30"
+                                                                           >
+                                                                                WhatsApp
+                                                                           </a>
+                                                                      )}
+                                                                 </div>
+                                                            </div>
+                                                            <div>
+                                                                 <p className="text-[10px] uppercase tracking-widest text-white/40 mb-1">Service</p>
+                                                                 <p className="text-white font-semibold">{selectedLead.service || "N/A"}</p>
+                                                            </div>
+                                                            <div>
+                                                                 <p className="text-[10px] uppercase tracking-widest text-white/40 mb-1">Budget & Timeline</p>
+                                                                 <p className="text-white/80">{selectedLead.budget || "Not specified"}</p>
+                                                                 <p className="text-white/50 text-[11px]">{selectedLead.timeline || ""}</p>
+                                                            </div>
+                                                       </div>
+                                                       <div className="bg-white/[0.03] p-4 rounded-xl border border-white/10">
+                                                            <p className="text-[10px] uppercase tracking-widest text-white/40 mb-2">Full Message</p>
+                                                            <p className="text-white/90 leading-relaxed whitespace-pre-wrap">{selectedLead.message}</p>
+                                                       </div>
+                                                       <div className="text-[10px] text-white/40 uppercase tracking-widest text-right">
+                                                            Submitted: {new Date(selectedLead.createdAt).toLocaleString()}
+                                                       </div>
+                                                  </div>
+                                             )}
+                                        </DialogContent>
+                                   </Dialog>
+                                   </>
                               ) : activeTab === "reviews" ? (
                                    <ClientReviewManager />
                               ) : activeTab === "issuance" ? (
