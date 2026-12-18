@@ -208,7 +208,6 @@ export function Footer() {
                   { name: "Case Studies", href: "/case-studies" },
                   { name: "Client Reviews", href: "/reviews" },
                   { name: "Blogs & Insights", href: "/blog" },
-                  { name: "Careers & Internships", href: "/careers" },
                 ].map((item) => (
                   <li key={item.name}>
                     <Link
@@ -219,6 +218,16 @@ export function Footer() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <a
+                    href="https://careers.vervenovatech.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white transition-colors"
+                  >
+                    Careers &amp; Internships
+                  </a>
+                </li>
               </ul>
             </div>
 

@@ -11,8 +11,21 @@ export function Navbar() {
   const [isOpen, setIsOpen] = React.useState(false);
   const [showLogout, setShowLogout] = React.useState(false);
   const [hideOverFooter, setHideOverFooter] = React.useState(false);
+  const [isCareersHost, setIsCareersHost] = React.useState(false);
   const { data: session, status } = useSession();
   const pathname = usePathname();
+
+  React.useEffect(() => {
+    setIsCareersHost(window.location.hostname.toLowerCase().startsWith("careers."));
+  }, []);
+
+  const isCareersPortal =
+    isCareersHost ||
+    pathname.startsWith("/careers") ||
+    pathname.startsWith("/admin") ||
+    pathname.startsWith("/assessment") ||
+    pathname.startsWith("/ca-dashboard") ||
+    pathname.startsWith("/profile");
 
   React.useEffect(() => {
     const checkFooter = () => {
@@ -29,19 +42,50 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", checkFooter);
   }, [pathname]);
 
-  const navLinks: { name: string; href: string; badge?: string; external?: boolean }[] = [
-    { name: "About", href: "/about" },
-    { name: "Services", href: "/services" },
-    { name: "Projects", href: "/projects" },
-    { name: "Blogs", href: "/blog" },
-    { name: "Registry", href: "/registry" },
-    {
-      name: "CX & BPO",
-      href: "https://cx.vervenovatech.com",
-      badge: "NEW",
-      external: true,
-    },
-  ];
+  const navLinks: { name: string; href: string; badge?: string; external?: boolean }[] = isCareersPortal
+    ? [
+        { name: "Careers", href: isCareersHost ? "/" : "/careers" },
+        { name: "Ambassador", href: "/careers/apply/campus-ambassador" },
+        { name: "Verify ID", href: "/verify" },
+        { name: "Registry", href: "/registry" },
+        {
+          name: "Main Site",
+          href: "https://vervenovatech.com",
+          external: true,
+        },
+      ]
+    : [
+        { name: "About", href: "/about" },
+        { name: "Services", href: "/services" },
+        { name: "Projects", href: "/projects" },
+        { name: "Blogs", href: "/blog" },
+        { name: "Registry", href: "/registry" },
+        {
+          name: "CX & BPO",
+          href: "https://cx.vervenovatech.com",
+          badge: "NEW",
+          external: true,
+        },
+      ];
+
+  const isAdminUser = session?.user?.role?.toUpperCase() === "ADMIN";
+  const ctaConfig = isCareersPortal
+    ? status === "authenticated"
+      ? {
+          href: isAdminUser ? "/admin" : "/profile",
+          primaryLabel: isAdminUser ? "Admin Panel" : "Dashboard",
+          hoverLabel: isAdminUser ? "Open Admin" : "My Profile",
+        }
+      : {
+          href: "/careers/auth",
+          primaryLabel: "Portal Login",
+          hoverLabel: "Sign In",
+        }
+    : {
+        href: "/contact",
+        primaryLabel: "Get started",
+        hoverLabel: "Start project",
+      };
 
   React.useEffect(() => {
     const handleHashScroll = () => {
@@ -116,7 +160,7 @@ export function Navbar() {
                   <span className="w-8 h-8 mx-1 invisible" />
                 )}
                 <span className="ml-2 px-5 py-2 text-sm font-medium invisible select-none">
-                  Get started
+                  {ctaConfig.primaryLabel}
                 </span>
               </div>
             </div>
@@ -235,13 +279,13 @@ export function Navbar() {
             )}
 
             <Link
-              href="/contact"
+              href={ctaConfig.href}
               className="group ml-2 px-5 py-2 rounded-full bg-[#8B5CF6] hover:bg-[#0070F3] text-white text-sm font-medium transition-colors flex items-center justify-center"
             >
               <span className="nc-roll">
                 <span className="nc-roll-inner">
-                  <span>Get started</span>
-                  <span>Start project</span>
+                  <span>{ctaConfig.primaryLabel}</span>
+                  <span>{ctaConfig.hoverLabel}</span>
                 </span>
               </span>
             </Link>
@@ -327,11 +371,11 @@ export function Navbar() {
                 )}
 
                 <Link
-                  href="/contact"
+                  href={ctaConfig.href}
                   onClick={() => setIsOpen(false)}
                   className="w-full max-w-xs h-12 bg-[#8B5CF6] hover:bg-[#0070F3] text-white font-medium text-sm rounded-full flex items-center justify-center mt-4"
                 >
-                  Get started
+                  {ctaConfig.primaryLabel}
                 </Link>
               </div>
 
