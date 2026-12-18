@@ -150,9 +150,9 @@ export default function CareersAuthPage() {
                   <img src="/vnt-logo.png" alt="VNT Logo" className="w-full h-full object-contain" />
                 </motion.div>
                 
-                <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-indigo-500/5 border border-white/10 text-[8px] font-black text-indigo-400 uppercase tracking-[0.5em]">
+                <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 font-mono text-[9px] font-bold text-[#38BDF8] uppercase tracking-[0.35em]">
                   <ShieldCheck className="w-3.5 h-3.5" />
-                  Studio Protocol
+                  Verve Nova Portal
                 </div>
                 
                 <h1 className="text-6xl md:text-8xl xl:text-9xl font-black text-white tracking-tighter uppercase leading-[0.85] flex flex-col">
@@ -176,18 +176,18 @@ export default function CareersAuthPage() {
               animate={{ opacity: 1, x: 0 }}
               className="lg:col-span-5"
             >
-              <div className="p-1 border border-white/15 rounded-[2.5rem] bg-slate-950/80 backdrop-blur-2xl shadow-[0_0_80px_rgba(0,0,0,0.8)]">
+              <div className="p-1 border border-white/15 rounded-[2.5rem] bg-[#0A0A0C]/90 backdrop-blur-2xl shadow-[0_0_80px_rgba(0,0,0,0.8)]">
                 {/* Tab Toggle */}
                 <div className="p-1.5 bg-white/[0.05] rounded-[2.2rem] flex items-center mb-1">
                   <button 
                     onClick={() => { setActiveTab("register"); setAuthStep("input"); }}
-                    className={`flex-1 py-3 text-xs font-extrabold uppercase tracking-wider rounded-full transition-all duration-300 ${activeTab === 'register' ? 'bg-indigo-600 text-white shadow-[0_0_20px_rgba(79,70,229,0.5)]' : 'text-slate-300 hover:text-white'}`}
+                    className={`flex-1 py-3 text-xs font-extrabold uppercase tracking-wider rounded-full transition-all duration-300 ${activeTab === 'register' ? 'bg-[#8B5CF6] text-white shadow-[0_0_20px_rgba(139,92,246,0.45)]' : 'text-slate-300 hover:text-white'}`}
                   >
                     Register
                   </button>
                   <button 
                     onClick={() => { setActiveTab("login"); setAuthStep("input"); }}
-                    className={`flex-1 py-3 text-xs font-extrabold uppercase tracking-wider rounded-full transition-all duration-300 ${activeTab === 'login' ? 'bg-indigo-600 text-white shadow-[0_0_20px_rgba(79,70,229,0.5)]' : 'text-slate-300 hover:text-white'}`}
+                    className={`flex-1 py-3 text-xs font-extrabold uppercase tracking-wider rounded-full transition-all duration-300 ${activeTab === 'login' ? 'bg-[#8B5CF6] text-white shadow-[0_0_20px_rgba(139,92,246,0.45)]' : 'text-slate-300 hover:text-white'}`}
                   >
                     Login
                   </button>

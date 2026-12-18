@@ -349,14 +349,14 @@ export default function AdminDashboardPage() {
 
      if ((authStatus === "loading" || isLoading) && applications.length === 0) {
           return (
-               <div className="min-h-screen bg-[#09090B] flex items-center justify-center">
+               <div className="min-h-screen bg-[#0A0A0C] flex items-center justify-center">
                     <VNTLoader size="lg" />
                </div>
           );
      }
 
      return (
-          <main className="min-h-screen bg-[#09090B] selection:bg-indigo-500/30 text-white">
+          <main className="min-h-screen bg-[#0A0A0C] selection:bg-[#0070F3]/30 text-white">
                <Navbar />
 
                <section className="relative pt-48 pb-32 px-6">
@@ -379,39 +379,39 @@ export default function AdminDashboardPage() {
                               </div>
 
                               <div className="flex flex-wrap gap-2 p-1.5 bg-white/[0.03] border border-white/[0.08] rounded-[1.5rem] backdrop-blur-xl">
-                                   <button
+                                    <button
                                         onClick={() => setActiveTab("applications")}
-                                        className={`px-6 py-3 rounded-xl text-[9px] font-bold uppercase tracking-widest transition-all ${activeTab === 'applications' ? 'bg-indigo-600 text-white shadow-lg' : 'text-white/30 hover:bg-white/[0.05]'}`}
+                                        className={`px-6 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all ${activeTab === 'applications' ? 'bg-[#8B5CF6] text-white shadow-lg shadow-[#8B5CF6]/25' : 'text-white/40 hover:bg-white/[0.06] hover:text-white'}`}
                                    >
                                         Applications
                                    </button>
                                    <button
                                         onClick={() => setActiveTab("leads")}
-                                        className={`px-6 py-3 rounded-xl text-[9px] font-bold uppercase tracking-widest transition-all ${activeTab === 'leads' ? 'bg-indigo-600 text-white shadow-lg' : 'text-white/30 hover:bg-white/[0.05]'}`}
+                                        className={`px-6 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all ${activeTab === 'leads' ? 'bg-[#8B5CF6] text-white shadow-lg shadow-[#8B5CF6]/25' : 'text-white/40 hover:bg-white/[0.06] hover:text-white'}`}
                                    >
                                         Leads
                                    </button>
                                    <button
                                         onClick={() => setActiveTab("blogs")}
-                                        className={`px-6 py-3 rounded-xl text-[9px] font-bold uppercase tracking-widest transition-all ${activeTab === 'blogs' ? 'bg-indigo-600 text-white shadow-lg' : 'text-white/30 hover:bg-white/[0.05]'}`}
+                                        className={`px-6 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all ${activeTab === 'blogs' ? 'bg-[#8B5CF6] text-white shadow-lg shadow-[#8B5CF6]/25' : 'text-white/40 hover:bg-white/[0.06] hover:text-white'}`}
                                    >
                                         Blogs
                                    </button>
                                    <button
                                         onClick={() => setActiveTab("issuance")}
-                                        className={`px-6 py-3 rounded-xl text-[9px] font-bold uppercase tracking-widest transition-all ${activeTab === 'issuance' ? 'bg-indigo-600 text-white shadow-lg' : 'text-white/30 hover:bg-white/[0.05]'}`}
+                                        className={`px-6 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all ${activeTab === 'issuance' ? 'bg-[#8B5CF6] text-white shadow-lg shadow-[#8B5CF6]/25' : 'text-white/40 hover:bg-white/[0.06] hover:text-white'}`}
                                    >
                                         Documents
                                    </button>
                                    <button
                                         onClick={() => setActiveTab("campus-ambassadors")}
-                                        className={`px-6 py-3 rounded-xl text-[9px] font-bold uppercase tracking-widest transition-all ${activeTab === 'campus-ambassadors' ? 'bg-indigo-600 text-white shadow-lg' : 'text-white/30 hover:bg-white/[0.05]'}`}
+                                        className={`px-6 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all ${activeTab === 'campus-ambassadors' ? 'bg-[#8B5CF6] text-white shadow-lg shadow-[#8B5CF6]/25' : 'text-white/40 hover:bg-white/[0.06] hover:text-white'}`}
                                    >
                                         Ambassadors
                                    </button>
                                    <button
                                         onClick={() => setActiveTab("reviews")}
-                                        className={`px-6 py-3 rounded-xl text-[9px] font-bold uppercase tracking-widest transition-all ${activeTab === 'reviews' ? 'bg-indigo-600 text-white shadow-lg' : 'text-white/30 hover:bg-white/[0.05]'}`}
+                                        className={`px-6 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all ${activeTab === 'reviews' ? 'bg-[#8B5CF6] text-white shadow-lg shadow-[#8B5CF6]/25' : 'text-white/40 hover:bg-white/[0.06] hover:text-white'}`}
                                    >
                                         Client Reviews
                                    </button>

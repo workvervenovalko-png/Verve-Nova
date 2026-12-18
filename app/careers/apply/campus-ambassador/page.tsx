@@ -200,106 +200,135 @@ export default function CampusAmbassadorApplyPage() {
 
   if (status === "loading") {
     return (
-      <main className="min-h-screen bg-white flex items-center justify-center">
+      <main className="min-h-screen bg-[#E5E5E3] flex items-center justify-center">
         <VNTLoader size="lg" />
       </main>
     );
   }
 
-  if (status === "unauthenticated") {
-    return (
-      <main className="min-h-screen bg-[#fcfdfd] text-slate-900 selection:bg-blue-500/20 font-sans">
-        <Navbar />
-        <section className="relative pt-44 pb-32 px-6 flex flex-col items-center justify-center">
-            <div className="max-w-xl w-full text-center space-y-6 bg-white border border-slate-200 p-8 sm:p-12 rounded-3xl shadow-xl shadow-blue-500/5 relative z-10">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-xs font-bold text-[#1b67b2] uppercase tracking-widest mx-auto">
-                    <ShieldCheck className="w-3.5 h-3.5" />
-                    <span>Candidate Authentication</span>
-                </div>
-                
-                <h1 className="text-3xl sm:text-5xl font-black text-slate-950 tracking-tight uppercase leading-tight">
-                    Account Verification <br />
-                    <span className="text-[#1b67b2]">Required</span>
-                </h1>
-
-                <p className="text-sm text-slate-600 font-normal leading-relaxed max-w-md mx-auto">
-                    Identity verification is required to submit your Campus Ambassador application. Please sign in or register to proceed.
-                </p>
-
-                <div className="pt-4 flex justify-center">
-                    <Button 
-                        onClick={() => router.push(`/careers/auth`)}
-                        className="h-14 px-8 bg-[#1b67b2] hover:bg-[#15538e] text-white font-extrabold rounded-xl transition-all shadow-md shadow-blue-500/20 uppercase text-xs tracking-widest cursor-pointer flex items-center gap-2"
-                    >
-                        <span>Sign In to Continue</span>
-                        <ArrowRight className="w-4 h-4" />
-                    </Button>
-                </div>
-            </div>
-        </section>
-        <Footer />
-      </main>
-    );
-  }
-
   return (
-    <main className="min-h-screen bg-[#fcfdfd] text-slate-900 selection:bg-blue-500/20 font-sans">
+    <main className="min-h-screen bg-[#E5E5E3] text-[#0A0A0C] selection:bg-[#0070F3]/20 font-sans">
       <Navbar />
 
       <section className="relative pt-36 pb-24 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto relative z-10">
+        <div className="max-w-5xl mx-auto relative z-10">
+          {/* Hero Header */}
           <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-xs font-bold text-[#1b67b2] uppercase tracking-widest mb-4">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0A0A0C] text-white font-mono text-[10px] font-bold uppercase tracking-[0.2em] mb-5">
+              <Sparkles className="w-3.5 h-3.5 text-[#38BDF8]" />
               <span>Campus Ambassador Program</span>
             </div>
-            <h1 className="text-3xl sm:text-5xl font-black text-slate-950 tracking-tight uppercase mb-3">
-              CA <span className="text-[#1b67b2]">Application</span>
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#0A0A0C] tracking-tight uppercase leading-[0.95] mb-4">
+              Lead Tech at <span className="text-[#0070F3]">Your Campus</span>
             </h1>
-            <p className="text-sm text-slate-600 font-normal">Represent Verve Nova at your campus and lead technology initiatives.</p>
+            <p className="text-sm sm:text-base text-zinc-700 font-normal max-w-2xl mx-auto leading-relaxed">
+              Become the official student voice of Verve Nova Technologies on your campus — organize tech sessions, connect ambitious peers with real-world internships, and build verified leadership credentials.
+            </p>
           </div>
 
-          {/* PERKS SECTION */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12 max-w-3xl mx-auto">
-            <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-start gap-4">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center shrink-0 text-[#1b67b2]">
-                <Sparkles className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="text-slate-900 font-bold mb-1 text-sm uppercase tracking-wider">Certificate & LoR</h3>
-                <p className="text-xs text-slate-600 leading-relaxed font-normal">Earn a recognized Certificate of Completion and a performance-based Letter of Recommendation.</p>
-              </div>
-            </div>
-            <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-start gap-4">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center shrink-0 text-[#1b67b2]">
-                <Briefcase className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="text-slate-900 font-bold mb-1 text-sm uppercase tracking-wider">Career Priority</h3>
-                <p className="text-xs text-slate-600 leading-relaxed font-normal">Gain real-world experience and get priority consideration for future paid engineering & management roles.</p>
-              </div>
-            </div>
-          </div>
-
-          {/* STEPPER */}
-          <div className="flex items-center justify-between mb-12 max-w-xl mx-auto px-4">
-            {[1, 2, 3].map((s) => (
-              <div key={s} className="flex items-center">
-                <div className={`w-10 h-10 rounded-full flex items-center justify-center text-xs font-black transition-all duration-300 border-2 ${
-                  step >= s 
-                    ? 'bg-[#1b67b2] border-[#1b67b2] text-white shadow-md shadow-blue-500/20' 
-                    : 'bg-slate-100 border-slate-200 text-slate-400'
-                }`}>
-                  {s}
-                </div>
-                {s < 3 && (
-                  <div className={`w-16 md:w-24 h-0.5 mx-2 transition-all duration-500 ${step > s ? 'bg-[#1b67b2]' : 'bg-slate-200'}`} />
-                )}
+          {/* Program Snapshot Bar */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-10">
+            {[
+              { label: "Duration", value: "3 Months (Flexible)" },
+              { label: "Mode", value: "Remote / Campus" },
+              { label: "Program Fee", value: "100% Free" },
+              { label: "Eligibility", value: "Any Branch / Year" },
+            ].map((item) => (
+              <div key={item.label} className="p-4 rounded-2xl bg-[#0A0A0C] text-white border border-white/10 text-center">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-400 mb-1">{item.label}</p>
+                <p className="text-xs sm:text-sm font-bold text-[#38BDF8]">{item.value}</p>
               </div>
             ))}
           </div>
 
-          <div className="rounded-3xl p-7 sm:p-12 bg-white border border-slate-200 shadow-xl shadow-blue-500/5 relative overflow-hidden">
+          {/* Role Overview: What You Do + Perks */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
+            <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#0A0A0C]/10 space-y-4">
+              <div className="inline-block font-mono text-[10px] font-bold uppercase tracking-widest text-[#0070F3] bg-[#0070F3]/10 px-3 py-1 rounded-full">
+                What You&apos;ll Do
+              </div>
+              <h2 className="text-xl font-black text-[#0A0A0C] uppercase tracking-tight">Key Responsibilities</h2>
+              <ul className="space-y-3 text-sm text-zinc-700">
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#8B5CF6] shrink-0 mt-0.5" />
+                  <span>Represent Verve Nova across campus tech clubs, WhatsApp communities, and student events.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#8B5CF6] shrink-0 mt-0.5" />
+                  <span>Share verified internship openings, workshops, and AI/SaaS engineering updates with peers.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#8B5CF6] shrink-0 mt-0.5" />
+                  <span>Coordinate mini campus sessions or refer high-potential developers and startup leads.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="p-6 sm:p-8 rounded-3xl bg-[#0A0A0C] text-white border border-white/10 space-y-4">
+              <div className="inline-block font-mono text-[10px] font-bold uppercase tracking-widest text-[#38BDF8] bg-white/10 px-3 py-1 rounded-full">
+                Perks &amp; Rewards
+              </div>
+              <h2 className="text-xl font-black text-white uppercase tracking-tight">What You Gain</h2>
+              <ul className="space-y-3 text-sm text-zinc-300">
+                <li className="flex items-start gap-2.5">
+                  <Sparkles className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
+                  <span><strong className="text-white">Verified Certificate &amp; LoR:</strong> Official QR-verifiable completion certificate and performance-based Letter of Recommendation.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Briefcase className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
+                  <span><strong className="text-white">Internship Fast-Track:</strong> Priority consideration for Verve Nova engineering, AI, design &amp; growth internships.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <ShieldCheck className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
+                  <span><strong className="text-white">Rewards &amp; Mentorship:</strong> Performance incentives on successful referrals plus direct mentorship from our studio team.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {status === "unauthenticated" ? (
+            <div className="max-w-2xl mx-auto text-center space-y-5 bg-[#0A0A0C] text-white border border-white/10 p-8 sm:p-12 rounded-3xl shadow-2xl">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 font-mono text-[10px] font-bold text-[#38BDF8] uppercase tracking-widest">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>Step 1 · Candidate Account</span>
+              </div>
+              <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-tight">
+                Ready to <span className="text-[#8B5CF6]">Apply?</span>
+              </h2>
+              <p className="text-sm text-zinc-400 leading-relaxed max-w-md mx-auto">
+                Sign in or create your free Verve Nova candidate account in 30 seconds to unlock your VN-ID, submit your application, and track your Campus Ambassador status.
+              </p>
+              <div className="pt-2 flex justify-center">
+                <Button
+                  onClick={() => router.push("/careers/auth")}
+                  className="h-13 px-8 bg-[#8B5CF6] hover:bg-[#0070F3] text-white font-semibold rounded-full transition-all text-sm cursor-pointer flex items-center gap-2"
+                >
+                  <span>Sign In / Register to Apply</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <>
+              {/* STEPPER */}
+              <div className="flex items-center justify-between mb-10 max-w-xl mx-auto px-4">
+                {[1, 2, 3].map((s) => (
+                  <div key={s} className="flex items-center">
+                    <div className={`w-10 h-10 rounded-full flex items-center justify-center text-xs font-black transition-all duration-300 border-2 ${
+                      step >= s
+                        ? 'bg-[#8B5CF6] border-[#8B5CF6] text-white shadow-md shadow-[#8B5CF6]/25'
+                        : 'bg-white border-[#0A0A0C]/15 text-zinc-400'
+                    }`}>
+                      {s}
+                    </div>
+                    {s < 3 && (
+                      <div className={`w-16 md:w-24 h-0.5 mx-2 transition-all duration-500 ${step > s ? 'bg-[#8B5CF6]' : 'bg-[#0A0A0C]/15'}`} />
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              <div className="rounded-3xl p-7 sm:p-12 bg-white border border-[#0A0A0C]/10 shadow-xl relative overflow-hidden">
             <AnimatePresence mode="wait">
               {step === 1 && (
                 <motion.div
@@ -527,7 +556,7 @@ export default function CampusAmbassadorApplyPage() {
                 <Button 
                   disabled={!isStepValid()}
                   onClick={() => setStep(s => s + 1)}
-                  className="h-12 px-8 bg-[#1b67b2] hover:bg-[#15538e] disabled:opacity-40 text-white font-extrabold rounded-xl transition-all shadow-md shadow-blue-500/20 uppercase text-xs tracking-wider cursor-pointer flex items-center gap-1.5"
+                  className="h-12 px-8 bg-[#8B5CF6] hover:bg-[#0070F3] disabled:opacity-40 text-white font-semibold rounded-full transition-all text-xs uppercase tracking-wider cursor-pointer flex items-center gap-1.5"
                 >
                   <span>Continue</span>
                   <ChevronRight className="w-4 h-4" />
@@ -536,13 +565,15 @@ export default function CampusAmbassadorApplyPage() {
                 <Button 
                   disabled={isSubmitting || !isStepValid()}
                   onClick={handleFinalSubmit}
-                  className="h-12 px-10 bg-[#1b67b2] hover:bg-[#15538e] disabled:opacity-40 text-white font-extrabold rounded-xl transition-all shadow-lg shadow-blue-500/25 uppercase text-xs tracking-wider cursor-pointer flex items-center gap-2"
+                  className="h-12 px-10 bg-[#8B5CF6] hover:bg-[#0070F3] disabled:opacity-40 text-white font-semibold rounded-full transition-all text-xs uppercase tracking-wider cursor-pointer flex items-center gap-2"
                 >
                   {isSubmitting ? "Submitting..." : "Submit Application"}
                 </Button>
               )}
             </div>
           </div>
+            </>
+          )}
         </div>
       </section>
       <Footer />

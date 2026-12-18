@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 
 export default function CareersPage() {
   return (
-    <main className="min-h-screen bg-background selection:bg-indigo-500/10 selection:text-indigo-900 overflow-hidden">
+    <main className="min-h-screen bg-[#E5E5E3] text-[#0A0A0C] font-sans selection:bg-[#0070F3]/20 overflow-hidden">
       <NoiseTexture />
       <Navbar />
       <CareersHero />
